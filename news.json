@@ -1,47 +1,47 @@
 {
   "source": "RaiNews",
   "source_url": "https://www.rainews.it/rss/tutti",
-  "fetched_at": "2026-11-28T17:02:01+00:00",
+  "fetched_at": "2026-11-28T22:53:25+00:00",
   "items": [
     {
-      "title": "Roma: il cadavere di una giovane donna nuda trovato in strada",
+      "title": "La camera ardente per De Gennaro, commozione e sconcerto",
+      "url": "https://www.rainews.it/video/2026/11/camera-ardente-per-de-gennaro-commozione-e-sconcerto-mario-mori-tg1-la-venia-bc5f2328-5e55-4481-ad4f-8300c5bc77e8.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/28/1795893310679_.png",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-11-28T19:13:00+00:00"
+    },
+    {
+      "title": "Due passi nel corridoio Suwalki, arteria fragile tra Russia e Nato",
+      "url": "https://www.rainews.it/video/2026/11/due-passi-nel-corridoio-di-suwalki-arteria-fragile-tra-russia-e-nato-reportage-macerollo-450fcc07-4ae5-4539-ab82-7f85ee4cb977.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/28/1795900830283_ranframe.jpeg",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-11-28T21:18:00+00:00"
+    },
+    {
+      "title": "Il giallo della giovane donna trovata morta in strada a Roma",
+      "url": "https://www.rainews.it/video/2026/11/il-giallo-della-giovane-donna-trovata-morta-in-strada-a-roma-3990c3ee-8185-4eb1-ba3c-7dd610d470c9.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/28/1795890944322_videoframe.png",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-11-28T18:33:00+00:00"
+    },
+    {
+      "title": "Myanmar, il governo bombarda un matrimonio. Almeno 21 morti e 40 feriti",
+      "url": "https://www.rainews.it/video/2026/11/myanmar-governo-bombarda-festa-matrimonio-strage-federica-zoja-tg1-4f8f14ef-e9bf-4c33-a23d-f1c709a57496.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/28/1795893935569_.png",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-11-28T19:23:00+00:00"
+    },
+    {
+      "title": "Roma, una giovane donna trovata morta nuda in strada",
       "url": "https://www.rainews.it/articoli/2026/11/roma-il-cadavere-di-una-giovane-donna-nuda-trovato-in-strada-prima-porta-c4c6813f-2a7e-4a0f-bc4c-21ec1b489809.html",
       "image": "https://www.rainews.it/dl/img/2026/11/28/1795884103254_Tiberina.jfif",
       "source": "RaiNews",
       "area": "Italia",
       "published_at": "2026-11-28T16:05:00+00:00"
-    },
-    {
-      "title": "Matrimonio con 400mila persone in India: polemiche per le nozze della figlia del politico",
-      "url": "https://www.rainews.it/articoli/2026/11/matrimonio-con-400mila-persone-in-india-polemiche-per-le-nozze-della-figlia-del-politico-7410588d-ae9e-4118-9720-599cf06f7798.html",
-      "image": "https://www.rainews.it/dl/img/2026/11/28/1795881370390_sposi.PNG",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-11-28T15:52:00+00:00"
-    },
-    {
-      "title": "Corrado Augias, l'ultimo saluto all'Auditorium: Piovani al pianoforte e i ricordi di famiglia",
-      "url": "https://www.rainews.it/articoli/2026/11/corrado-augias-lultimo-saluto-allauditorium-piovani-al-pianoforte-e-i-ricordi-di-famiglia-ef5d4ec3-9dbd-4809-b774-1e1631e654c5.html",
-      "image": "https://www.rainews.it/dl/img/2026/11/28/1795875205801_bfcfcccaacfb.jpg",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-11-28T13:48:00+00:00"
-    },
-    {
-      "title": "Media, Zelensky vuole distruggere completamente il ponte della Crimea",
-      "url": "https://www.rainews.it/articoli/2026/11/media-zelensky-vuole-distruggere-completamente-il-ponte-della-crimea-la-guerra-in-ucraina-73e54686-d859-4e55-81d1-a17a319a44b0.html",
-      "image": "https://www.rainews.it/dl/img/2026/11/17/1794912637688_HXTcBwXMAAIAqJ.jpg",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-11-28T09:51:00+00:00"
-    },
-    {
-      "title": "Legge elettorale, scontro sulle parole di La Russa alla Consulta. Sullo sfondo il voto anticipato",
-      "url": "https://www.rainews.it/articoli/2026/11/legge-elettorale-scontro-sulle-parole-di-la-russa-alla-consulta-sullo-sfondo-il-voto-anticipato-6a96daa9-8a42-41ac-93de-169a5f5b9735.html",
-      "image": "https://www.rainews.it/dl/img/2026/9/12/1789189988270_rainewsdcfacfbeceb.jpg",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-11-28T12:25:00+00:00"
     }
   ]
 }
