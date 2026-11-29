@@ -1,8 +1,40 @@
 {
   "source": "RaiNews",
   "source_url": "https://www.rainews.it/rss/tutti",
-  "fetched_at": "2026-11-29T13:38:16+00:00",
+  "fetched_at": "2026-11-29T21:52:20+00:00",
   "items": [
+    {
+      "title": "Muore durante la regata: il boma lo colpisce alla testa, poi cade in acqua",
+      "url": "https://www.rainews.it/articoli/2026/11/muore-durante-la-regata-il-boma-lo-colpisce-alla-testa-poi-cade-in-acqua--016577f4-0326-4519-a514-9e17cd6ed1c5.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/29/1795953769174_Incidente_Pra.jpg",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-11-29T11:05:00+00:00"
+    },
+    {
+      "title": "La prima richiesta di morte in Israele",
+      "url": "https://www.rainews.it/video/2026/11/la-prima-richiesta-di-morte-in-israele-1fae26db-708c-466e-bdbd-47caf48f3f81.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/29/1795981856542_videoframe.png",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-11-29T19:48:00+00:00"
+    },
+    {
+      "title": "La Russa: \"Piena fiducia nella Consulta, sono convinto che non boccerà l’indicazione del premier\"",
+      "url": "https://www.rainews.it/articoli/2026/11/la-russa-piena-fiducia-nella-consulta-ma-non-tocchi-il-candidato-premier-4c2084f3-8f2e-4297-bfbf-e2d3db78db80.html",
+      "image": "https://www.rainews.it/dl/img/2026/9/12/1789189988270_rainewsdcfacfbeceb.jpg",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-11-29T14:41:00+00:00"
+    },
+    {
+      "title": "I guai di Sánchez che hanno portato al voto",
+      "url": "https://www.rainews.it/video/2026/11/i-guai-di-sanchez-che-hanno-portato-al-voto-afa4cb2b-fac7-429c-9cce-29c85dd1e65e.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/29/1795981618129_.png",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-11-29T19:45:00+00:00"
+    },
     {
       "title": "Allergia al lattosio, 14enne si sente male dopo aver mangiato una pizza: non ce l'ha fatta",
       "url": "https://www.rainews.it/video/2026/11/napoli-lattosio-14enne-morta-per-pizza-acerra-48acc639-e77c-4059-8256-8e17011ea466.html",
@@ -10,38 +42,6 @@
       "source": "RaiNews",
       "area": "Italia",
       "published_at": "2026-11-29T13:27:00+00:00"
-    },
-    {
-      "title": "Il biglietto di Tiahynka",
-      "url": "https://www.rainews.it/articoli/2026/11/il-biglietto-di-tiahynka-4f306f7e-98cb-42d6-99b4-b09a6249e787.html",
-      "image": "https://www.rainews.it/dl/img/2026/08/04/1785843781823_TZLWDRPRTRWNEVCUKRAINECRISISATTACKKHERSON.jpg",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-11-29T12:56:00+00:00"
-    },
-    {
-      "title": "Ancona, tenta di strangolare la figlia di 8 anni: madre arrestata per tentato omicidio",
-      "url": "https://www.rainews.it/articoli/2026/11/ancona-tenta-di-strangolare-la-figlia-di-8-anni-madre-arrestata-per-tentato-omicidio-3ef043e6-4567-48fb-8801-92496b03ef27.html",
-      "image": "https://www.rainews.it/dl/img/2025/06/14/1749929157063_Carabinieri_Tolentino.jpg",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-11-29T13:07:00+00:00"
-    },
-    {
-      "title": "L'Iran usò Starlink per attacchi a obbiettivi Usa, l'ira di Musk",
-      "url": "https://www.rainews.it/video/2026/11/liran-uso-starlink-per-attacchi-a-obbiettivi-usa-lira-di-musk-1420eae3-84aa-4ccc-b873-0a02f8a6c755.html",
-      "image": "https://www.rainews.it/dl/img/2026/11/29/1795954612982_videoframe.png",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-11-29T12:14:00+00:00"
-    },
-    {
-      "title": "Allergica al lattosio, 14enne muore dopo una pizza con le amiche",
-      "url": "https://www.rainews.it/articoli/2026/11/allergica-al-lattosio-14enne-muore-dopo-serata-in-pizzeria--36611e86-4991-4bf5-b05f-6a09329a50d9.html",
-      "image": "https://www.rainews.it/dl/img/2026/10/21/1792576522694_beeeeadabcdff.jpg",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-11-29T13:28:00+00:00"
     }
   ]
 }
