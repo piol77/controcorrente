@@ -35,8 +35,10 @@
     const available=row.state==='available' && new Date(row.deadline).getTime()>=Date.now();
     booking.hidden=copy.hidden=dialog.querySelector('[data-use-code]').hidden=!available;
     booking.href='cena.html';
-    booking.onclick=()=>{
+    booking.onclick=event=>{
       try { sessionStorage.setItem('cc-avvento-2026-code',row.code); } catch {}
+      // La pagina di destinazione si apre dentro il documento corrente.
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) dialog.close();
     };
     copy.onclick=async()=>{
       try { await navigator.clipboard.writeText(row.code); copy.textContent='Codice copiato'; }
