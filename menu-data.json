@@ -109,34 +109,6 @@
         }
       },
       {
-        "name": "Insalata di tentacoli di totano gigante, gamberetti* e patate",
-        "price": 12,
-        "description": "Tentacoli di totano gigante, gamberetti* e patate, serviti in insalata.",
-        "allergens": [
-          2,
-          14
-        ],
-        "icon": "Shell",
-        "orderCourse": "Antipasto",
-        "dishPhoto": "pranzo-assets/20261126-insalata-tiepida-totano-gamberetti-patate.webp",
-        "translations": {
-          "en": {
-            "name": "Giant squid tentacle, shrimp* and potato salad",
-            "description": "Giant squid tentacles, shrimp* and potatoes served as a salad."
-          },
-          "zh": {
-            "name": "大鱿鱼须虾仁*土豆沙拉",
-            "description": "大鱿鱼须、虾仁*和土豆制成的沙拉。"
-          }
-        },
-        "photoSource": {
-          "type": "Reused coordinated illustrative food image",
-          "date": "2026-11-26",
-          "tool": "reused existing asset",
-          "note": "Immagine illustrativa già approvata per il piatto con totano gigante, gamberetti e patate, su piatto avorio e fondo blu marino."
-        }
-      },
-      {
         "name": "Cozze di Sardegna alla marinara con poco pomodoro",
         "price": 10,
         "description": "Cozze di Sardegna alla marinara, con un tocco di pomodoro.",
@@ -265,9 +237,9 @@
         }
       },
       {
-        "name": "Linguine con gamberetti*, burrata e granella di pistacchi",
+        "name": "Linguine con stracciatella, gamberetti* e granella di pistacchi",
         "price": 13,
-        "description": "Linguine con gamberetti* e burrata cremosa, rifinite con granella di pistacchi.",
+        "description": "Linguine con stracciatella, gamberetti* e granella di pistacchi.",
         "allergens": [
           1,
           2,
@@ -278,12 +250,12 @@
         "orderCourse": "Primo",
         "translations": {
           "en": {
-            "name": "Linguine with shrimp*, burrata and chopped pistachios",
-            "description": "Linguine with shrimp* and creamy burrata, finished with chopped pistachios."
+            "name": "Linguine with stracciatella, shrimp* and chopped pistachios",
+            "description": "Linguine with stracciatella cheese and shrimp*, finished with chopped pistachios."
           },
           "zh": {
-            "name": "虾仁*布拉塔奶酪开心果扁意面",
-            "description": "扁意面搭配虾仁*和绵滑的布拉塔奶酪，撒上开心果碎。"
+            "name": "斯特拉恰泰拉奶酪虾仁*开心果扁意面",
+            "description": "扁意面搭配斯特拉恰泰拉奶酪和虾仁*，撒上开心果碎。"
           }
         },
         "dishPhoto": "cena-assets/20261127-linguine-gamberetti-burrata-pistacchi.webp",
@@ -686,34 +658,61 @@
   ],
   "offers": [
     {
-      "name": "Spaghetti con crema di broccoli, stracciatella e mandorle",
-      "price": 12,
-      "description": "Spaghetti avvolti in crema di broccoli, con stracciatella e mandorle.",
+      "name": "Gnocchi di patate al burro e Gorgonzola",
+      "price": 10,
+      "description": "Gnocchi di patate con burro e Gorgonzola.",
       "allergens": [
         1,
-        7,
-        8
+        7
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261201-gnocchi.png",
+      "photoLayout": "side",
       "translations": {
         "en": {
-          "name": "Spaghetti with broccoli cream, stracciatella and almonds",
-          "description": "Spaghetti coated in broccoli cream, with stracciatella cheese and almonds."
+          "name": "Potato gnocchi with butter and Gorgonzola",
+          "description": "Potato gnocchi with butter and Gorgonzola cheese."
         },
         "zh": {
-          "name": "西兰花奶酪杏仁意大利细面",
-          "description": "意大利细面拌西兰花泥，搭配斯特拉恰泰拉奶酪和杏仁。"
+          "name": "黄油戈贡佐拉奶酪土豆团子",
+          "description": "土豆团子搭配黄油和戈贡佐拉奶酪。"
         }
       },
-      "dishPhoto": "cena-assets/20261127-spaghetti-broccoli-stracciatella-mandorle.webp",
+      "photoSource": {
+        "type": "Reused coordinated illustrative food image",
+        "date": "2026-12-01",
+        "tool": "reused existing asset",
+        "note": "Immagine illustrativa coordinata già usata per gli gnocchi del pranzo."
+      }
+    },
+    {
+      "name": "Lonza di maiale con crema di broccoli",
+      "price": 10,
+      "description": "Lonza di maiale con crema di broccoli, formaggio e panna.",
+      "allergens": [
+        7
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261201-lonza.png",
+      "photoLayout": "side",
+      "translations": {
+        "en": {
+          "name": "Pork loin with broccoli cream",
+          "description": "Pork loin with broccoli cream, cheese and cream."
+        },
+        "zh": {
+          "name": "西兰花奶油酱猪里脊",
+          "description": "猪里脊配西兰花奶油酱、奶酪和奶油。"
+        }
+      },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-11-27",
+        "date": "2026-12-01",
         "tool": "image_gen",
-        "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
-      },
-      "photoLayout": "side"
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+      }
     }
   ],
   "fixed": {
