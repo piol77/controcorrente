@@ -2,17 +2,22 @@
   const api=window.CCAvvento;
   const calendar=document.getElementById('avvento-days');
   const status=document.getElementById('avvento-status');
-  const verify=document.getElementById('avvento-verify');
   const verifyBox=document.getElementById('avvento-whatsapp');
-  const show=document.getElementById('avvento-prizes');
+  const verifyStatus=document.getElementById('avvento-whatsapp-status');
+  const whatsapp=verifyBox.querySelector('a');
+  const pendingKey='cc-avvento-2026-pending';
   const dialog=document.getElementById('avvento-prize');
   const copy=dialog.querySelector('button[data-copy]');
   const date=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Rome'});
   const deadline=new Intl.DateTimeFormat('it-IT',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Rome'});
   let state={};
   let records=[];
-  let challenge=api.token();
-  let awaiting=false;
+  let pending=readPending();
+  let starting=false;
+  let polling=false;
+  let pollTimer;
+  let loadedToken='';
+  let loadingRecords;
   let jollyBusy=false;
   let jollyTimer;
   const jokes=[
@@ -33,7 +38,7 @@
     dialog.querySelector('[data-deadline]').textContent='Prenota entro il '+deadline.format(new Date(row.deadline))+
       '. Ultima data utile per la cena: '+date.format(new Date(row.last_dinner+'T12:00:00Z'))+'.';
     const booking=dialog.querySelector('[data-book]');
-    booking.hidden=row.state!=='available';
+    booking.hidden=copy.hidden=row.state!=='available';
     booking.href='cena.html';
     booking.onclick=()=>{
       try { sessionStorage.setItem('cc-avvento-2026-code',row.code); } catch {}
@@ -55,7 +60,7 @@
         confetti.append(spark);
       }
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   }
 
   function openDoor(button) {
@@ -94,8 +99,8 @@
       button.disabled=!row && !(state.active && state.day===iso);
       button.setAttribute('aria-label',day+' dicembre'+(row?', premio disponibile da consultare':button.disabled?', chiuso':', apri il cassettino'));
       button.classList.toggle('opened',Boolean(row));
-      if (row) button.addEventListener('click',async()=>{await openDoor(button);if(!dialog.open)showPrize(row);});
-      else button.addEventListener('click',async()=>{await openDoor(button);await start();});
+      if (row) button.addEventListener('click',()=>showPrize(row));
+      else if (!button.disabled) button.addEventListener('click',()=>{void openDoor(button);void start();});
       calendar.append(button);
     }
     if(state.jolly) {
@@ -108,60 +113,154 @@
     }
   }
 
-  async function start() {
-    if (awaiting) { verifyBox.hidden=false; verifyBox.scrollIntoView({block:'nearest'}); return; }
-    awaiting=true;
-    status.textContent='Apertura del cassettino…';
-    const result=await api.request('start');
-    if (!result.ok) { awaiting=false; status.textContent=api.message(result.reason); return; }
-    challenge=result.token;
-    api.token(challenge);
-    verifyBox.querySelector('a').href='https://wa.me/393272292006?text='+encodeURIComponent('AVVENTO 2026 '+challenge);
-    verifyBox.hidden=false;
-    status.textContent='Invia il messaggio WhatsApp per aprire il cassettino.';
-    verifyBox.scrollIntoView({block:'nearest'});
+  function readPending() {
+    try {
+      const row=JSON.parse(sessionStorage.getItem(pendingKey));
+      return row && /^[a-f0-9]{48}$/.test(row.token) && Number.isFinite(row.expires) &&
+        row.expires>Date.now() ? row : null;
+    } catch { return null; }
   }
 
-  async function refreshPrize(open=false) {
-    if (!challenge) return;
-    const result=await api.request('mine',{token:challenge});
-    if (!result.ok) {
-      if (open) status.textContent=result.reason==='awaiting_whatsapp'
-        ? 'Verifica in attesa. Invia il messaggio su WhatsApp e riprova qui tra qualche secondo.'
-        : api.message(result.reason);
+  function savePending(row) {
+    pending=row;
+    try {
+      if (row) sessionStorage.setItem(pendingKey,JSON.stringify(row));
+      else sessionStorage.removeItem(pendingKey);
+    } catch {}
+  }
+
+  function showWhatsApp(scroll=false) {
+    whatsapp.href='https://wa.me/393272292006?text='+encodeURIComponent('AVVENTO 2026 '+pending.token);
+    verifyStatus.textContent='Apri WhatsApp, premi Invia sul messaggio già scritto e torna a questa scheda. Premio e codice appariranno automaticamente.';
+    verifyBox.hidden=false;
+    if (scroll) verifyBox.scrollIntoView({block:'nearest'});
+  }
+
+  function stopWaiting() {
+    clearTimeout(pollTimer);
+    savePending(null);
+    verifyBox.hidden=true;
+  }
+
+  async function start() {
+    if (starting) return;
+    if (pending && pending.expires>Date.now()) {
+      showWhatsApp(true);
+      if (pending.sent) void pollPrize();
       return;
     }
-    records=result.records;
-    awaiting=false;
-    verifyBox.hidden=true;
-    status.textContent=state.active?'Apri il cassettino di oggi.':'Puoi consultare i premi già ottenuti.';
-    draw();
-    const row=records.find(entry=>entry.issue_day===state.day);
-    if (open && row) showPrize(row);
+    if (pending) stopWaiting();
+    starting=true;
+    status.textContent='Apertura del cassettino…';
+    try {
+      await loadRecords();
+      const previous=records.find(entry=>entry.issue_day===state.day);
+      if (previous) {showStatus();showPrize(previous);return;}
+      const result=await api.request('start');
+      if (!result.ok) {status.textContent=api.message(result.reason)+' Tocca di nuovo la casella per riprovare.';return;}
+      savePending({token:result.token,expires:Date.now()+15*60*1000,sent:false});
+      showWhatsApp(true);
+      status.textContent='Verifica il tuo numero per ottenere il premio.';
+    } finally { starting=false; }
   }
-  verify.addEventListener('click',()=>void refreshPrize(true));
-  verifyBox.querySelector('[data-restart]').addEventListener('click',()=>{awaiting=false;void start();});
-  dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
-  show.addEventListener('click',()=>void start());
-  draw();
-  async function refreshStatus() {
-    const result=await api.request('status');
-    if (!result.ok) { status.textContent=api.message(result.reason); return; }
-    state=result;
-    const inSeason=state.day>='2026-12-01' && state.day<='2026-12-25';
-    show.hidden=!state.active || !inSeason;
+
+  async function pollPrize() {
+    clearTimeout(pollTimer);
+    if (!pending?.sent || document.hidden || polling) return;
+    if (pending.expires<=Date.now()) {
+      stopWaiting();
+      status.textContent='La verifica è scaduta. Tocca di nuovo la casella di oggi.';
+      return;
+    }
+    polling=true;
+    const token=pending.token;
+    try {
+      const result=await api.request('mine',{token});
+      if (pending?.token!==token) return;
+      if (result.ok) {
+        api.token(token);
+        loadedToken=token;
+        records=result.records;
+        stopWaiting();
+        showStatus();
+        draw();
+        const row=records.find(entry=>entry.issue_day===state.day) || records[0];
+        if (row) showPrize(row);
+        return;
+      }
+      verifyStatus.textContent=result.reason==='awaiting_whatsapp'
+        ? 'Se hai inviato il messaggio, attendi qualche secondo qui. Premio e codice appariranno automaticamente.'
+        : 'Il controllo non è riuscito. Riproviamo automaticamente.';
+    } finally {
+      polling=false;
+      if (pending?.token===token && !document.hidden) {
+        pollTimer=setTimeout(()=>void pollPrize(),2500);
+      }
+    }
+  }
+
+  function showStatus() {
     status.textContent=state.jolly?''
       : state.day<'2026-12-01'?'I cassettini si aprono dal 1° dicembre.'
       : state.day>'2026-12-25'?'Il calendario si è concluso il 25 dicembre.'
       : state.active?'Apri il cassettino di oggi.':'Il calendario è in pausa. Riprova più tardi.';
+  }
+
+  async function refreshStatus() {
+    const result=await api.request('status');
+    if (!result.ok) {status.textContent=api.message(result.reason);return;}
+    state=result;
+    showStatus();
     draw();
-    void refreshPrize();
     clearTimeout(jollyTimer);
-    if(state.jolly) {
+    if (state.jolly) {
       const until=Date.parse('2026-12-01T00:00:00+01:00')-Date.now();
       jollyTimer=setTimeout(()=>void refreshStatus(),Math.max(1000,Math.min(until+300,3600000)));
     }
+    if (pending) {
+      showWhatsApp();
+      if (pending.sent) void pollPrize();
+    }
+    await loadRecords();
   }
+
+  function loadRecords() {
+    const token=api.token();
+    if (!token || token===loadedToken) return;
+    if (loadingRecords?.token===token) return loadingRecords.promise;
+    const promise=api.request('mine',{token}).then(result=>{
+      if (result.ok && api.token()===token) {
+        loadedToken=token;
+        records=result.records;
+        draw();
+      }
+    }).finally(()=>{if (loadingRecords?.token===token) loadingRecords=undefined;});
+    loadingRecords={token,promise};
+    return promise;
+  }
+
+  whatsapp.addEventListener('click',event=>{
+    if (!pending || pending.expires<=Date.now()) {
+      event.preventDefault();
+      stopWaiting();
+      void start();
+      return;
+    }
+    savePending({...pending,sent:true});
+    verifyStatus.textContent='Premi Invia su WhatsApp e torna qui. Il premio apparirà automaticamente.';
+    pollTimer=setTimeout(()=>void pollPrize(),2500);
+  });
+  dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
+  function resume() {
+    if (document.hidden) return;
+    if (!state.day || state.day!==romeDay()) void refreshStatus();
+    else if (pending?.sent) void pollPrize();
+  }
+  const romeCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
+  function romeDay() { return romeCalendar.format(new Date()); }
+  draw();
   void refreshStatus();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshStatus();});
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('focus',resume);
+  window.addEventListener('pageshow',event=>{if(event.persisted)resume();});
 })();

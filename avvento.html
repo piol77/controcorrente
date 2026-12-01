@@ -49,25 +49,28 @@
     <header class="promo-hero">
       <h1>Il Calendario dell’Avvento</h1>
       <p>Dal 1° al 25 dicembre 2026</p>
+      <p>Tocca la casella di oggi per scoprire il tuo premio.</p>
     </header>
     <div class="av-house">
       <div class="av-roof" aria-hidden="true">✦ ❄ 25 sorprese ❄ ✦</div>
       <div class="av-grid" id="avvento-days" aria-label="Cassettini dell’Avvento"></div>
     </div>
     <p class="av-status" id="avvento-status" role="status">Controllo la data di apertura…</p>
-    <div class="av-actions"><button id="avvento-prizes" hidden>Verifica WhatsApp e consulta i tuoi premi</button></div>
     <section class="promo-panel" id="avvento-whatsapp" hidden>
-      <h2>Apri il cassettino con WhatsApp</h2>
-      <p>Invia il messaggio già compilato al Controcorrente e torna qui per vedere il tuo premio.</p>
+      <h2>Verifica il tuo numero</h2>
+      <p id="avvento-whatsapp-status" role="status">Apri WhatsApp, premi Invia sul messaggio già scritto e torna a questa scheda. Premio e codice appariranno automaticamente.</p>
       <div class="av-actions">
-        <a href="#" target="_blank" rel="noopener noreferrer">Apri WhatsApp</a>
-        <button type="button" id="avvento-verify">Mostrami il premio</button>
-        <button type="button" data-restart>Richiedi un nuovo messaggio</button>
+        <a class="button" target="_blank" rel="noopener noreferrer">Apri WhatsApp</a>
       </div>
     </section>
     <section class="promo-panel">
       <h2>Come funziona</h2>
-      <p>Apri il cassettino del giorno e verifica il tuo WhatsApp. Hai diritto a un premio al giorno.</p>
+      <ol>
+        <li><strong>Tocca la casella di oggi.</strong> Se hai già ottenuto il premio di oggi, lo rivedi subito.</li>
+        <li><strong>Apri WhatsApp e premi Invia.</strong> Poi torna a questa scheda del calendario: vedrai il premio e il tuo codice appena il numero è verificato.</li>
+        <li><strong>Tocca «Prenota con il premio».</strong> Scegli i piatti dal menù cena, apri «Riepilogo preordine» e completa i dati. Il codice compare nelle note nella stessa scheda. Se manca, copialo dal calendario e incollalo nelle note. Invia la richiesta con lo stesso numero WhatsApp usato per il premio.</li>
+      </ol>
+      <p>Un premio al giorno per numero WhatsApp.</p>
       <ul>
         <li>Invia la richiesta di prenotazione con il codice nelle note entro 24 ore dall’emissione.</li>
         <li>Scegli una cena dal giorno di emissione al settimo giorno successivo compreso, nei servizi disponibili.</li>
@@ -121,15 +124,18 @@
         </details>
       </div>
     </details>
-    <dialog id="avvento-prize">
+    <dialog id="avvento-prize" aria-labelledby="avvento-prize-name">
       <div class="av-confetti" aria-hidden="true"></div>
       <p class="av-stars" aria-hidden="true">✨ 🎁 ✨</p>
-      <h2></h2>
+      <h2 id="avvento-prize-name"></h2>
       <p data-joke></p>
-      <code></code>
+      <p>Il tuo codice <code></code></p>
       <p data-deadline></p>
-      <div class="av-actions"><button type="button" data-copy>Copia codice</button>
-        <a href="cena.html" data-book>Prenota</a><button type="button" data-close>Chiudi</button></div>
+      <div class="av-actions">
+        <a class="button" href="cena.html" data-book>Prenota con il premio</a>
+        <button type="button" data-copy>Copia codice</button>
+        <button type="button" data-close>Chiudi</button>
+      </div>
     </dialog>
   </main>
   <footer><img class="footer-waves" src="footer-onde.webp?v=202610031345" alt="" aria-hidden="true" width="2172" height="724" loading="lazy"></footer>
@@ -137,7 +143,7 @@
   <script src="site-session.js?v=20261125-contatori-ripristino"></script>
   <script src="walkie.js?v=20261110-risorse-v1"></script>
   <script src="avvento-api.js?v=20261113-jolly" defer></script>
-  <script src="avvento.js?v=20261113-jolly-status-removed" defer></script>
+  <script src="avvento.js?v=20261201-premio-automatico" defer></script>
   <script src="avvento-ledger.js?v=20261113-promozioni" defer></script>
   <script src="avvento-admin.js?v=20261113-jolly" defer></script>
 <script src="avviso-chiusura.js?v=20261125" defer></script></body>

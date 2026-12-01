@@ -355,13 +355,6 @@
     const regularPeopleMax = peopleField.max;
     const depositLabel = form.querySelector('[data-natale-deposit]');
     const depositField = depositLabel.querySelector('input');
-    try {
-      const avventoSelected = sessionStorage.getItem('cc-avvento-2026-code');
-      if (!isNatale() && avventoSelected && /^AVV-[0-9A-F]{16}$/.test(avventoSelected) && !noteField.value) {
-        noteField.value = avventoSelected;
-        sessionStorage.removeItem('cc-avvento-2026-code');
-      }
-    } catch (_) { /* Il codice si può sempre incollare nelle note. */ }
     const rememberForm = () => { try { sessionStorage.setItem('cc-promo-form-return', JSON.stringify(Object.fromEntries(new FormData(form).entries()))); } catch (_) {} };
     let promoTimer;
     noteField.addEventListener('input', () => {
@@ -384,6 +377,13 @@
       }
       sessionStorage.removeItem('cc-promo-form-return');
     } catch (_) { /* The cart remains in localStorage if session storage is blocked. */ }
+    try {
+      const avventoSelected = sessionStorage.getItem('cc-avvento-2026-code');
+      if (!isNatale() && !isLunch() && /^AVV-[0-9A-F]{16}$/.test(avventoSelected || '') &&
+          !/\bAVV-/i.test(noteField.value) && noteField.value.length + avventoSelected.length + 1 <= noteField.maxLength) {
+        noteField.value = [noteField.value, avventoSelected].filter(Boolean).join('\n');
+      }
+    } catch (_) { /* Il codice si può sempre incollare nelle note. */ }
     setupRoomAvailability(form, isNatale);
     const reset = form.querySelector('[data-reset-order]');
     let menuReady = false;
@@ -434,13 +434,14 @@
       depositField.required = natale;
       depositField.value = natale ? nataleDeposit(sum) : '';
       peopleField.max = natale ? String(NATALE_MAX_PEOPLE) : regularPeopleMax;
-      noteField.placeholder = natale ? 'Allergie e richieste' : 'Allergie, richieste o codice radio di 5 cifre';
+      noteField.placeholder = natale ? 'Allergie e richieste' : 'Allergie, richieste o codice premio';
       const wineLink=document.querySelector('[data-add-wines]');
       if(wineLink)wineLink.hidden=natale || isLunch();
     }
     render();
     reset.addEventListener('click', () => {
       try { localStorage.removeItem(KEY); } catch (_) { /* Browser storage may be disabled. */ }
+      try { sessionStorage.removeItem('cc-avvento-2026-code'); } catch (_) {}
       form.reset();
       render();
       list.focus();
@@ -617,12 +618,16 @@
         else if (!dinnerTime || isLunch() || holiday) reason='I premi Avvento valgono soltanto a cena nei giorni ammessi.';
         else if (incompatible) reason=api?.message('incompatible') || 'Questo premio non è cumulabile con il tuo ordine.';
         else if (avventoSubtotal<5000) reason=api?.message('subtotal') || 'Per usare il premio il conto minimo è di 50 €.';
-        else if (!(api?.jollyToken?.(avventoCodes[0].toUpperCase()) || api?.token())) reason='Apri la prenotazione dal tuo premio nel calendario Avvento.';
         else {
           const code=avventoCodes[0].toUpperCase();
-          const check=await api.request('check',{token:api.jollyToken?.(code)||api.token(),code,day:requestedDay,
-            time:requestedTime,total:avventoSubtotal,incompatible:false});
-          if (!check.ok) reason=api.message(check.reason);
+          const token=api?.jollyToken?.(code)||api?.token();
+          if (token) {
+            const check=await api.request('check',{token,code,day:requestedDay,
+              time:requestedTime,total:avventoSubtotal,incompatible:false});
+            if (!check.ok && check.reason!=='not_found') reason=api.message(check.reason);
+          }
+          // Per un codice incollato da un’altra scheda, il bot verifica il numero
+          // del mittente e la validità prima di associare il premio alla richiesta.
         }
         if (reason) {
           if (!window.confirm(reason+'\n\nVuoi continuare senza il premio Avvento?')) return;
@@ -729,6 +734,9 @@
       if (submit.dataset.launchingWhatsapp === '1') return;
       submit.dataset.launchingWhatsapp = '1';
       submit.disabled = true;
+      if (!isLunch()) {
+        try { sessionStorage.removeItem('cc-avvento-2026-code'); } catch (_) {}
+      }
       openWhatsapp(whatsappUrl);
     });
     function whatsappLink(lines) {
