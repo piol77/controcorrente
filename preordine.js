@@ -620,14 +620,15 @@
         else if (avventoSubtotal<5000) reason=api?.message('subtotal') || 'Per usare il premio il conto minimo è di 50 €.';
         else {
           const code=avventoCodes[0].toUpperCase();
-          const token=api?.jollyToken?.(code)||api?.token();
-          if (token) {
+          const tokens=[...new Set([api?.jollyToken?.(code),api?.browserToken?.(),api?.token()].filter(Boolean))];
+          for (const token of tokens) {
             const check=await api.request('check',{token,code,day:requestedDay,
               time:requestedTime,total:avventoSubtotal,incompatible:false});
-            if (!check.ok && check.reason!=='not_found') reason=api.message(check.reason);
+            if (check.ok) break;
+            if (check.reason!=='not_found') {reason=api.message(check.reason);break;}
           }
-          // Per un codice incollato da un’altra scheda, il bot verifica il numero
-          // del mittente e la validità prima di associare il premio alla richiesta.
+          // Se il browser non riconosce il codice, il bot verifica il mittente
+          // e associa il premio soltanto dopo aver controllato la richiesta.
         }
         if (reason) {
           if (!window.confirm(reason+'\n\nVuoi continuare senza il premio Avvento?')) return;

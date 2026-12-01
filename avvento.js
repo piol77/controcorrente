@@ -2,22 +2,15 @@
   const api=window.CCAvvento;
   const calendar=document.getElementById('avvento-days');
   const status=document.getElementById('avvento-status');
-  const verifyBox=document.getElementById('avvento-whatsapp');
-  const verifyStatus=document.getElementById('avvento-whatsapp-status');
-  const whatsapp=verifyBox.querySelector('a');
-  const pendingKey='cc-avvento-2026-pending';
   const dialog=document.getElementById('avvento-prize');
   const copy=dialog.querySelector('button[data-copy]');
   const date=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Rome'});
   const deadline=new Intl.DateTimeFormat('it-IT',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Rome'});
   let state={};
   let records=[];
-  let pending=readPending();
-  let starting=false;
-  let polling=false;
-  let pollTimer;
-  let loadedToken='';
-  let loadingRecords;
+  let opening=false;
+  let loadPromise;
+  let statusPromise;
   let jollyBusy=false;
   let jollyTimer;
   const jokes=[
@@ -34,18 +27,27 @@
     dialog.querySelector('[data-joke]').textContent=row.prize===0
       ? 'La cuoca dice: «Lo sconto è finto. Il collaudo lo facciamo sul serio.»'
       : jokes[row.prize-1];
-    dialog.querySelector('code').textContent=row.code;
+    const code=dialog.querySelector('code');
+    code.textContent=row.code;
     dialog.querySelector('[data-deadline]').textContent='Prenota entro il '+deadline.format(new Date(row.deadline))+
       '. Ultima data utile per la cena: '+date.format(new Date(row.last_dinner+'T12:00:00Z'))+'.';
     const booking=dialog.querySelector('[data-book]');
-    booking.hidden=copy.hidden=row.state!=='available';
+    const available=row.state==='available' && new Date(row.deadline).getTime()>=Date.now();
+    booking.hidden=copy.hidden=dialog.querySelector('[data-use-code]').hidden=!available;
     booking.href='cena.html';
     booking.onclick=()=>{
       try { sessionStorage.setItem('cc-avvento-2026-code',row.code); } catch {}
     };
     copy.onclick=async()=>{
       try { await navigator.clipboard.writeText(row.code); copy.textContent='Codice copiato'; }
-      catch { copy.textContent='Seleziona il codice e copialo'; }
+      catch {
+        const range=document.createRange();
+        range.selectNodeContents(code);
+        const selection=window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent='Codice selezionato';
+      }
     };
     copy.textContent='Copia codice';
     const confetti=dialog.querySelector('.av-confetti');
@@ -100,7 +102,7 @@
       button.setAttribute('aria-label',day+' dicembre'+(row?', premio disponibile da consultare':button.disabled?', chiuso':', apri il cassettino'));
       button.classList.toggle('opened',Boolean(row));
       if (row) button.addEventListener('click',()=>showPrize(row));
-      else if (!button.disabled) button.addEventListener('click',()=>{void openDoor(button);void start();});
+      else if (!button.disabled) button.addEventListener('click',()=>void reveal(button,iso));
       calendar.append(button);
     }
     if(state.jolly) {
@@ -113,90 +115,34 @@
     }
   }
 
-  function readPending() {
-    try {
-      const row=JSON.parse(sessionStorage.getItem(pendingKey));
-      return row && /^[a-f0-9]{48}$/.test(row.token) && Number.isFinite(row.expires) &&
-        row.expires>Date.now() ? row : null;
-    } catch { return null; }
-  }
-
-  function savePending(row) {
-    pending=row;
-    try {
-      if (row) sessionStorage.setItem(pendingKey,JSON.stringify(row));
-      else sessionStorage.removeItem(pendingKey);
-    } catch {}
-  }
-
-  function showWhatsApp(scroll=false) {
-    whatsapp.href='https://wa.me/393272292006?text='+encodeURIComponent('AVVENTO 2026 '+pending.token);
-    verifyStatus.textContent='Apri WhatsApp, premi Invia sul messaggio già scritto e torna a questa scheda. Premio e codice appariranno automaticamente.';
-    verifyBox.hidden=false;
-    if (scroll) verifyBox.scrollIntoView({block:'nearest'});
-  }
-
-  function stopWaiting() {
-    clearTimeout(pollTimer);
-    savePending(null);
-    verifyBox.hidden=true;
-  }
-
-  async function start() {
-    if (starting) return;
-    if (pending && pending.expires>Date.now()) {
-      showWhatsApp(true);
-      if (pending.sent) void pollPrize();
-      return;
+  function updateRecords(rows) {
+    for (const row of rows) {
+      records=records.filter(entry=>entry.issue_day!==row.issue_day);
+      records.push(row);
     }
-    if (pending) stopWaiting();
-    starting=true;
-    status.textContent='Apertura del cassettino…';
+    draw();
+  }
+
+  async function reveal(button, day) {
+    if (opening) return;
+    opening=true;
+    button.disabled=true;
+    status.textContent='Apro il cassettino…';
+    void openDoor(button);
     try {
-      await loadRecords();
-      const previous=records.find(entry=>entry.issue_day===state.day);
+      await loadPromise;
+      const previous=records.find(entry=>entry.issue_day===day);
       if (previous) {showStatus();showPrize(previous);return;}
-      const result=await api.request('start');
-      if (!result.ok) {status.textContent=api.message(result.reason)+' Tocca di nuovo la casella per riprovare.';return;}
-      savePending({token:result.token,expires:Date.now()+15*60*1000,sent:false});
-      showWhatsApp(true);
-      status.textContent='Verifica il tuo numero per ottenere il premio.';
-    } finally { starting=false; }
-  }
-
-  async function pollPrize() {
-    clearTimeout(pollTimer);
-    if (!pending?.sent || document.hidden || polling) return;
-    if (pending.expires<=Date.now()) {
-      stopWaiting();
-      status.textContent='La verifica è scaduta. Tocca di nuovo la casella di oggi.';
-      return;
-    }
-    polling=true;
-    const token=pending.token;
-    try {
-      const result=await api.request('mine',{token});
-      if (pending?.token!==token) return;
-      if (result.ok) {
-        api.token(token);
-        loadedToken=token;
-        records=result.records;
-        stopWaiting();
-        showStatus();
-        draw();
-        const row=records.find(entry=>entry.issue_day===state.day) || records[0];
-        if (row) showPrize(row);
+      const result=await api.request('reveal',{day,token:api.browserToken(true)});
+      if (!result.ok) {
+        if (result.reason==='day_changed') void refreshStatus();
+        else status.textContent=api.message(result.reason)+' Tocca di nuovo la casella per riprovare.';
         return;
       }
-      verifyStatus.textContent=result.reason==='awaiting_whatsapp'
-        ? 'Se hai inviato il messaggio, attendi qualche secondo qui. Premio e codice appariranno automaticamente.'
-        : 'Il controllo non è riuscito. Riproviamo automaticamente.';
-    } finally {
-      polling=false;
-      if (pending?.token===token && !document.hidden) {
-        pollTimer=setTimeout(()=>void pollPrize(),2500);
-      }
-    }
+      showStatus();
+      showPrize(result.record);
+      updateRecords([result.record]);
+    } finally { opening=false;button.disabled=false; }
   }
 
   function showStatus() {
@@ -206,59 +152,37 @@
       : state.active?'Apri il cassettino di oggi.':'Il calendario è in pausa. Riprova più tardi.';
   }
 
-  async function refreshStatus() {
-    const result=await api.request('status');
-    if (!result.ok) {status.textContent=api.message(result.reason);return;}
-    state=result;
-    showStatus();
-    draw();
-    clearTimeout(jollyTimer);
-    if (state.jolly) {
-      const until=Date.parse('2026-12-01T00:00:00+01:00')-Date.now();
-      jollyTimer=setTimeout(()=>void refreshStatus(),Math.max(1000,Math.min(until+300,3600000)));
-    }
-    if (pending) {
-      showWhatsApp();
-      if (pending.sent) void pollPrize();
-    }
-    await loadRecords();
+  function refreshStatus() {
+    if (statusPromise) return statusPromise;
+    statusPromise=(async()=>{
+      const result=await api.request('status');
+      if (!result.ok) {status.textContent=api.message(result.reason);return;}
+      state=result;
+      showStatus();
+      draw();
+      clearTimeout(jollyTimer);
+      if (state.jolly) {
+        const until=Date.parse('2026-12-01T00:00:00+01:00')-Date.now();
+        jollyTimer=setTimeout(()=>void refreshStatus(),Math.max(1000,Math.min(until+300,3600000)));
+      }
+    })().finally(()=>{statusPromise=undefined;});
+    return statusPromise;
   }
 
   function loadRecords() {
-    const token=api.token();
-    if (!token || token===loadedToken) return;
-    if (loadingRecords?.token===token) return loadingRecords.promise;
-    const promise=api.request('mine',{token}).then(result=>{
-      if (result.ok && api.token()===token) {
-        loadedToken=token;
-        records=result.records;
-        draw();
-      }
-    }).finally(()=>{if (loadingRecords?.token===token) loadingRecords=undefined;});
-    loadingRecords={token,promise};
-    return promise;
+    const tokens=[...new Set([api.browserToken(),api.token()].filter(Boolean))];
+    return Promise.all(tokens.map(token=>api.request('mine',{token}))).then(results=>{
+      for (const result of results) if (result.ok) updateRecords(result.records);
+    });
   }
 
-  whatsapp.addEventListener('click',event=>{
-    if (!pending || pending.expires<=Date.now()) {
-      event.preventDefault();
-      stopWaiting();
-      void start();
-      return;
-    }
-    savePending({...pending,sent:true});
-    verifyStatus.textContent='Premi Invia su WhatsApp e torna qui. Il premio apparirà automaticamente.';
-    pollTimer=setTimeout(()=>void pollPrize(),2500);
-  });
   dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
-  function resume() {
-    if (document.hidden) return;
-    if (!state.day || state.day!==romeDay()) void refreshStatus();
-    else if (pending?.sent) void pollPrize();
-  }
   const romeCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
-  function romeDay() { return romeCalendar.format(new Date()); }
+  function resume() {
+    if (!document.hidden && state.day!==romeCalendar.format(new Date())) void refreshStatus();
+  }
   draw();
+  loadPromise=loadRecords();
   void refreshStatus();
   document.addEventListener('visibilitychange',resume);
   window.addEventListener('focus',resume);

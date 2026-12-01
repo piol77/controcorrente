@@ -56,21 +56,14 @@
       <div class="av-grid" id="avvento-days" aria-label="Cassettini dell’Avvento"></div>
     </div>
     <p class="av-status" id="avvento-status" role="status">Controllo la data di apertura…</p>
-    <section class="promo-panel" id="avvento-whatsapp" hidden>
-      <h2>Verifica il tuo numero</h2>
-      <p id="avvento-whatsapp-status" role="status">Apri WhatsApp, premi Invia sul messaggio già scritto e torna a questa scheda. Premio e codice appariranno automaticamente.</p>
-      <div class="av-actions">
-        <a class="button" target="_blank" rel="noopener noreferrer">Apri WhatsApp</a>
-      </div>
-    </section>
     <section class="promo-panel">
       <h2>Come funziona</h2>
       <ol>
-        <li><strong>Tocca la casella di oggi.</strong> Se hai già ottenuto il premio di oggi, lo rivedi subito.</li>
-        <li><strong>Apri WhatsApp e premi Invia.</strong> Poi torna a questa scheda del calendario: vedrai il premio e il tuo codice appena il numero è verificato.</li>
-        <li><strong>Tocca «Prenota con il premio».</strong> Scegli i piatti dal menù cena, apri «Riepilogo preordine» e completa i dati. Il codice compare nelle note nella stessa scheda. Se manca, copialo dal calendario e incollalo nelle note. Invia la richiesta con lo stesso numero WhatsApp usato per il premio.</li>
+        <li><strong>Tocca la casella di oggi.</strong> Vedrai subito il premio e il suo codice univoco.</li>
+        <li><strong>Tocca «Prenota con il premio»</strong>, scegli i piatti dal menù cena e apri «Riepilogo preordine». Nella stessa scheda, il codice si aggiunge automaticamente alle note.</li>
+        <li><strong>Se il codice manca, tocca «Copia codice»</strong> nel calendario e incollalo nelle note del riepilogo o nel messaggio WhatsApp dell’ordine. Poi premi Invia su WhatsApp e attendi la conferma.</li>
       </ol>
-      <p>Un premio al giorno per numero WhatsApp.</p>
+      <p>Puoi usare un solo premio della stessa giornata per numero WhatsApp.</p>
       <ul>
         <li>Invia la richiesta di prenotazione con il codice nelle note entro 24 ore dall’emissione.</li>
         <li>Scegli una cena dal giorno di emissione al settimo giorno successivo compreso, nei servizi disponibili.</li>
@@ -131,6 +124,7 @@
       <p data-joke></p>
       <p>Il tuo codice <code></code></p>
       <p data-deadline></p>
+      <p data-use-code>Usa «Prenota con il premio» per ritrovare il codice nelle note, oppure copialo e incollalo nel tuo ordine su WhatsApp.</p>
       <div class="av-actions">
         <a class="button" href="cena.html" data-book>Prenota con il premio</a>
         <button type="button" data-copy>Copia codice</button>
@@ -142,8 +136,8 @@
   <script src="ui.js?v=20261113-nav-last-five-v1"></script>
   <script src="site-session.js?v=20261125-contatori-ripristino"></script>
   <script src="walkie.js?v=20261110-risorse-v1"></script>
-  <script src="avvento-api.js?v=20261113-jolly" defer></script>
-  <script src="avvento.js?v=20261201-premio-automatico" defer></script>
+  <script src="avvento-api.js?v=20261201-casella-diretta" defer></script>
+  <script src="avvento.js?v=20261201-casella-diretta" defer></script>
   <script src="avvento-ledger.js?v=20261113-promozioni" defer></script>
   <script src="avvento-admin.js?v=20261113-jolly" defer></script>
 <script src="avviso-chiusura.js?v=20261125" defer></script></body>

@@ -32,6 +32,24 @@
     }
   }
   const tokenKey = 'cc-avvento-2026-session';
+  const browserKey = 'cc-avvento-2026-browser';
+  const tokenPattern = /^[a-f0-9]{48}$/;
+  let browserTicket = '';
+  function browserToken(create = false) {
+    if (browserTicket) return browserTicket;
+    for (const storage of ['localStorage','sessionStorage']) {
+      try {
+        const value = window[storage].getItem(browserKey);
+        if (tokenPattern.test(value || '')) return browserTicket = value;
+      } catch {}
+    }
+    if (!create) return '';
+    browserTicket = Array.from(crypto.getRandomValues(new Uint8Array(24)), n => n.toString(16).padStart(2,'0')).join('');
+    for (const storage of ['localStorage','sessionStorage']) {
+      try { window[storage].setItem(browserKey,browserTicket); break; } catch {}
+    }
+    return browserTicket;
+  }
   function token(value) {
     try {
       if (value) sessionStorage.setItem(tokenKey,value);
@@ -46,5 +64,5 @@
     } catch { return ''; }
   }
   const prizeName=number=>number===0?'Jolly di prova · nessuno sconto':prizes[number-1];
-  window.CCAvvento = Object.freeze({request,token,jollyToken,prizes,prizeName,message: reason => messages[reason] || messages.offline});
+  window.CCAvvento = Object.freeze({request,token,browserToken,jollyToken,prizes,prizeName,message: reason => messages[reason] || messages.offline});
 })();
