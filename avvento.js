@@ -36,9 +36,16 @@
     booking.hidden=copy.hidden=dialog.querySelector('[data-use-code]').hidden=!available;
     booking.href='cena.html';
     booking.onclick=event=>{
-      try { sessionStorage.setItem('cc-avvento-2026-code',row.code); } catch {}
-      // La pagina di destinazione si apre dentro il documento corrente.
-      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) dialog.close();
+      let keepAudio=false;
+      try {
+        sessionStorage.setItem('cc-avvento-2026-code',row.code);
+        keepAudio=sessionStorage.getItem('cc-jazz-session-enabled-v2')==='on' ||
+          sessionStorage.getItem('cc-walkie-enabled-session-v1')==='on';
+      } catch {}
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // Usa la navigazione di Chrome nella stessa scheda, salvo una sessione audio attiva.
+      booking.target=keepAudio?'_self':'_top';
+      dialog.close();
     };
     copy.onclick=async()=>{
       try { await navigator.clipboard.writeText(row.code); copy.textContent='Codice copiato'; }
