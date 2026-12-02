@@ -1,6 +1,6 @@
 {
-  "lunchUpdatedAt": "2026-12-01",
-  "lunchDateLabel": "Martedì 1 dicembre 2026",
+  "lunchUpdatedAt": "2026-12-02",
+  "lunchDateLabel": "Mercoledì 2 dicembre 2026",
   "dinner": {
     "antipasti": [
       {
@@ -428,231 +428,204 @@
   },
   "lunch": [
     {
-      "name": "Gnocchi di patate al Gorgonzola e barbabietola",
-      "price": 10,
-      "description": "Gnocchi di patate con crema di Gorgonzola e barbabietola.",
+      "name": "Conchigliette con verdure miste, zafferano e guanciale croccante",
+      "price": 12,
+      "description": "Conchigliette con zucchine e carote, zafferano, panna e formaggio, completate da guanciale croccante.",
       "allergens": [
         1,
         7
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261201-gnocchi.png",
+      "dishPhoto": "pranzo-assets/20261202-conchigliette.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Potato gnocchi with Gorgonzola and beetroot",
-          "description": "Potato gnocchi with creamy Gorgonzola and beetroot."
+          "name": "Small shell pasta with mixed vegetables, saffron and crispy guanciale",
+          "description": "Small shell pasta with zucchini, carrots, saffron, cream and cheese, finished with crispy cured pork cheek."
         },
         "zh": {
-          "name": "戈贡佐拉奶酪甜菜根土豆团子",
-          "description": "土豆团子配戈贡佐拉奶酪酱和甜菜根。"
+          "name": "藏红花时蔬脆猪颊肉贝壳面",
+          "description": "小贝壳面配西葫芦、胡萝卜、藏红花、奶油和奶酪，佐以酥脆腌猪颊肉。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
       }
     },
     {
-      "name": "Risotto con porri e salsiccia",
-      "price": 10,
-      "description": "Risotto con porri e salsiccia, mantecato con burro e formaggio.",
-      "allergens": [
-        7
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261201-risotto.png",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Leek and sausage risotto",
-          "description": "Risotto with leeks and sausage, finished with butter and cheese."
-        },
-        "zh": {
-          "name": "韭葱香肠烩饭",
-          "description": "韭葱与香肠烩饭，加入黄油和奶酪拌匀。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
-        "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Tagliatelle con carciofi e mandorle",
-      "price": 13,
-      "description": "Tagliatelle con carciofi e mandorle.",
-      "allergens": [
-        1,
-        8
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261201-tagliatelle.png",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Tagliatelle with artichokes and almonds",
-          "description": "Tagliatelle pasta with artichokes and almonds."
-        },
-        "zh": {
-          "name": "朝鲜蓟杏仁宽面",
-          "description": "宽面搭配朝鲜蓟和杏仁。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
-        "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Bucatini al sugo di orata e olive, leggermente piccanti",
+      "name": "Fusilli con branzino, zucchine e pomodorini",
       "price": 12,
-      "description": "Bucatini con sugo di orata, olive e una lieve nota piccante.",
+      "description": "Fusilli con branzino, zucchine e pomodorini.",
       "allergens": [
         1,
         4
       ],
       "icon": "Fish",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261201-bucatini.png",
+      "dishPhoto": "pranzo-assets/20261202-fusilli.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Bucatini with sea bream and olives, mildly spicy",
-          "description": "Bucatini with sea bream sauce, olives and a mild spicy note."
+          "name": "Fusilli with sea bass, zucchini and cherry tomatoes",
+          "description": "Fusilli pasta with sea bass, zucchini and cherry tomatoes."
         },
         "zh": {
-          "name": "微辣鲷鱼橄榄粗通心面",
-          "description": "粗通心面搭配鲷鱼酱、橄榄和微辣风味。"
+          "name": "海鲈鱼西葫芦小番茄螺旋面",
+          "description": "螺旋面搭配海鲈鱼、西葫芦和小番茄。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
       }
     },
     {
-      "name": "Lonza di maiale con crema di broccoli",
+      "name": "Rigatoni cacio e pepe",
       "price": 10,
-      "description": "Lonza di maiale con crema di broccoli, formaggio e panna.",
+      "description": "Rigatoni con crema di formaggio e pepe nero.",
       "allergens": [
+        1,
         7
       ],
       "icon": "Utensils",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261201-lonza.png",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261202-rigatoni.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Pork loin with broccoli cream",
-          "description": "Pork loin with broccoli cream, cheese and cream."
+          "name": "Rigatoni cacio e pepe",
+          "description": "Rigatoni with a creamy cheese and black pepper sauce."
         },
         "zh": {
-          "name": "西兰花奶油酱猪里脊",
-          "description": "猪里脊配西兰花奶油酱、奶酪和奶油。"
+          "name": "奶酪黑胡椒粗管面",
+          "description": "粗管面拌浓郁奶酪酱和黑胡椒。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
       }
     },
     {
-      "name": "Straccetti di pollo al sedano con riso bianco",
-      "price": 10,
-      "description": "Straccetti di pollo con sedano, accompagnati da riso bianco.",
+      "name": "Spaghetti con crema di broccoli e cozze",
+      "price": 11,
+      "description": "Spaghetti avvolti in crema di broccoli, con cozze.",
       "allergens": [
-        9
+        1,
+        14
+      ],
+      "icon": "Shell",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261202-spaghetti.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Spaghetti with broccoli cream and mussels",
+          "description": "Spaghetti coated in broccoli cream, with mussels."
+        },
+        "zh": {
+          "name": "西兰花泥贻贝意大利细面",
+          "description": "意大利细面裹西兰花泥，搭配贻贝。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-02",
+        "tool": "image_gen",
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
+      }
+    },
+    {
+      "name": "Bocconcini di pollo alle arachidi con verdure e riso bianco",
+      "price": 10,
+      "description": "Bocconcini di pollo con arachidi, zucchine, carote, porri, peperoni e salsa di soia, accompagnati da riso bianco.",
+      "allergens": [
+        5,
+        6
       ],
       "icon": "Utensils",
       "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261201-pollo.png",
+      "dishPhoto": "pranzo-assets/20261202-pollo.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Chicken strips with celery and white rice",
-          "description": "Chicken strips with celery, served with plain white rice."
+          "name": "Chicken bites with peanuts, vegetables and white rice",
+          "description": "Chicken bites with peanuts, zucchini, carrots, leeks, peppers and soy sauce, served with white rice."
         },
         "zh": {
-          "name": "芹菜鸡肉丝配白米饭",
-          "description": "鸡肉丝与芹菜同炒，搭配白米饭。"
+          "name": "花生时蔬鸡肉块配白米饭",
+          "description": "鸡肉块搭配花生、西葫芦、胡萝卜、韭葱、甜椒和酱油，佐白米饭。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
       }
     },
     {
-      "name": "Filetti di orata con broccoli saltati",
+      "name": "Filetti di branzino al limone con fagiolini saltati",
       "price": 12,
-      "description": "Filetti di orata accompagnati da broccoli saltati.",
+      "description": "Filetti di branzino al limone, accompagnati da fagiolini saltati.",
       "allergens": [
         4
       ],
       "icon": "Fish",
       "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261201-filetti.png",
+      "dishPhoto": "pranzo-assets/20261202-branzino.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Sea bream fillets with sautéed broccoli",
-          "description": "Sea bream fillets served with sautéed broccoli."
+          "name": "Lemon sea bass fillets with sautéed green beans",
+          "description": "Sea bass fillets with lemon, served with sautéed green beans."
         },
         "zh": {
-          "name": "鲷鱼片配清炒西兰花",
-          "description": "鲷鱼片搭配清炒西兰花。"
+          "name": "柠檬海鲈鱼柳配炒四季豆",
+          "description": "柠檬风味海鲈鱼柳，搭配清炒四季豆。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
       }
     },
     {
-      "name": "Orata alla griglia con patate (solo su prenotazione)",
+      "name": "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico",
       "price": 12,
-      "description": "Orata alla griglia con patate, disponibile solo su prenotazione.",
+      "description": "Finocchi, arancia, salmone fresco e avocado, conditi con aceto balsamico.",
       "allergens": [
         4
       ],
       "icon": "Fish",
       "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261201-orata.png",
+      "dishPhoto": "pranzo-assets/20261202-insalata.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Grilled sea bream with potatoes (advance booking only)",
-          "description": "Grilled sea bream served with potatoes, available by advance booking only."
+          "name": "Fennel, orange, fresh salmon and avocado salad with balsamic vinegar",
+          "description": "Fennel, orange, fresh salmon and avocado dressed with balsamic vinegar."
         },
         "zh": {
-          "name": "烤鲷鱼配土豆（须提前预订）",
-          "description": "烤鲷鱼搭配土豆，仅接受提前预订。"
+          "name": "茴香橙子鲜三文鱼牛油果沙拉配意式香醋",
+          "description": "茴香、橙子、鲜三文鱼和牛油果，佐意式香醋。"
         }
       },
-      "orderNotice": "Solo su prenotazione.",
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante. Riferimenti web non usati perché con ingredienti differenti."
       }
     }
   ],

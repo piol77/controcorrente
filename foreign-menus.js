@@ -6,79 +6,63 @@
 
   const LUNCH={
   "en": {
-    "Spaghetti con porri, salsiccia e poca panna": [
-      "Spaghetti with leeks, sausage and a touch of cream",
-      "Spaghetti with leeks and sausage, lightly finished with cream."
+    "Conchigliette con verdure miste, zafferano e guanciale croccante": [
+      "Small shell pasta with mixed vegetables, saffron and crispy guanciale",
+      "Small shell pasta with zucchini, carrots, saffron, cream and cheese, finished with crispy cured pork cheek."
     ],
-    "Casarecce con orata, patate e zafferano": [
-      "Casarecce with sea bream, potatoes and saffron",
-      "Casarecce pasta with sea bream and potatoes, delicately scented with saffron."
+    "Fusilli con branzino, zucchine e pomodorini": [
+      "Fusilli with sea bass, zucchini and cherry tomatoes",
+      "Fusilli pasta with sea bass, zucchini and cherry tomatoes."
     ],
-    "Linguine ai frutti di mare con poco pomodoro": [
-      "Seafood linguine with a little tomato",
-      "Linguine with shrimp*, king prawns*, clams and mussels, with a touch of tomato."
+    "Rigatoni cacio e pepe": [
+      "Rigatoni cacio e pepe",
+      "Rigatoni with a creamy cheese and black pepper sauce."
     ],
-    "Fusilli con crema di broccoli, stracciatella e mandorle": [
-      "Fusilli with broccoli cream, stracciatella and almonds",
-      "Fusilli coated in broccoli cream, with stracciatella cheese and almonds."
+    "Spaghetti con crema di broccoli e cozze": [
+      "Spaghetti with broccoli cream and mussels",
+      "Spaghetti coated in broccoli cream, with mussels."
     ],
-    "Orata alla griglia con verza e carote saltate": [
-      "Grilled sea bream with sautéed savoy cabbage and carrots",
-      "Grilled sea bream served with sautéed savoy cabbage and carrots."
+    "Bocconcini di pollo alle arachidi con verdure e riso bianco": [
+      "Chicken bites with peanuts, vegetables and white rice",
+      "Chicken bites with peanuts, zucchini, carrots, leeks, peppers and soy sauce, served with white rice."
     ],
-    "Salmone alla griglia con verza e carote saltate": [
-      "Grilled salmon with sautéed savoy cabbage and carrots",
-      "Grilled salmon served with sautéed savoy cabbage and carrots."
+    "Filetti di branzino al limone con fagiolini saltati": [
+      "Lemon sea bass fillets with sautéed green beans",
+      "Sea bass fillets with lemon, served with sautéed green beans."
     ],
-    "Branzino alla griglia con verza e carote saltate": [
-      "Grilled sea bass with sautéed savoy cabbage and carrots",
-      "Grilled sea bass served with sautéed savoy cabbage and carrots."
-    ],
-    "Scaloppine di pollo al Marsala con patate al prezzemolo": [
-      "Chicken escalopes with Marsala and parsley potatoes",
-      "Chicken escalopes in Marsala sauce, served with parsley potatoes."
-    ],
-    "Insalatona di finocchi, arancia, bocconcini di salmone fresco e avocado con aceto balsamico": [
-      "Fennel, orange and avocado salad with fresh salmon bites and balsamic vinegar",
-      "Shaved fennel, orange, bite-sized pieces of fresh salmon and avocado dressed with balsamic vinegar."
+    "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico": [
+      "Fennel, orange, fresh salmon and avocado salad with balsamic vinegar",
+      "Fennel, orange, fresh salmon and avocado dressed with balsamic vinegar."
     ]
   },
   "zh": {
-    "Spaghetti con porri, salsiccia e poca panna": [
-      "韭葱香肠意大利细面配少许奶油",
-      "意大利细面搭配韭葱和香肠，以少许奶油拌匀。"
+    "Conchigliette con verdure miste, zafferano e guanciale croccante": [
+      "藏红花时蔬脆猪颊肉贝壳面",
+      "小贝壳面配西葫芦、胡萝卜、藏红花、奶油和奶酪，佐以酥脆腌猪颊肉。"
     ],
-    "Casarecce con orata, patate e zafferano": [
-      "藏红花鲷鱼土豆短卷面",
-      "短卷面搭配鲷鱼和土豆，带有藏红花的清香。"
+    "Fusilli con branzino, zucchine e pomodorini": [
+      "海鲈鱼西葫芦小番茄螺旋面",
+      "螺旋面搭配海鲈鱼、西葫芦和小番茄。"
     ],
-    "Linguine ai frutti di mare con poco pomodoro": [
-      "少许番茄海鲜扁意面",
-      "扁意面搭配虾仁*、大虾*、蛤蜊和贻贝，佐少许番茄。"
+    "Rigatoni cacio e pepe": [
+      "奶酪黑胡椒粗管面",
+      "粗管面拌浓郁奶酪酱和黑胡椒。"
     ],
-    "Fusilli con crema di broccoli, stracciatella e mandorle": [
-      "西兰花奶酪杏仁螺旋面",
-      "螺旋面裹上西兰花泥，搭配斯特拉恰泰拉奶酪和杏仁。"
+    "Spaghetti con crema di broccoli e cozze": [
+      "西兰花泥贻贝意大利细面",
+      "意大利细面裹西兰花泥，搭配贻贝。"
     ],
-    "Orata alla griglia con verza e carote saltate": [
-      "烤鲷鱼配炒皱叶甘蓝和胡萝卜",
-      "烤鲷鱼，搭配清炒皱叶甘蓝和胡萝卜。"
+    "Bocconcini di pollo alle arachidi con verdure e riso bianco": [
+      "花生时蔬鸡肉块配白米饭",
+      "鸡肉块搭配花生、西葫芦、胡萝卜、韭葱、甜椒和酱油，佐白米饭。"
     ],
-    "Salmone alla griglia con verza e carote saltate": [
-      "烤三文鱼配炒皱叶甘蓝和胡萝卜",
-      "烤三文鱼，搭配清炒皱叶甘蓝和胡萝卜。"
+    "Filetti di branzino al limone con fagiolini saltati": [
+      "柠檬海鲈鱼柳配炒四季豆",
+      "柠檬风味海鲈鱼柳，搭配清炒四季豆。"
     ],
-    "Branzino alla griglia con verza e carote saltate": [
-      "烤海鲈鱼配炒皱叶甘蓝和胡萝卜",
-      "烤海鲈鱼，搭配清炒皱叶甘蓝和胡萝卜。"
-    ],
-    "Scaloppine di pollo al Marsala con patate al prezzemolo": [
-      "马沙拉酒汁鸡肉薄片配欧芹土豆",
-      "鸡肉薄片佐马沙拉酒汁，搭配欧芹土豆。"
-    ],
-    "Insalatona di finocchi, arancia, bocconcini di salmone fresco e avocado con aceto balsamico": [
-      "茴香橙子鲜三文鱼块牛油果沙拉配意式香醋",
-      "茴香、橙子、鲜三文鱼块和牛油果拌意式香醋。"
+    "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico": [
+      "茴香橙子鲜三文鱼牛油果沙拉配意式香醋",
+      "茴香、橙子、鲜三文鱼和牛油果，佐意式香醋。"
     ]
   }
 };
