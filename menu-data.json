@@ -416,12 +416,12 @@
             "description": "三文鱼裹香脆芝麻，搭配炒四季豆。"
           }
         },
-        "dishPhoto": "cena-assets/20261128-salmone-sesamo-fagiolini.png",
+        "dishPhoto": "cena-assets/20261202-salmone-sesamo-verza-viola.webp",
         "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-11-28",
+          "type": "AI-edited illustrative food image",
+          "date": "2026-12-02",
           "tool": "image_gen",
-          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
+          "note": "Sostituiti i fagiolini con verza viola cruda all’aceto balsamico nella foto illustrativa."
         }
       },
       {
