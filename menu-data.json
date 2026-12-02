@@ -423,6 +423,26 @@
           "tool": "image_gen",
           "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
         }
+      },
+      {
+        "name": "Filetti di suino ai funghi misti",
+        "price": 14,
+        "description": "Filetti di suino con funghi misti e poca panna.",
+        "allergens": [
+          7
+        ],
+        "icon": "Utensils",
+        "orderCourse": "Secondo",
+        "translations": {
+          "en": {
+            "name": "Pork fillets with mixed mushrooms",
+            "description": "Pork fillets with mixed mushrooms and a little cream."
+          },
+          "zh": {
+            "name": "杂菌奶油猪柳",
+            "description": "猪柳配混合蘑菇和少量奶油。"
+          }
+        }
       }
     ]
   },
