@@ -426,6 +426,7 @@
       },
       {
         "name": "Filetti di suino ai funghi misti",
+        "dishPhoto": "cena-assets/20261202-filetti-suino-funghi-misti.webp",
         "price": 14,
         "description": "Filetti di suino con funghi misti e poca panna.",
         "allergens": [
