@@ -182,31 +182,24 @@
         }
       },
       {
-        "name": "Orecchiette con crema di cime di rapa, guanciale croccante e Parmigiano",
-        "price": 12,
-        "description": "Orecchiette avvolte in crema di cime di rapa, con guanciale croccante e Parmigiano.",
+        "name": "Fusilli con crema di zucchine e cozze",
+        "price": 12.5,
+        "description": "Fusilli con crema di zucchine e cozze.",
         "allergens": [
           1,
-          7
+          14
         ],
         "icon": "Utensils",
         "orderCourse": "Primo",
         "translations": {
           "en": {
-            "name": "Orecchiette with turnip-top cream, crisp guanciale and Parmigiano",
-            "description": "Orecchiette coated in turnip-top cream, with crisp cured pork jowl and Parmigiano."
+            "name": "Fusilli with zucchini cream and mussels",
+            "description": "Fusilli with creamy zucchini and mussels."
           },
           "zh": {
-            "name": "芜菁叶脆猪颊肉帕玛森猫耳面",
-            "description": "猫耳面拌芜菁叶浓浆，配酥脆腌猪颊肉和帕玛森奶酪。"
+            "name": "西葫芦酱贻贝螺旋面",
+            "description": "螺旋面搭配西葫芦酱和贻贝。"
           }
-        },
-        "dishPhoto": "cena-assets/20261127-orecchiette-cime-rapa-guanciale-parmigiano.webp",
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-11-27",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
         }
       },
       {
@@ -345,9 +338,9 @@
         }
       },
       {
-        "name": "Salmone in crosta di sesamo con fagiolini saltati",
+        "name": "Salmone in crosta di sesamo con verza viola cruda all’aceto balsamico",
         "price": 14,
-        "description": "Salmone in crosta croccante di sesamo, accompagnato da fagiolini saltati.",
+        "description": "Salmone in crosta croccante di sesamo, accompagnato da verza viola cruda all’aceto balsamico.",
         "allergens": [
           4,
           11
@@ -356,12 +349,12 @@
         "orderCourse": "Secondo",
         "translations": {
           "en": {
-            "name": "Sesame-crusted salmon with sautéed green beans",
-            "description": "Salmon with a crisp sesame crust, served with sautéed green beans."
+            "name": "Sesame-crusted salmon with raw red cabbage and balsamic vinegar",
+            "description": "Salmon with a crisp sesame crust, served with raw red cabbage and balsamic vinegar."
           },
           "zh": {
-            "name": "芝麻脆皮三文鱼配炒四季豆",
-            "description": "三文鱼裹香脆芝麻，搭配炒四季豆。"
+            "name": "芝麻脆皮三文鱼配生紫甘蓝和意大利黑醋",
+            "description": "香脆芝麻裹三文鱼，搭配生紫甘蓝和意大利黑醋。"
           }
         },
         "dishPhoto": "cena-assets/20261202-salmone-sesamo-verza-viola.webp",
@@ -678,6 +671,34 @@
         "date": "2026-12-01",
         "tool": "reused existing asset",
         "note": "Immagine illustrativa coordinata già usata per gli gnocchi del pranzo."
+      }
+    },
+    {
+      "name": "Mafaldine con crema di Brie, salsiccia e zucchine",
+      "price": 10,
+      "description": "Mafaldine con crema di Brie, salsiccia e zucchine.",
+      "allergens": [
+        1,
+        7
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261203-mafaldine.webp",
+      "translations": {
+        "en": {
+          "name": "Mafaldine with Brie cream, sausage and zucchini",
+          "description": "Mafaldine with creamy Brie, sausage and zucchini."
+        },
+        "zh": {
+          "name": "布里奶酪香肠西葫芦波浪面",
+          "description": "波浪面配布里奶酪酱、香肠和西葫芦。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-03",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
       }
     },
     {
