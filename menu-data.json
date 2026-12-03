@@ -107,33 +107,6 @@
           "tool": "image_gen",
           "note": "Existing illustrative photograph edited to show a more generous portion on absorbent paper with a lemon slice."
         }
-      },
-      {
-        "name": "Cozze di Sardegna alla marinara con poco pomodoro",
-        "price": 10,
-        "description": "Cozze di Sardegna alla marinara, con un tocco di pomodoro.",
-        "allergens": [
-          14
-        ],
-        "icon": "Shell",
-        "orderCourse": "Antipasto",
-        "translations": {
-          "en": {
-            "name": "Sardinian mussels marinara with a little tomato",
-            "description": "Sardinian mussels cooked marinara-style with a touch of tomato."
-          },
-          "zh": {
-            "name": "少许番茄的撒丁岛贻贝",
-            "description": "撒丁岛贻贝以意式海员风味烹调，加入少许番茄。"
-          }
-        },
-        "dishPhoto": "cena-assets/20261127-cozze-sardegna-marinara.webp",
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-11-27",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
-        }
       }
     ],
     "primi": [
@@ -418,6 +391,31 @@
             "name": "杂菌奶油猪柳",
             "description": "猪柳配混合蘑菇和少量奶油。"
           }
+        }
+      },
+      {
+        "name": "Bistecca di vitello alla griglia con patate al forno",
+        "price": 18,
+        "description": "Bistecca di vitello alla griglia, servita con patate dorate al forno.",
+        "allergens": [],
+        "icon": "Utensils",
+        "orderCourse": "Secondo",
+        "translations": {
+          "en": {
+            "name": "Grilled veal steak with roasted potatoes",
+            "description": "Grilled veal steak served with golden oven-roasted potatoes."
+          },
+          "zh": {
+            "name": "烤小牛排配烤土豆",
+            "description": "炭烤小牛排搭配金黄烤土豆。"
+          }
+        },
+        "dishPhoto": "cena-assets/20261127-bistecca-vitello-patate.webp",
+        "photoSource": {
+          "type": "AI-generated illustrative food image",
+          "date": "2026-11-27",
+          "tool": "image_gen",
+          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
         }
       }
     ]
