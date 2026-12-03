@@ -37,7 +37,7 @@
         "description": "Dorati e croccanti, con un cuore tenero e tutto il gusto del carciofo.",
         "allergens": [],
         "icon": "Leaf",
-        "dishPhoto": "cena-assets/carciofi-fritti-20261030.png",
+        "dishPhoto": "cena-assets/20261203-carciofi-coerente.webp",
         "translations": {
           "en": {
             "name": "Fried artichokes",
@@ -50,9 +50,9 @@
         },
         "photoSource": {
           "type": "AI-generated illustrative image, optimized website thumbnail",
-          "date": "2026-10-30",
+          "date": "2026-12-03",
           "tool": "image_gen",
-          "note": "Original HD generated illustration with ivory plate and navy table; web thumbnail uploaded via Canva/GitHub Actions; not actual restaurant photography."
+          "note": "Nuova immagine illustrativa nitida dei carciofi fritti, su piatto avorio e fondo blu marino; non è una fotografia del ristorante."
         }
       },
       {
@@ -191,6 +191,13 @@
         ],
         "icon": "Utensils",
         "orderCourse": "Primo",
+        "dishPhoto": "cena-assets/20261203-fusilli-coerente.webp",
+        "photoSource": {
+          "type": "AI-edited illustrative food image",
+          "date": "2026-12-03",
+          "tool": "image_gen",
+          "note": "Ricostruzione dalla foto illustrativa del piatto: fusilli, crema di zucchine e cozze su piatto avorio, fondo blu marino e luce coordinata; non è una fotografia del ristorante."
+        },
         "translations": {
           "en": {
             "name": "Fusilli with zucchini cream and mussels",
@@ -654,7 +661,7 @@
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261201-gnocchi.png",
+      "dishPhoto": "offerta-assets/20261203-gnocchi-coerente.webp",
       "photoLayout": "side",
       "translations": {
         "en": {
@@ -667,10 +674,10 @@
         }
       },
       "photoSource": {
-        "type": "Reused coordinated illustrative food image",
-        "date": "2026-12-01",
-        "tool": "reused existing asset",
-        "note": "Immagine illustrativa coordinata già usata per gli gnocchi del pranzo."
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-03",
+        "tool": "image_gen",
+        "note": "Gnocchi al burro e Gorgonzola senza barbabietola, su piatto avorio e fondo blu marino; non è una fotografia del ristorante."
       }
     },
     {
