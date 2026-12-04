@@ -56,29 +56,31 @@
         }
       },
       {
-        "name": "Peperoni alla monferrina",
-        "price": 8,
-        "description": "Peperoni arrostiti, dolci e morbidi, con aglio e acciuga. La scarpetta è quasi d’obbligo.",
+        "name": "Vitello tonnato",
+        "price": 12,
+        "description": "Fettine di vitello con salsa tonnata, uova e acciughe.",
         "allergens": [
+          3,
           4
         ],
-        "icon": "Leaf",
-        "dishPhoto": "cena-assets/peperoni-alla-monferrina-acciuga-20261120.webp",
+        "icon": "Fish",
+        "orderCourse": "Antipasto",
+        "dishPhoto": "cena-assets/20261204-vitello-tonnato.webp",
+        "photoSource": {
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-04",
+          "tool": "image_gen",
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+        },
         "translations": {
           "en": {
-            "name": "Monferrato-style peppers",
-            "description": "Sweet, tender roasted peppers with garlic and anchovy. You’ll want to mop up every last drop."
+            "name": "Vitello tonnato",
+            "description": "Thin slices of veal with tuna sauce, eggs and anchovies."
           },
           "zh": {
-            "name": "蒙费拉托风味甜椒",
-            "description": "香甜软嫩的烤甜椒，配蒜和凤尾鱼。好吃到想把盘里的汁都蘸干净。"
+            "name": "金枪鱼酱小牛肉",
+            "description": "薄切小牛肉佐金枪鱼酱、鸡蛋和凤尾鱼。"
           }
-        },
-        "photoSource": {
-          "type": "AI-edited illustrative image",
-          "date": "2026-11-20",
-          "tool": "image_gen",
-          "note": "Existing illustrative photograph edited to show anchovy alongside the garlic and roasted peppers."
         }
       },
       {
@@ -182,37 +184,37 @@
         }
       },
       {
-        "name": "Fusilli con crema di zucchine e cozze",
+        "name": "Fusilli con crema di broccoli e cozze",
         "price": 12.5,
-        "description": "Fusilli con crema di zucchine e cozze.",
+        "description": "Fusilli con crema di broccoli e cozze.",
         "allergens": [
           1,
           14
         ],
         "icon": "Utensils",
         "orderCourse": "Primo",
-        "dishPhoto": "cena-assets/20261203-fusilli-coerente.webp",
+        "dishPhoto": "cena-assets/20261204-fusilli-broccoli-cozze.webp",
         "photoSource": {
-          "type": "AI-edited illustrative food image",
-          "date": "2026-12-03",
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-04",
           "tool": "image_gen",
-          "note": "Ricostruzione dalla foto illustrativa del piatto: fusilli, crema di zucchine e cozze su piatto avorio, fondo blu marino e luce coordinata; non è una fotografia del ristorante."
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         },
         "translations": {
           "en": {
-            "name": "Fusilli with zucchini cream and mussels",
-            "description": "Fusilli with creamy zucchini and mussels."
+            "name": "Fusilli with broccoli cream and mussels",
+            "description": "Fusilli with broccoli cream and mussels."
           },
           "zh": {
-            "name": "西葫芦酱贻贝螺旋面",
-            "description": "螺旋面搭配西葫芦酱和贻贝。"
+            "name": "西兰花酱贻贝螺旋面",
+            "description": "螺旋面搭配西兰花酱和贻贝。"
           }
         }
       },
       {
-        "name": "Linguine con stracciatella, gamberetti* e granella di pistacchi",
+        "name": "Linguine con burrata, gamberetti* e granella di pistacchi",
         "price": 13,
-        "description": "Linguine con stracciatella, gamberetti* e granella di pistacchi.",
+        "description": "Linguine con burrata, gamberetti* e granella di pistacchi.",
         "allergens": [
           1,
           2,
@@ -223,20 +225,20 @@
         "orderCourse": "Primo",
         "translations": {
           "en": {
-            "name": "Linguine with stracciatella, shrimp* and chopped pistachios",
-            "description": "Linguine with stracciatella cheese and shrimp*, finished with chopped pistachios."
+            "name": "Linguine with burrata, shrimp* and chopped pistachios",
+            "description": "Linguine with burrata, shrimp* and chopped pistachios."
           },
           "zh": {
-            "name": "斯特拉恰泰拉奶酪虾仁*开心果扁意面",
-            "description": "扁意面搭配斯特拉恰泰拉奶酪和虾仁*，撒上开心果碎。"
+            "name": "布拉塔奶酪虾仁*开心果扁意面",
+            "description": "扁意面搭配布拉塔奶酪、虾仁*和开心果碎。"
           }
         },
-        "dishPhoto": "cena-assets/20261127-linguine-gamberetti-burrata-pistacchi.webp",
+        "dishPhoto": "cena-assets/20261204-linguine-burrata-gamberetti-pistacchi.webp",
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-11-27",
+          "date": "2026-12-04",
           "tool": "image_gen",
-          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       }
     ],
@@ -281,30 +283,31 @@
         }
       },
       {
-        "name": "Filetti di branzino in crosta di mandorle con verza e carote saltate",
+        "name": "Filetti di branzino in crosta di mandorle con verdure miste saltate (carote, zucchine, piselli, patate, cipolla e sedano)",
         "price": 14,
-        "description": "Filetti di branzino in crosta croccante di mandorle, serviti con verza e carote saltate.",
+        "description": "Filetti di branzino in crosta di mandorle, con carote, zucchine, piselli, patate, cipolla e sedano saltati.",
         "allergens": [
           4,
-          8
+          8,
+          9
         ],
         "icon": "Fish",
-        "dishPhoto": "cena-assets/20261127-branzino-mandorle-verza-carote.webp",
+        "dishPhoto": "cena-assets/20261204-branzino-mandorle-verdure.webp",
         "translations": {
           "en": {
-            "name": "Almond-crusted sea bass fillets with sautéed savoy cabbage and carrots",
-            "description": "Sea bass fillets with a crisp almond crust, served with sautéed savoy cabbage and carrots."
+            "name": "Almond-crusted sea bass fillets with sautéed mixed vegetables (carrots, zucchini, peas, potatoes, onion and celery)",
+            "description": "Almond-crusted sea bass fillets with sautéed carrots, zucchini, peas, potatoes, onion and celery."
           },
           "zh": {
-            "name": "杏仁脆皮海鲈鱼柳配炒皱叶甘蓝和胡萝卜",
-            "description": "香脆杏仁裹烤海鲈鱼柳，搭配清炒皱叶甘蓝和胡萝卜。"
+            "name": "杏仁脆皮海鲈鱼柳配炒时蔬（胡萝卜、西葫芦、豌豆、土豆、洋葱和芹菜）",
+            "description": "杏仁脆皮海鲈鱼柳搭配炒胡萝卜、西葫芦、豌豆、土豆、洋葱和芹菜。"
           }
         },
         "photoSource": {
-          "type": "AI-edited illustrative food image",
-          "date": "2026-11-27",
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-04",
           "tool": "image_gen",
-          "note": "Modificato il contorno nella foto illustrativa esistente: verza e carote saltate."
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       },
       {
@@ -655,88 +658,61 @@
   ],
   "offers": [
     {
-      "name": "Gnocchi di patate al burro e Gorgonzola",
-      "price": 10,
-      "description": "Gnocchi di patate con burro e Gorgonzola.",
+      "name": "Gnocchi di patate con crema di peperoni, gorgonzola e noci",
+      "price": 12,
+      "description": "Gnocchi di patate con crema di peperoni, gorgonzola e noci.",
       "allergens": [
         1,
-        7
+        7,
+        8
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "offerta-assets/20261203-gnocchi-coerente.webp",
+      "dishPhoto": "pranzo-assets/20261204-gnocchi-peperoni-gorgonzola-noci.webp",
       "photoLayout": "side",
       "translations": {
         "en": {
-          "name": "Potato gnocchi with butter and Gorgonzola",
-          "description": "Potato gnocchi with butter and Gorgonzola cheese."
+          "name": "Potato gnocchi with pepper cream, Gorgonzola and walnuts",
+          "description": "Potato gnocchi in pepper cream with Gorgonzola and walnuts."
         },
         "zh": {
-          "name": "黄油戈贡佐拉奶酪土豆团子",
-          "description": "土豆团子搭配黄油和戈贡佐拉奶酪。"
+          "name": "甜椒奶油戈贡佐拉核桃土豆团子",
+          "description": "土豆团子搭配甜椒酱、戈贡佐拉奶酪和核桃。"
         }
       },
       "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "image_gen",
-        "note": "Gnocchi al burro e Gorgonzola senza barbabietola, su piatto avorio e fondo blu marino; non è una fotografia del ristorante."
+        "type": "Existing coordinated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "reused approved lunch asset",
+        "note": "Stessa ricetta del pranzo, stessa foto illustrativa con piatto avorio e fondo blu scuro."
       }
     },
     {
-      "name": "Mafaldine con crema di Brie, salsiccia e zucchine",
+      "name": "Orecchiette con salsiccia e cime di rapa",
       "price": 10,
-      "description": "Mafaldine con crema di Brie, salsiccia e zucchine.",
+      "description": "Orecchiette con salsiccia e cime di rapa saltate.",
       "allergens": [
-        1,
-        7
+        1
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261203-mafaldine.webp",
-      "translations": {
-        "en": {
-          "name": "Mafaldine with Brie cream, sausage and zucchini",
-          "description": "Mafaldine with creamy Brie, sausage and zucchini."
-        },
-        "zh": {
-          "name": "布里奶酪香肠西葫芦波浪面",
-          "description": "波浪面配布里奶酪酱、香肠和西葫芦。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "image_gen",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Lonza di maiale con crema di broccoli",
-      "price": 10,
-      "description": "Lonza di maiale con crema di broccoli, formaggio e panna.",
-      "allergens": [
-        7
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261201-lonza.png",
+      "dishPhoto": "offerta-assets/20261204-orecchiette-salsiccia-cime-rapa.webp",
       "photoLayout": "side",
-      "translations": {
-        "en": {
-          "name": "Pork loin with broccoli cream",
-          "description": "Pork loin with broccoli cream, cheese and cream."
-        },
-        "zh": {
-          "name": "西兰花奶油酱猪里脊",
-          "description": "猪里脊配西兰花奶油酱、奶酪和奶油。"
-        }
-      },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-01",
+        "date": "2026-12-04",
         "tool": "image_gen",
-        "note": "Ricostruzione illustrativa del piatto, piatto avorio su fondo blu marino; non è una fotografia del ristorante."
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      },
+      "translations": {
+        "en": {
+          "name": "Orecchiette with sausage and turnip greens",
+          "description": "Orecchiette with sausage and sautéed turnip greens."
+        },
+        "zh": {
+          "name": "香肠芜菁叶猫耳朵面",
+          "description": "猫耳朵面搭配香肠和炒芜菁叶。"
+        }
       }
     }
   ],
