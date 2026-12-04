@@ -599,6 +599,32 @@
       "orderNotice": "Disponibile solo su prenotazione."
     },
     {
+      "name": "Straccetti di pollo e melanzane con riso bianco al vapore",
+      "price": 10,
+      "description": "Straccetti di pollo saltati con melanzane, accompagnati da riso bianco al vapore.",
+      "allergens": [],
+      "icon": "Utensils",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261204-straccetti-pollo-melanzane-riso.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Chicken strips with eggplant and steamed white rice",
+          "description": "Sautéed chicken strips with eggplant, served with steamed white rice."
+        },
+        "zh": {
+          "name": "茄子鸡肉条配清蒸白米饭",
+          "description": "鸡肉条与茄子同炒，搭配清蒸白米饭。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      }
+    },
+    {
       "name": "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico",
       "price": 12,
       "description": "Finocchi, arancia, salmone fresco e avocado, conditi con aceto balsamico.",
