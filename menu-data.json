@@ -1,6 +1,6 @@
 {
-  "lunchUpdatedAt": "2026-12-03",
-  "lunchDateLabel": "Giovedì 3 dicembre 2026",
+  "lunchUpdatedAt": "2026-12-04",
+  "lunchDateLabel": "Venerdì 4 dicembre 2026",
   "dinner": {
     "antipasti": [
       {
@@ -422,204 +422,181 @@
   },
   "lunch": [
     {
-      "name": "Penne al salmone fresco con poca panna",
-      "price": 12,
-      "description": "Penne con salmone fresco e un tocco di panna.",
-      "allergens": [
-        1,
-        4,
-        7
-      ],
-      "icon": "Fish",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/penne-salmone-fresco-20261029.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Penne with fresh salmon and a little cream",
-          "description": "Penne with fresh salmon and a touch of cream."
-        },
-        "zh": {
-          "name": "少量奶油鲜三文鱼通心粉",
-          "description": "通心粉搭配鲜三文鱼和少量奶油。"
-        }
-      },
-      "photoSource": {
-        "type": "Existing coordinated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "reused existing asset",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Casarecce con melanzane e orata, leggermente al pomodoro",
-      "price": 12,
-      "description": "Casarecce con melanzane e orata, con un tocco di pomodoro.",
-      "allergens": [
-        1,
-        4
-      ],
-      "icon": "Fish",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/casarecce-melanzane-branzino-20261105.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Casarecce with aubergine and sea bream in a light tomato sauce",
-          "description": "Casarecce with aubergine, sea bream and a little tomato."
-        },
-        "zh": {
-          "name": "茄子海鲷番茄酱卷边面",
-          "description": "卷边面搭配茄子、海鲷和少量番茄。"
-        }
-      },
-      "photoSource": {
-        "type": "Existing coordinated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "reused existing asset",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Mafaldine con crema di Brie, salsiccia e zucchine",
+      "name": "Gnocchi di patate con crema di peperoni, gorgonzola e noci",
       "price": 10,
-      "description": "Mafaldine con crema di Brie, salsiccia e zucchine.",
+      "description": "Gnocchi di patate con crema di peperoni, gorgonzola e noci.",
       "allergens": [
         1,
-        7
+        7,
+        8
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261203-mafaldine.webp",
+      "dishPhoto": "pranzo-assets/20261204-gnocchi-peperoni-gorgonzola-noci.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Mafaldine with Brie cream, sausage and zucchini",
-          "description": "Mafaldine with creamy Brie, sausage and zucchini."
+          "name": "Potato gnocchi with pepper cream, Gorgonzola and walnuts",
+          "description": "Potato gnocchi in pepper cream with Gorgonzola and walnuts."
         },
         "zh": {
-          "name": "布里奶酪香肠西葫芦波浪面",
-          "description": "波浪面配布里奶酪酱、香肠和西葫芦。"
+          "name": "甜椒奶油戈贡佐拉核桃土豆团子",
+          "description": "土豆团子搭配甜椒酱、戈贡佐拉奶酪和核桃。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "tool": "image_gen",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
       }
     },
     {
-      "name": "Fusilli con crema di broccoli e pecorino",
+      "name": "Udon con pollo, gamberetti* e verdure",
       "price": 10,
-      "description": "Fusilli avvolti in crema di broccoli con pecorino.",
+      "description": "Udon con pollo, gamberetti*, carote, zucchine e verza.",
       "allergens": [
         1,
-        7
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261203-fusilli.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Fusilli with broccoli cream and Pecorino",
-          "description": "Fusilli coated in broccoli cream with Pecorino cheese."
-        },
-        "zh": {
-          "name": "西兰花奶油羊奶酪螺旋面",
-          "description": "螺旋面拌西兰花酱，配羊奶酪。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "image_gen",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Milanese di pollo con cavolo viola crudo all’aceto balsamico",
-      "price": 10,
-      "description": "Cotoletta di pollo alla milanese con cavolo viola crudo condito con aceto balsamico.",
-      "allergens": [
-        1,
-        3
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261203-milanese.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Chicken Milanese with raw purple cabbage and balsamic vinegar",
-          "description": "Breaded chicken cutlet with raw purple cabbage dressed with balsamic vinegar."
-        },
-        "zh": {
-          "name": "炸鸡排配紫甘蓝和意式香醋",
-          "description": "炸鸡排搭配生紫甘蓝和意式香醋。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "image_gen",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Scaloppine di maiale ai funghi champignon e cipolla con patate in insalata al prezzemolo",
-      "price": 10,
-      "description": "Scaloppine di maiale con champignon e cipolla, accompagnate da patate in insalata al prezzemolo.",
-      "allergens": [],
-      "icon": "Utensils",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261203-scaloppine.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Pork escalopes with mushrooms and onion, served with parsley potato salad",
-          "description": "Pork escalopes with button mushrooms and onion, served with potato salad and parsley."
-        },
-        "zh": {
-          "name": "蘑菇洋葱猪肉片配欧芹土豆沙拉",
-          "description": "猪肉片配蘑菇和洋葱，佐欧芹土豆沙拉。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "image_gen",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Gamberetti* saltati al curry con verdure e riso bianco",
-      "price": 12,
-      "description": "Gamberetti* saltati al curry con carote, cipolla, patate e zucchine, accompagnati da riso bianco.",
-      "allergens": [
         2
       ],
       "icon": "Shrimp",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/gamberetti-curry-verdure-riso-20261029.webp",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261204-udon-pollo-gamberetti-verdure.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Curry shrimp* with vegetables and white rice",
-          "description": "Shrimp* sautéed with curry, carrots, onion, potatoes and zucchini, served with white rice."
+          "name": "Udon with chicken, shrimp* and vegetables",
+          "description": "Udon with chicken, shrimp*, carrots, zucchini and savoy cabbage."
         },
         "zh": {
-          "name": "咖喱虾仁*时蔬配米饭",
-          "description": "咖喱虾仁*搭配胡萝卜、洋葱、土豆和西葫芦，佐白米饭。"
+          "name": "鸡肉虾仁*蔬菜乌冬面",
+          "description": "乌冬面搭配鸡肉、虾仁*、胡萝卜、西葫芦和皱叶甘蓝。"
         }
       },
       "photoSource": {
-        "type": "Existing coordinated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "reused existing asset",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
       }
+    },
+    {
+      "name": "Conchigliette con crema di verdure e orata",
+      "price": 12,
+      "description": "Conchigliette con orata e crema di carote, zucchine, cipolla, sedano, piselli e patate.",
+      "allergens": [
+        1,
+        4,
+        9
+      ],
+      "icon": "Fish",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261204-conchigliette-verdure-orata.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Pasta shells with vegetable cream and sea bream",
+          "description": "Pasta shells with sea bream and a cream of carrots, zucchini, onion, celery, peas and potatoes."
+        },
+        "zh": {
+          "name": "蔬菜酱海鲷贝壳面",
+          "description": "贝壳面搭配海鲷及胡萝卜、西葫芦、洋葱、芹菜、豌豆和土豆蔬菜酱。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Spaghetti ai frutti di mare",
+      "price": 15,
+      "description": "Spaghetti con gamberetti*, gamberoni*, cozze e vongole, con poco pomodoro.",
+      "allergens": [
+        1,
+        2,
+        14
+      ],
+      "icon": "Shell",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261204-spaghetti-frutti-mare.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Seafood spaghetti",
+          "description": "Spaghetti with shrimp*, king prawns*, mussels, clams and a little tomato."
+        },
+        "zh": {
+          "name": "海鲜意大利面",
+          "description": "意大利面配虾仁*、大虾*、贻贝、蛤蜊和少量番茄。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Salmone alla griglia con verza e carote saltate (solo su prenotazione)",
+      "price": 12,
+      "description": "Salmone alla griglia con verza e carote saltate. Solo su prenotazione.",
+      "allergens": [
+        4
+      ],
+      "icon": "Fish",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261204-salmone-verza-carote.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Grilled salmon with sautéed savoy cabbage and carrots (preorder only)",
+          "description": "Grilled salmon with sautéed savoy cabbage and carrots. Preorder only."
+        },
+        "zh": {
+          "name": "烤三文鱼配炒皱叶甘蓝和胡萝卜（需提前预订）",
+          "description": "烤三文鱼搭配炒皱叶甘蓝和胡萝卜。需提前预订。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      },
+      "orderNotice": "Disponibile solo su prenotazione."
+    },
+    {
+      "name": "Orata alla griglia con verza e carote saltate (solo su prenotazione)",
+      "price": 12,
+      "description": "Orata alla griglia con verza e carote saltate. Solo su prenotazione.",
+      "allergens": [
+        4
+      ],
+      "icon": "Fish",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261204-orata-verza-carote.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Grilled sea bream with sautéed savoy cabbage and carrots (preorder only)",
+          "description": "Grilled sea bream with sautéed savoy cabbage and carrots. Preorder only."
+        },
+        "zh": {
+          "name": "烤海鲷配炒皱叶甘蓝和胡萝卜（需提前预订）",
+          "description": "烤海鲷搭配炒皱叶甘蓝和胡萝卜。需提前预订。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      },
+      "orderNotice": "Disponibile solo su prenotazione."
     },
     {
       "name": "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico",
@@ -630,7 +607,7 @@
       ],
       "icon": "Fish",
       "orderCourse": "Insalata",
-      "dishPhoto": "pranzo-assets/20261202-insalata.webp",
+      "dishPhoto": "pranzo-assets/20261204-insalata-finocchi-salmone.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
@@ -643,10 +620,10 @@
         }
       },
       "photoSource": {
-        "type": "Existing coordinated illustrative food image",
-        "date": "2026-12-03",
-        "tool": "reused existing asset",
-        "note": "Immagine illustrativa coordinata: piatto avorio e fondo blu scuro; non è una fotografia del ristorante."
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-04",
+        "tool": "image_gen",
+        "note": "Immagine illustrativa del piatto, coordinata con piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
       }
     }
   ],
