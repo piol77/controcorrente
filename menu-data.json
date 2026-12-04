@@ -405,6 +405,13 @@
         ],
         "icon": "Utensils",
         "orderCourse": "Secondo",
+        "dishPhoto": "cena-assets/20261204-scaloppine-pollo-funghi-misti.webp",
+        "photoSource": {
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-04",
+          "tool": "image_gen",
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+        },
         "translations": {
           "en": {
             "name": "Chicken escalopes with mixed mushrooms",
