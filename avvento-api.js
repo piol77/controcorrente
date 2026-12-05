@@ -1,7 +1,16 @@
 (() => {
   const url = 'https://nchtaewykddmnjolcebs.supabase.co/functions/v1/avvento-2026';
   const prizes = ['Un dolce in omaggio','Due caffè offerti','Un calice di vino in omaggio (solo maggiorenni)',
-    '3 € di sconto','5% di sconto, fino a 5 €','5 € di sconto'];
+    '3 € di sconto','5% di sconto, fino a 5 €','5 € di sconto',
+    "Un amaro e un caffè in omaggio (amaro solo maggiorenni)",
+    "Due bibite in lattina in omaggio",
+    "Mezzo litro di vino della casa e un caffè in omaggio (vino solo maggiorenni)",
+    "10% di sconto, fino a 7 €",
+    "6 € di sconto",
+    "Un amaro e una bibita in omaggio (amaro solo maggiorenni)",
+    "Un dolce e un caffè in omaggio",
+    "Mezzo litro di vino della casa in omaggio (solo maggiorenni)",
+    "Due amari in omaggio (solo maggiorenni)"];
   const messages = {
     jolly_closed:'Il cassetto Jolly è terminato. Dal 1° dicembre si apre il calendario ufficiale.',
     inactive:'La promozione Avvento al momento non è disponibile.',
