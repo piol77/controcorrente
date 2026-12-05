@@ -10,7 +10,7 @@
     used:'Il codice Avvento è già stato utilizzato.',
     reserved:'Il codice Avvento è già associato a una richiesta.',
     void:'Il codice Avvento è stato annullato.',
-    expired:'Sono trascorse le 24 ore disponibili per inviare la prenotazione.',
+    expired:'È trascorsa la mezzanotte del giorno di emissione del premio.',
     date:'La cena deve essere entro il settimo giorno successivo all’emissione.',
     service:'Il codice non è valido per questa data o fascia di cena.',
     subtotal:'Per usare il premio il conto prima dello sconto deve essere di almeno 50 €.',
