@@ -26,7 +26,7 @@
     dialog.querySelector('h2').textContent=api.prizeName(row.prize);
     dialog.querySelector('[data-joke]').textContent=row.prize===0
       ? 'La cuoca dice: «Lo sconto è finto. Il collaudo lo facciamo sul serio.»'
-      : jokes[row.prize-1];
+      : (jokes[row.prize-1] || 'La cuoca dice: «Oggi il regalo lo offre la casa.»');
     const code=dialog.querySelector('code');
     code.textContent=row.code||'';
     code.parentElement.hidden=!row.code;
