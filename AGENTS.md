@@ -711,3 +711,8 @@ Questa sezione prevale sulle note discordanti precedenti relative a voce, primo 
 ## Disponibilità dinamica dei tavoli a pranzo e a cena — 18 novembre 2026
 - Il modulo `ordine.html` legge solo disponibilità anonime per gli arrivi tra le 12:00 e le 14:30 e tra le 19:00 e le 22:30. Il registro Windows decide le assegnazioni in ordine di arrivo della richiesta. Seguire `.github/instructions/sala-pranzo.md`.
 - Mantenere il passaggio via WhatsApp e il controllo della conferma effettiva. Quando manca un dato recente, mostrare «Disponibilità da verificare».
+
+
+## Calendario dell’Avvento — omaggio giornaliero (5 dicembre 2026)
+- Dal 1 al 25 dicembre, generare esattamente un tipo di omaggio per ogni giorno Europe/Rome a prescindere dalle visite e dal heartbeat del bot. Supabase Work: `avvento_2026.daily`, `avvento_2026.ensure_daily(date)`, cron `cc-avvento-omaggio-giornaliero` con recupero automatico delle date mancanti. Non rigenerare un omaggio esistente; rotazione ponderata senza ripetizione del giorno precedente se possibile.
+- Il codice personale nasce al clic del cliente, ma il tipo di omaggio giornaliero è uguale per tutti. Un solo beneficiario con prenotazione valida di almeno 50 euro, entro mezzanotte Europe/Rome del giorno di emissione, cena entro sette giorni e con le altre condizioni esistenti. Non riattivare né attribuire a clienti premi recuperati dopo la scadenza. Mostrare lo storico delle caselle scadute senza codice utilizzabile. Conservare i codici storici già emessi.
