@@ -28,11 +28,12 @@
       ? 'La cuoca dice: «Lo sconto è finto. Il collaudo lo facciamo sul serio.»'
       : jokes[row.prize-1];
     const code=dialog.querySelector('code');
-    code.textContent=row.code;
-    dialog.querySelector('[data-deadline]').textContent='Prenota entro il '+deadline.format(new Date(row.deadline))+
+    code.textContent=row.code||'';
+    code.parentElement.hidden=!row.code;
+    dialog.querySelector('[data-deadline]').textContent=row.archive?'Omaggio scaduto. Non è più prenotabile.':'Prenota entro il '+deadline.format(new Date(row.deadline))+
       '. Ultima data utile per la cena: '+date.format(new Date(row.last_dinner+'T12:00:00Z'))+'.';
     const booking=dialog.querySelector('[data-book]');
-    const available=row.state==='available' && new Date(row.deadline).getTime()>=Date.now();
+    const available=Boolean(row.code) && row.state==='available' && new Date(row.deadline).getTime()>Date.now();
     booking.hidden=copy.hidden=dialog.querySelector('[data-use-code]').hidden=!available;
     booking.href='cena.html';
     booking.onclick=event=>{
@@ -104,13 +105,16 @@
     for (let day=1;day<=25;day++) {
       const iso='2026-12-'+String(day).padStart(2,'0');
       const row=records.find(entry=>entry.issue_day===iso);
+      const history=state.history?.find(entry=>entry.issue_day===iso);
+      const archived=history?{...history,state:'expired',archive:true}:null;
       const button=document.createElement('button');
       button.type='button';
       button.textContent=String(day);
-      button.disabled=!row && !(state.active && state.day===iso);
-      button.setAttribute('aria-label',day+' dicembre'+(row?', premio disponibile da consultare':button.disabled?', chiuso':', apri il cassettino'));
-      button.classList.toggle('opened',Boolean(row));
+      button.disabled=!row && !archived && !(state.active && state.day===iso);
+      button.setAttribute('aria-label',day+' dicembre'+(row||archived?', premio da consultare':button.disabled?', chiuso':', apri il cassettino'));
+      button.classList.toggle('opened',Boolean(row||archived));
       if (row) button.addEventListener('click',()=>showPrize(row));
+      else if (archived) button.addEventListener('click',()=>showPrize(archived));
       else if (!button.disabled) button.addEventListener('click',()=>void reveal(button,iso));
       calendar.append(button);
     }
