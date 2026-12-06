@@ -15,6 +15,8 @@
   ];
   catalog.natale = [['Menù Natale adulti', 40, 3], ['Menù Natale bimbi e ragazzi', 20, 3]];
   const NATALE_DAY = '2026-12-25';
+  const NATALE_SOLD_OUT = true;
+  const NATALE_CLOSED_MESSAGE = 'Pranzo di Natale: sala al completo. Non accettiamo nuove prenotazioni per il pranzo del 25 dicembre.';
   const NATALE_DEADLINE = '2026-12-20';
   const NATALE_DEPOSIT_RATE = 0.20;
   const nataleDeposit = total => euro(Math.round(total * NATALE_DEPOSIT_RATE));
@@ -209,6 +211,7 @@
     document.querySelector('[data-natale-summary]').hidden = adults + kids === 0;
   }
   function setupNatale() {
+    if (NATALE_SOLD_OUT) return;
     setupMenu('natale');
     bar();
     renderNataleSelection();
@@ -407,7 +410,8 @@
     function isNatale() { return Object.keys(read()).some(key => key.startsWith('natale:')); }
     function isLunch() { return Object.keys(read()).some(key => key.startsWith('pranzo:')); }
     function render() {
-      const cart = read(), natale = isNatale();
+      const cart = read(), natale = isNatale(), closedChristmasCart = NATALE_SOLD_OUT && natale;
+      if (closedChristmasCart) submit.disabled = true;
       list.replaceChildren(); let sum = 0;
       Object.values(cart).forEach(item => {
         if (!item || !Number.isInteger(item.qty) || item.qty < 1 || !Number.isFinite(item.price)) return;
@@ -419,7 +423,9 @@
       });
       if (!list.children.length) { const li = document.createElement('li'); li.textContent = 'Nessun piatto selezionato. Scegli dal menù.'; list.append(li); }
       total.textContent = euro(sum);
-      document.querySelector('[data-service-info]').innerHTML = natale
+      document.querySelector('[data-service-info]').innerHTML = closedChristmasCart
+        ? NATALE_CLOSED_MESSAGE + ' Puoi azzerare la selezione per prenotare un altro servizio.'
+        : natale
         ? 'Pranzo di Natale · 25 dicembre 2026. Richieste entro il 20 dicembre. '
           + 'La prenotazione è effettiva dopo il versamento e la conferma del Ristorante.'
         : isLunch()
@@ -429,10 +435,10 @@
       document.querySelector('#order-heading').textContent = natale ? 'Menù del Pranzo di Natale' : 'Piatti e vini';
       form.querySelectorAll('[data-hide-natale]').forEach(el => { el.hidden = natale; });
       document.querySelector('[data-regular-confirmation]').hidden = natale;
-      depositLabel.hidden = !natale;
-      depositField.disabled = !natale;
-      depositField.required = natale;
-      depositField.value = natale ? nataleDeposit(sum) : '';
+      depositLabel.hidden = !natale || closedChristmasCart;
+      depositField.disabled = !natale || closedChristmasCart;
+      depositField.required = natale && !closedChristmasCart;
+      depositField.value = natale && !closedChristmasCart ? nataleDeposit(sum) : '';
       peopleField.max = natale ? String(NATALE_MAX_PEOPLE) : regularPeopleMax;
       noteField.placeholder = natale ? 'Allergie e richieste' : 'Allergie, richieste o codice premio';
       const wineLink=document.querySelector('[data-add-wines]');
@@ -443,6 +449,7 @@
       try { localStorage.removeItem(KEY); } catch (_) { /* Browser storage may be disabled. */ }
       try { sessionStorage.removeItem('cc-avvento-2026-code'); } catch (_) {}
       form.reset();
+      submit.disabled = !menuReady;
       render();
       list.focus();
     });
@@ -451,6 +458,7 @@
     form.addEventListener('submit', async event => {
       event.preventDefault();
       clearTimeout(promoTimer);
+      if (NATALE_SOLD_OUT && isNatale()) { window.alert(NATALE_CLOSED_MESSAGE); return; }
       if (!menuReady) return;
       dayInput.min = todayInRome();
       const requiredFields = [
@@ -495,6 +503,7 @@
         return parts.length === 2 && parts.every(Number.isFinite) ? parts[0] * 60 + parts[1] : NaN;
       })();
       const lunchTime = Number.isFinite(minutes) && minutes >= 12 * 60 && minutes <= 14 * 60 + 30;
+      if (NATALE_SOLD_OUT && requestedDay === NATALE_DAY && lunchTime) { window.alert(NATALE_CLOSED_MESSAGE); return; }
       const dinnerTime = Number.isFinite(minutes) && minutes >= 19 * 60 && minutes <= 22 * 60 + 30;
       const weekday = new Date(requestedDay + 'T12:00:00Z').getUTCDay();
       if (weekday === 1) {
