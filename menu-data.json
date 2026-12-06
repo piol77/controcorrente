@@ -424,31 +424,6 @@
         }
       },
       {
-        "name": "Bistecca di vitello alla griglia con patate al forno (2 porzioni disponibili)",
-        "price": 18,
-        "description": "Bistecca di vitello alla griglia, servita con patate dorate al forno.",
-        "allergens": [],
-        "icon": "Utensils",
-        "orderCourse": "Secondo",
-        "translations": {
-          "en": {
-            "name": "Grilled veal steak with roasted potatoes (2 portions available)",
-            "description": "Grilled veal steak served with golden oven-roasted potatoes."
-          },
-          "zh": {
-            "name": "烤小牛排配烤土豆（供应2份）",
-            "description": "炭烤小牛排搭配金黄烤土豆。"
-          }
-        },
-        "dishPhoto": "cena-assets/20261127-bistecca-vitello-patate.webp",
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-11-27",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
-        }
-      },
-      {
         "name": "Branzino alla griglia con patate al forno",
         "price": 14,
         "description": "Branzino alla griglia, accompagnato da patate dorate al forno.",
