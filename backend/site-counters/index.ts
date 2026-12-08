@@ -32,7 +32,7 @@ const output=(body:unknown,status=200,cache='no-store')=>new Response(JSON.strin
  headers:{...cors,'content-type':'application/json; charset=utf-8','cache-control':cache}});
 
 
-const allowedCounter = /^(?:piol77_controcorrente_visits_6ae6fd00_(?:total|day_\d{8})|piol77_controcorrente_radio_unique_on_20261105_(?:total|day_\d{8})|piol77_controcorrente_(?:share|referral)_unique_browsers_v2|controcorrente_natale_2026_(?:adulti|bimbi)_v1)$/;
+const allowedCounter = /^(?:piol77_controcorrente_visits_6ae6fd00_(?:total|day_\d{8})|piol77_controcorrente_radio_unique_on_20261105_(?:total|day_\d{8})|piol77_controcorrente_(?:share|referral)_unique_browsers_v2|controcorrente_capodanno_2026_persone_v1|controcorrente_natale_2026_(?:adulti|bimbi)_v1)$/;
 async function counterRequest(req:Request) {
   const path=new URL(req.url).pathname.split('/counter/')[1]||'';
   const [action,key,...rest]=path.split('/');
@@ -48,6 +48,10 @@ async function counterRequest(req:Request) {
   };
   try {
     let data=await call('cc_site_counter',{p_key:key,p_increment:action==='hit'});
+    // New event: no legacy history exists for this key.
+    if(key==='controcorrente_capodanno_2026_persone_v1' && data.historical_pending){
+      data=await call('cc_site_counter_seed',{p_key:key,p_value:0});
+    }
     if(data.sync){
       // A failed legacy read never prevents recording new events or becomes a false zero.
       try{

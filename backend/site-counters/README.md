@@ -9,3 +9,5 @@ Finché lo storico non è disponibile, il frontend dichiara i conteggi nuovi/par
 Il backend non conserva identità, IP, prenotazioni o contatti nei contatori. Tabelle private con RLS, funzioni SQL invoker accessibili soltanto a service_role; chiave service role e chiave di pubblicazione del bot restano nelle variabili server. Gli incrementi pubblici sono limitati alle chiavi consentite e all'origine del sito; il controllo Origin non è autenticazione contro client arbitrari, come per il precedente servizio pubblico.
 
 `migration.sql` documenta l'installazione iniziale. Non rieseguirlo su una base già inizializzata. Per le modifiche future usare migrazioni incrementali senza ricreare o cancellare lo storico.
+
+Capodanno 2026: chiave autonoma `controcorrente_capodanno_2026_persone_v1`, inizializzata a zero senza importazione storica. Conta persone nelle richieste avviate via WhatsApp, non prenotazioni confermate. Nessun dato personale.

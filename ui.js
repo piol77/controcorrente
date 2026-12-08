@@ -78,6 +78,13 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
     link.innerHTML = '<span aria-hidden="true">🎄</span> Pranzo di Natale';
     nav.insertBefore(link, nav.querySelector('a[href="offerta.html"]') || nav.querySelector('.languages'));
   }
+  if (!nav.querySelector('a[href="capodanno.html"]')) {
+    const link = document.createElement('a');
+    link.href = 'capodanno.html';
+    link.innerHTML = '<span aria-hidden="true">🥂</span> Capodanno';
+    if (/\/capodanno\.html$/.test(window.location.pathname)) link.setAttribute('aria-current', 'page');
+    nav.insertBefore(link, nav.querySelector('a[href="offerta.html"]') || nav.querySelector('.languages'));
+  }
   var langs=nav.querySelector('.languages');
   [
     chat,
