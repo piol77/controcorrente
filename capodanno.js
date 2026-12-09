@@ -10,6 +10,7 @@
   const money = n => new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'}).format(n);
   const field = name => form.elements.namedItem(name);
   const button = form.querySelector('[type="submit"]');
+  const reset = form.querySelector('[data-reset-order]');
   const status = document.querySelector('[data-capodanno-status]');
   const count = document.querySelector('[data-capodanno-count]');
   let launching = false, launched = false, reading = false;
@@ -54,6 +55,15 @@
       status.textContent = '';
     }
   });
+  if (reset) reset.addEventListener('click', () => {
+    if (launching) return;
+    form.reset();
+    launched = false;
+    button.disabled = false;
+    status.textContent = '';
+    totals();
+    field('nome').focus();
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (launching || launched) return;
@@ -92,6 +102,7 @@
       : webUrl;
     launching = true;
     button.disabled = true;
+    if (reset) reset.disabled = true;
     status.textContent = 'Apertura di WhatsApp…';
     try {
       const tracking = record(people);
@@ -103,6 +114,7 @@
       else window.location.href = url;
     } finally {
       launching = false;
+      if (reset) reset.disabled = false;
       if (!launched) button.disabled = false;
     }
   });
