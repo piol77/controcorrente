@@ -6,63 +6,71 @@
 
   const LUNCH={
   "en": {
-    "Conchigliette con verdure miste, zafferano e guanciale croccante": [
-      "Small shell pasta with mixed vegetables, saffron and crispy guanciale",
-      "Small shell pasta with zucchini, carrots, saffron, cream and cheese, finished with crispy cured pork cheek."
+    "Fusilli con branzino, crema di broccoli e mandorle": [
+      "Fusilli with sea bass, broccoli cream and almonds",
+      "Delicate sea bass, smooth broccoli cream and crunchy almonds accompany fusilli pasta."
     ],
-    "Fusilli con branzino, zucchine e pomodorini": [
-      "Fusilli with sea bass, zucchini and cherry tomatoes",
-      "Fusilli pasta with sea bass, zucchini and cherry tomatoes."
+    "Orecchiette con cime di rapa e salsiccia": [
+      "Orecchiette with turnip greens and sausage",
+      "The distinctive flavour of turnip greens pairs with savoury sausage."
     ],
-    "Rigatoni cacio e pepe": [
-      "Rigatoni cacio e pepe",
-      "Rigatoni with a creamy cheese and black pepper sauce."
+    "Spaghetti di soia con verdure, gamberetti* e pollo": [
+      "Soy vermicelli with vegetables, shrimp* and chicken",
+      "Soy vermicelli with zucchini, savoy cabbage and carrots, shrimp* and bite-sized chicken pieces."
     ],
-    "Spaghetti con crema di broccoli e cozze": [
-      "Spaghetti with broccoli cream and mussels",
-      "Spaghetti coated in broccoli cream, with mussels."
+    "Spaghetti con crema di peperoni, acciughe e pangrattato croccante": [
+      "Spaghetti with sweet pepper cream, anchovies and crispy breadcrumbs",
+      "Sweet pepper cream and savoury anchovies, finished with crunchy breadcrumbs."
     ],
-    "Bocconcini di pollo alle arachidi con verdure e riso bianco": [
-      "Chicken bites with peanuts, vegetables and white rice",
-      "Chicken bites with peanuts, zucchini, carrots, leeks, peppers and soy sauce, served with white rice."
+    "Filetti di suino al balsamico e cipolle di Tropea con verza viola cruda all’aceto balsamico": [
+      "Pork fillets with balsamic vinegar and Tropea onions, served with raw red cabbage dressed with balsamic vinegar",
+      "Balsamic pork fillets and Tropea onions, accompanied by crisp raw red cabbage."
     ],
-    "Filetti di branzino al limone con fagiolini saltati": [
-      "Lemon sea bass fillets with sautéed green beans",
-      "Sea bass fillets with lemon, served with sautéed green beans."
+    "Branzino alla griglia con insalata di patate al prezzemolo": [
+      "Grilled sea bass with parsley potato salad",
+      "Grilled sea bass accompanied by a delicate potato salad scented with parsley."
     ],
-    "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico": [
-      "Fennel, orange, fresh salmon and avocado salad with balsamic vinegar",
-      "Fennel, orange, fresh salmon and avocado dressed with balsamic vinegar."
+    "Pollo al curry con carote, patate e riso bianco": [
+      "Chicken curry with carrots, potatoes and white rice",
+      "Aromatic curry brings together chicken, carrots and potatoes, served with white rice."
+    ],
+    "Filetti di branzino con broccoli saltati": [
+      "Sea bass fillets with sautéed broccoli",
+      "Delicately flavoured sea bass fillets accompanied by sautéed broccoli."
     ]
   },
   "zh": {
-    "Conchigliette con verdure miste, zafferano e guanciale croccante": [
-      "藏红花时蔬脆猪颊肉贝壳面",
-      "小贝壳面配西葫芦、胡萝卜、藏红花、奶油和奶酪，佐以酥脆腌猪颊肉。"
+    "Fusilli con branzino, crema di broccoli e mandorle": [
+      "海鲈鱼西兰花泥杏仁螺旋面",
+      "鲜嫩海鲈鱼搭配绵滑西兰花泥与香脆杏仁，拌入螺旋面。"
     ],
-    "Fusilli con branzino, zucchine e pomodorini": [
-      "海鲈鱼西葫芦小番茄螺旋面",
-      "螺旋面搭配海鲈鱼、西葫芦和小番茄。"
+    "Orecchiette con cime di rapa e salsiccia": [
+      "芜菁叶香肠猫耳面",
+      "芜菁叶的鲜明风味与香肠的咸香相得益彰。"
     ],
-    "Rigatoni cacio e pepe": [
-      "奶酪黑胡椒粗管面",
-      "粗管面拌浓郁奶酪酱和黑胡椒。"
+    "Spaghetti di soia con verdure, gamberetti* e pollo": [
+      "蔬菜虾仁*鸡肉粉丝",
+      "粉丝搭配西葫芦、皱叶甘蓝、胡萝卜、虾仁*和鸡肉块。"
     ],
-    "Spaghetti con crema di broccoli e cozze": [
-      "西兰花泥贻贝意大利细面",
-      "意大利细面裹西兰花泥，搭配贻贝。"
+    "Spaghetti con crema di peperoni, acciughe e pangrattato croccante": [
+      "甜椒酱凤尾鱼脆面包屑意大利面",
+      "甜椒的清甜与凤尾鱼的咸鲜相融，佐以香脆面包屑。"
     ],
-    "Bocconcini di pollo alle arachidi con verdure e riso bianco": [
-      "花生时蔬鸡肉块配白米饭",
-      "鸡肉块搭配花生、西葫芦、胡萝卜、韭葱、甜椒和酱油，佐白米饭。"
+    "Filetti di suino al balsamico e cipolle di Tropea con verza viola cruda all’aceto balsamico": [
+      "意式香醋特罗佩亚红洋葱猪里脊配生紫甘蓝",
+      "猪里脊搭配意式香醋和特罗佩亚红洋葱，佐以香醋调味的爽脆生紫甘蓝。"
     ],
-    "Filetti di branzino al limone con fagiolini saltati": [
-      "柠檬海鲈鱼柳配炒四季豆",
-      "柠檬风味海鲈鱼柳，搭配清炒四季豆。"
+    "Branzino alla griglia con insalata di patate al prezzemolo": [
+      "烤海鲈鱼配欧芹土豆沙拉",
+      "烤海鲈鱼搭配清淡的欧芹土豆沙拉。"
     ],
-    "Insalata di finocchi, arancia, salmone fresco e avocado con aceto balsamico": [
-      "茴香橙子鲜三文鱼牛油果沙拉配意式香醋",
-      "茴香、橙子、鲜三文鱼和牛油果，佐意式香醋。"
+    "Pollo al curry con carote, patate e riso bianco": [
+      "咖喱鸡肉配胡萝卜土豆及白米饭",
+      "咖喱香气包裹鸡肉、胡萝卜和土豆，搭配白米饭。"
+    ],
+    "Filetti di branzino con broccoli saltati": [
+      "海鲈鱼柳配炒西兰花",
+      "鲜嫩海鲈鱼柳搭配清炒西兰花。"
     ]
   }
 };
