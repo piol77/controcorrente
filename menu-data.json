@@ -564,7 +564,7 @@
       }
     },
     {
-      "name": "Filetti di suino al balsamico e cipolle di Tropea con verza viola cruda all’aceto balsamico",
+      "name": "Filetti di suino e cipolla di Tropea all’aceto balsamico con verza viola cruda",
       "price": 12,
       "description": "Filetti di suino al balsamico con cipolle di Tropea, accompagnati dalla freschezza croccante della verza viola cruda.",
       "allergens": [],
@@ -574,7 +574,7 @@
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Pork fillets with balsamic vinegar and Tropea onions, served with raw red cabbage dressed with balsamic vinegar",
+          "name": "Pork fillets and Tropea onion with balsamic vinegar and raw red cabbage",
           "description": "Balsamic pork fillets and Tropea onions, accompanied by crisp raw red cabbage."
         },
         "zh": {

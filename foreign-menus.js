@@ -22,8 +22,8 @@
       "Spaghetti with sweet pepper cream, anchovies and crispy breadcrumbs",
       "Sweet pepper cream and savoury anchovies, finished with crunchy breadcrumbs."
     ],
-    "Filetti di suino al balsamico e cipolle di Tropea con verza viola cruda all’aceto balsamico": [
-      "Pork fillets with balsamic vinegar and Tropea onions, served with raw red cabbage dressed with balsamic vinegar",
+    "Filetti di suino e cipolla di Tropea all’aceto balsamico con verza viola cruda": [
+      "Pork fillets and Tropea onion with balsamic vinegar and raw red cabbage",
       "Balsamic pork fillets and Tropea onions, accompanied by crisp raw red cabbage."
     ],
     "Branzino alla griglia con insalata di patate al prezzemolo": [
@@ -56,7 +56,7 @@
       "甜椒酱凤尾鱼脆面包屑意大利面",
       "甜椒的清甜与凤尾鱼的咸鲜相融，佐以香脆面包屑。"
     ],
-    "Filetti di suino al balsamico e cipolle di Tropea con verza viola cruda all’aceto balsamico": [
+    "Filetti di suino e cipolla di Tropea all’aceto balsamico con verza viola cruda": [
       "意式香醋特罗佩亚红洋葱猪里脊配生紫甘蓝",
       "猪里脊搭配意式香醋和特罗佩亚红洋葱，佐以香醋调味的爽脆生紫甘蓝。"
     ],
