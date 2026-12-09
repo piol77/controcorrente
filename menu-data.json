@@ -177,31 +177,31 @@
         }
       },
       {
-        "name": "Paccheri al salmone fresco con crema di finocchi al profumo d’arancia",
-        "price": 13,
-        "description": "Paccheri con bocconcini di salmone fresco e crema di finocchi profumata all’arancia.",
+        "name": "Spaghetti di soia con verdure, gamberetti* e pollo",
+        "price": 10,
+        "description": "Spaghetti di soia con zucchine, verza e carote, arricchiti da gamberetti* e bocconcini di pollo.",
         "allergens": [
-          1,
-          4
+          2,
+          6
         ],
-        "icon": "Fish",
+        "icon": "Shrimp",
         "orderCourse": "Primo",
+        "dishPhoto": "pranzo-assets/20261209-spaghetti-soia.webp",
         "translations": {
           "en": {
-            "name": "Paccheri with fresh salmon and orange-scented fennel cream",
-            "description": "Wide pasta tubes with bites of fresh salmon in an orange-scented fennel cream."
+            "name": "Soy vermicelli with vegetables, shrimp* and chicken",
+            "description": "Soy vermicelli with zucchini, savoy cabbage and carrots, shrimp* and bite-sized chicken pieces."
           },
           "zh": {
-            "name": "鲜三文鱼橙香茴香宽管面",
-            "description": "宽管面搭配鲜三文鱼块和带有橙香的茴香泥。"
+            "name": "蔬菜虾仁*鸡肉粉丝",
+            "description": "粉丝搭配西葫芦、皱叶甘蓝、胡萝卜、虾仁*和鸡肉块。"
           }
         },
-        "dishPhoto": "cena-assets/20261127-paccheri-salmone-finocchi-arancia.webp",
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-11-27",
+          "date": "2026-12-09",
           "tool": "image_gen",
-          "note": "Immagine illustrativa appositamente generata: piatto avorio, fondo blu marino e luce coordinata al menù."
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante. Riferimenti web esaminati non fedeli a ingredienti o presentazione; generata immagine specifica."
         }
       },
       {
@@ -233,9 +233,9 @@
         }
       },
       {
-        "name": "Linguine con burrata, gamberetti* e granella di pistacchi",
+        "name": "Linguine con burrata, mandorle e gamberetti*",
         "price": 13,
-        "description": "Linguine con burrata, gamberetti* e granella di pistacchi.",
+        "description": "Linguine con burrata, mandorle e gamberetti*.",
         "allergens": [
           1,
           2,
@@ -246,20 +246,48 @@
         "orderCourse": "Primo",
         "translations": {
           "en": {
-            "name": "Linguine with burrata, shrimp* and chopped pistachios",
-            "description": "Linguine with burrata, shrimp* and chopped pistachios."
+            "name": "Linguine with burrata, almonds and shrimp*",
+            "description": "Linguine with burrata, almonds and shrimp*."
           },
           "zh": {
-            "name": "布拉塔奶酪虾仁*开心果扁意面",
-            "description": "扁意面搭配布拉塔奶酪、虾仁*和开心果碎。"
+            "name": "布拉塔奶酪杏仁虾仁*扁意面",
+            "description": "扁意面配布拉塔奶酪、杏仁和虾仁*。"
           }
         },
-        "dishPhoto": "cena-assets/20261204-linguine-burrata-gamberetti-pistacchi.webp",
+        "dishPhoto": "cena-assets/20261209-linguine-burrata-mandorle-gamberetti.webp",
+        "photoSource": {
+          "type": "AI-edited illustrative food image",
+          "date": "2026-12-09",
+          "tool": "image_gen",
+          "note": "Foto illustrativa rielaborata dalla precedente scheda: pistacchi sostituiti con mandorle; piatto avorio, fondo blu scuro. Non è una fotografia del ristorante."
+        }
+      },
+      {
+        "name": "Spaghetti con crema di peperoni, alici e pangrattato croccante",
+        "price": 10,
+        "description": "La dolcezza dei peperoni e la sapidità delle acciughe, con una finitura croccante di pangrattato.",
+        "allergens": [
+          1,
+          4
+        ],
+        "icon": "Fish",
+        "orderCourse": "Primo",
+        "dishPhoto": "pranzo-assets/20261209-spaghetti-peperoni.webp",
+        "translations": {
+          "en": {
+            "name": "Spaghetti with sweet pepper cream, anchovies and crispy breadcrumbs",
+            "description": "Sweet pepper cream and savoury anchovies, finished with crunchy breadcrumbs."
+          },
+          "zh": {
+            "name": "甜椒酱凤尾鱼脆面包屑意大利面",
+            "description": "甜椒的清甜与凤尾鱼的咸鲜相融，佐以香脆面包屑。"
+          }
+        },
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-12-04",
+          "date": "2026-12-09",
           "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante. Riferimenti web esaminati non fedeli a ingredienti o presentazione; generata immagine specifica."
         }
       }
     ],
@@ -397,30 +425,28 @@
         }
       },
       {
-        "name": "Scaloppine di pollo ai funghi misti",
-        "price": 12.5,
-        "description": "Scaloppine di pollo con funghi misti e poca panna.",
-        "allergens": [
-          7
-        ],
+        "name": "Filetti di maiale con cipolla di Tropea e aceto balsamico, con verza viola cruda",
+        "price": 12,
+        "description": "Filetti di maiale con cipolla di Tropea e aceto balsamico, accompagnati da verza viola cruda.",
+        "allergens": [],
         "icon": "Utensils",
         "orderCourse": "Secondo",
-        "dishPhoto": "cena-assets/20261204-scaloppine-pollo-funghi-misti.webp",
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-12-04",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
-        },
+        "dishPhoto": "pranzo-assets/20261209-suino-balsamico-tropea.webp",
         "translations": {
           "en": {
-            "name": "Chicken escalopes with mixed mushrooms",
-            "description": "Chicken escalopes with mixed mushrooms and a little cream."
+            "name": "Pork fillets and Tropea onion with balsamic vinegar and raw red cabbage",
+            "description": "Balsamic pork fillets and Tropea onions, accompanied by crisp raw red cabbage."
           },
           "zh": {
-            "name": "杂菌奶油鸡肉薄片",
-            "description": "鸡肉薄片搭配混合蘑菇和少量奶油。"
+            "name": "意式香醋特罗佩亚红洋葱猪里脊配生紫甘蓝",
+            "description": "猪里脊搭配意式香醋和特罗佩亚红洋葱，佐以香醋调味的爽脆生紫甘蓝。"
           }
+        },
+        "photoSource": {
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-09",
+          "tool": "image_gen",
+          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante. Riferimenti web esaminati non fedeli a ingredienti o presentazione; generata immagine specifica."
         }
       },
       {
