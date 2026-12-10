@@ -111,24 +111,30 @@
         }
       },
       {
-        "name": "Cozze di Sardegna alla marinara",
-        "price": 10,
-        "description": "Cozze di Sardegna alla marinara, con poco pomodoro.",
+        "name": "Peperoni alla monferrina",
+        "price": 8,
+        "description": "Peperoni arrostiti con acciuga.",
         "allergens": [
-          14
+          4
         ],
-        "icon": "Shell",
+        "icon": "Fish",
         "orderCourse": "Antipasto",
-        "dishPhoto": "cena-assets/20261127-cozze-sardegna-marinara.webp",
+        "dishPhoto": "cena-assets/20261210-peperoni-monferrina.webp",
         "translations": {
           "en": {
-            "name": "Sardinian mussels marinara",
-            "description": "Sardinian mussels marinara with a little tomato."
+            "name": "Monferrato-style roasted peppers",
+            "description": "Roasted peppers with anchovy."
           },
           "zh": {
-            "name": "撒丁岛海虹（意式海鲜风味）",
-            "description": "撒丁岛海虹，意式烹制，加入少量番茄。"
+            "name": "蒙费拉托风味烤甜椒",
+            "description": "烤甜椒配凤尾鱼。"
           }
+        },
+        "photoSource": {
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-10",
+          "tool": "image_gen",
+          "note": "Peperoni arrostiti e acciuga, senza altri ingredienti visibili. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       }
     ],
@@ -205,34 +211,6 @@
         }
       },
       {
-        "name": "Fusilli con crema di broccoli e cozze",
-        "price": 12.5,
-        "description": "Fusilli con crema di broccoli e cozze.",
-        "allergens": [
-          1,
-          14
-        ],
-        "icon": "Utensils",
-        "orderCourse": "Primo",
-        "dishPhoto": "cena-assets/20261204-fusilli-broccoli-cozze.webp",
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-12-04",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
-        },
-        "translations": {
-          "en": {
-            "name": "Fusilli with broccoli cream and mussels",
-            "description": "Fusilli with broccoli cream and mussels."
-          },
-          "zh": {
-            "name": "西兰花酱贻贝螺旋面",
-            "description": "螺旋面搭配西兰花酱和贻贝。"
-          }
-        }
-      },
-      {
         "name": "Linguine con burrata, mandorle e gamberetti*",
         "price": 13,
         "description": "Linguine con burrata, mandorle e gamberetti*.",
@@ -263,31 +241,32 @@
         }
       },
       {
-        "name": "Spaghetti con crema di peperoni, alici e pangrattato croccante",
-        "price": 10,
-        "description": "La dolcezza dei peperoni e la sapidità delle acciughe, con una finitura croccante di pangrattato.",
+        "name": "Linguine con crema di zucchine, gamberetti* e avocado al profumo di limone",
+        "price": 13,
+        "description": "Linguine con crema di zucchine, gamberetti*, avocado e una nota di limone.",
         "allergens": [
           1,
-          4
+          2
         ],
-        "icon": "Fish",
+        "icon": "Shrimp",
         "orderCourse": "Primo",
-        "dishPhoto": "pranzo-assets/20261209-spaghetti-peperoni.webp",
+        "dishPhoto": "pranzo-assets/20261210-linguine.webp",
+        "photoLayout": "thumbnail",
         "translations": {
           "en": {
-            "name": "Spaghetti with sweet pepper cream, anchovies and crispy breadcrumbs",
-            "description": "Sweet pepper cream and savoury anchovies, finished with crunchy breadcrumbs."
+            "name": "Linguine with zucchini cream, shrimp* and avocado, scented with lemon",
+            "description": "Linguine with zucchini cream, shrimp*, avocado and a hint of lemon."
           },
           "zh": {
-            "name": "甜椒酱凤尾鱼脆面包屑意大利面",
-            "description": "甜椒的清甜与凤尾鱼的咸鲜相融，佐以香脆面包屑。"
+            "name": "柠檬香西葫芦酱虾仁*牛油果扁意面",
+            "description": "扁意面配西葫芦酱、虾仁*、牛油果和淡淡柠檬香。"
           }
         },
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante. Riferimenti web esaminati non fedeli a ingredienti o presentazione; generata immagine specifica."
+          "note": "Piatto avorio, fondo blu scuro e luce calda; immagine illustrativa, non fotografia del ristorante."
         }
       }
     ],
@@ -332,31 +311,30 @@
         }
       },
       {
-        "name": "Filetti di branzino in crosta di mandorle con verdure miste saltate (carote, zucchine, piselli, patate, cipolla e sedano)",
+        "name": "Filetti di branzino in crosta di mandorle con broccoli saltati",
         "price": 14,
-        "description": "Filetti di branzino in crosta di mandorle, con carote, zucchine, piselli, patate, cipolla e sedano saltati.",
+        "description": "Filetti di branzino in crosta di mandorle, con broccoli saltati.",
         "allergens": [
           4,
-          8,
-          9
+          8
         ],
         "icon": "Fish",
-        "dishPhoto": "cena-assets/20261204-branzino-mandorle-verdure.webp",
+        "dishPhoto": "cena-assets/20261210-branzino-mandorle-broccoli.webp",
         "translations": {
           "en": {
-            "name": "Almond-crusted sea bass fillets with sautéed mixed vegetables (carrots, zucchini, peas, potatoes, onion and celery)",
-            "description": "Almond-crusted sea bass fillets with sautéed carrots, zucchini, peas, potatoes, onion and celery."
+            "name": "Almond-crusted sea bass fillets with sautéed broccoli",
+            "description": "Almond-crusted sea bass fillets served with sautéed broccoli."
           },
           "zh": {
-            "name": "杏仁脆皮海鲈鱼柳配炒时蔬（胡萝卜、西葫芦、豌豆、土豆、洋葱和芹菜）",
-            "description": "杏仁脆皮海鲈鱼柳搭配炒胡萝卜、西葫芦、豌豆、土豆、洋葱和芹菜。"
+            "name": "杏仁脆皮海鲈鱼柳配炒西兰花",
+            "description": "杏仁脆皮海鲈鱼柳搭配炒西兰花。"
           }
         },
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-12-04",
+          "date": "2026-12-10",
           "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+          "note": "Stesso branzino della scheda precedente, contorno sostituito con broccoli saltati. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       },
       {
@@ -425,28 +403,30 @@
         }
       },
       {
-        "name": "Filetti di maiale con cipolla di Tropea e aceto balsamico, con verza viola cruda",
-        "price": 12,
-        "description": "Filetti di maiale con cipolla di Tropea e aceto balsamico, accompagnati da verza viola cruda.",
-        "allergens": [],
+        "name": "Filetti di maiale al gorgonzola con patate al forno",
+        "price": 13,
+        "description": "Filetti di maiale con salsa al gorgonzola e patate al forno.",
+        "allergens": [
+          7
+        ],
         "icon": "Utensils",
         "orderCourse": "Secondo",
-        "dishPhoto": "pranzo-assets/20261209-suino-balsamico-tropea.webp",
+        "dishPhoto": "cena-assets/20261210-maiale-gorgonzola-patate.webp",
         "translations": {
           "en": {
-            "name": "Pork fillets and Tropea onion with balsamic vinegar and raw red cabbage",
-            "description": "Balsamic pork fillets and Tropea onions, accompanied by crisp raw red cabbage."
+            "name": "Pork fillets with Gorgonzola and roasted potatoes",
+            "description": "Pork fillets with Gorgonzola sauce and oven-roasted potatoes."
           },
           "zh": {
-            "name": "意式香醋特罗佩亚红洋葱猪里脊配生紫甘蓝",
-            "description": "猪里脊搭配意式香醋和特罗佩亚红洋葱，佐以香醋调味的爽脆生紫甘蓝。"
+            "name": "戈贡佐拉奶酪猪里脊配烤土豆",
+            "description": "猪里脊配戈贡佐拉奶酪酱和烤土豆。"
           }
         },
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante. Riferimenti web esaminati non fedeli a ingredienti o presentazione; generata immagine specifica."
+          "note": "Filetti di maiale al gorgonzola del pranzo con patate al forno in luogo dei broccoli. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       },
       {
@@ -709,61 +689,62 @@
   ],
   "offers": [
     {
-      "name": "Gnocchi di patate con crema di peperoni, gorgonzola e noci",
-      "price": 12,
-      "description": "Gnocchi di patate con crema di peperoni, gorgonzola e noci.",
-      "allergens": [
-        1,
-        7,
-        8
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261204-gnocchi-peperoni-gorgonzola-noci.webp",
-      "photoLayout": "side",
-      "translations": {
-        "en": {
-          "name": "Potato gnocchi with pepper cream, Gorgonzola and walnuts",
-          "description": "Potato gnocchi in pepper cream with Gorgonzola and walnuts."
-        },
-        "zh": {
-          "name": "甜椒奶油戈贡佐拉核桃土豆团子",
-          "description": "土豆团子搭配甜椒酱、戈贡佐拉奶酪和核桃。"
-        }
-      },
-      "photoSource": {
-        "type": "Existing coordinated illustrative food image",
-        "date": "2026-12-04",
-        "tool": "reused approved lunch asset",
-        "note": "Stessa ricetta del pranzo, stessa foto illustrativa con piatto avorio e fondo blu scuro."
-      }
-    },
-    {
-      "name": "Orecchiette con salsiccia e cime di rapa",
+      "name": "Spaghetti con salsiccia e zafferano",
       "price": 10,
-      "description": "Orecchiette con salsiccia e cime di rapa saltate.",
+      "description": "Spaghetti con salsiccia e zafferano.",
       "allergens": [
         1
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "offerta-assets/20261204-orecchiette-salsiccia-cime-rapa.webp",
+      "dishPhoto": "offerta-assets/20261210-spaghetti-salsiccia-zafferano.webp",
       "photoLayout": "side",
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-04",
-        "tool": "image_gen",
-        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
-      },
       "translations": {
         "en": {
-          "name": "Orecchiette with sausage and turnip greens",
-          "description": "Orecchiette with sausage and sautéed turnip greens."
+          "name": "Spaghetti with sausage and saffron",
+          "description": "Spaghetti with sausage and saffron."
         },
         "zh": {
-          "name": "香肠芜菁叶猫耳朵面",
-          "description": "猫耳朵面搭配香肠和炒芜菁叶。"
+          "name": "香肠藏红花意大利面",
+          "description": "意大利面搭配香肠和藏红花。"
         }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-10",
+        "tool": "image_gen",
+        "note": "Spaghetti con salsiccia e zafferano, senza guarnizioni aggiunte. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Piatto misto con edamame, ravioli, riso cantonese e crêpe di verdure",
+      "price": 12,
+      "description": "Edamame lessati in acqua salata, 2 ravioli di carne, 2 ravioli di gamberetti*, riso cantonese e una crêpe di verza e carote.",
+      "allergens": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "icon": "Shrimp",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261210-misto.webp",
+      "photoLayout": "side",
+      "translations": {
+        "en": {
+          "name": "Mixed plate with edamame, dumplings, Cantonese rice and vegetable crêpe",
+          "description": "Boiled salted edamame, 2 meat dumplings, 2 shrimp* dumplings, Cantonese fried rice and a cabbage and carrot crêpe."
+        },
+        "zh": {
+          "name": "毛豆饺子广东炒饭及蔬菜薄饼拼盘",
+          "description": "盐水毛豆、2只肉饺、2只虾仁*饺、广东炒饭，以及卷心菜胡萝卜薄饼。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-10",
+        "tool": "image_gen",
+        "note": "Piatto avorio, fondo blu scuro e luce calda; immagine illustrativa, non fotografia del ristorante."
       }
     }
   ],
