@@ -6,71 +6,79 @@
 
   const LUNCH={
   "en": {
-    "Gnocchi di patate al gorgonzola e noci": [
-      "Potato gnocchi with Gorgonzola and walnuts",
-      "Potato gnocchi in a creamy Gorgonzola sauce with crunchy walnuts."
+    "Riso alla cantonese": [
+      "Cantonese fried rice",
+      "Rice stir-fried with eggs, cooked ham and peas."
     ],
-    "Fusilli con crema di verdure e salsiccia": [
-      "Fusilli with vegetable cream and sausage",
-      "Fusilli with sausage and a cream of carrots, zucchini, peas, potatoes, onion and cheese."
+    "Ditalini con lenticchie, salsiccia e patate": [
+      "Ditalini with lentils, sausage and potatoes",
+      "Small tube pasta with lentils, sausage and potatoes."
     ],
-    "Tagliatelle con carciofi e mandorle": [
-      "Tagliatelle with artichokes and almonds",
-      "Egg tagliatelle with artichokes and crunchy almonds."
+    "Plin in brodo di carne": [
+      "Plin in meat broth",
+      "Small Piedmontese plin ravioli served in meat broth."
     ],
-    "Linguine con crema di zucchine, gamberetti* e avocado al profumo di limone": [
-      "Linguine with zucchini cream, shrimp* and avocado, scented with lemon",
-      "Linguine with zucchini cream, shrimp*, avocado and a hint of lemon."
+    "Conchigliette con patate, orata e zafferano": [
+      "Small pasta shells with potatoes, sea bream and saffron",
+      "Small pasta shells with potatoes, sea bream and fragrant saffron."
     ],
-    "Pollo alle mandorle con riso bianco": [
-      "Almond chicken with white rice",
-      "Chicken pieces with almonds, carrots and leeks, served with white rice."
+    "Spaghetti ai frutti di mare": [
+      "Seafood spaghetti",
+      "Spaghetti with shrimp*, king prawns*, mussels and clams, with a touch of tomato."
     ],
-    "Filetto di maiale al gorgonzola con broccoli saltati": [
-      "Pork fillet with Gorgonzola and sautéed broccoli",
-      "Pork fillet with Gorgonzola sauce, served with sautéed broccoli."
+    "Branzino alla griglia con patate al forno": [
+      "Grilled sea bass with roasted potatoes",
+      "Grilled sea bass served with golden oven-roasted potatoes."
     ],
-    "Insalata di finocchi, arancia, salmone fresco e avocado all’aceto balsamico": [
-      "Fennel, orange, fresh salmon and avocado salad with balsamic vinegar",
-      "Fennel, orange, fresh salmon and avocado dressed with balsamic vinegar."
+    "Orata alla griglia con patate al forno": [
+      "Grilled sea bream with roasted potatoes",
+      "Grilled sea bream served with golden oven-roasted potatoes."
     ],
-    "Piatto misto con edamame, ravioli, riso cantonese e crêpe di verdure": [
-      "Mixed plate with edamame, dumplings, Cantonese rice and vegetable crêpe",
-      "Boiled salted edamame, 2 meat dumplings, 2 shrimp* dumplings, Cantonese fried rice and a cabbage and carrot crêpe."
+    "Salmone alla griglia con patate al forno": [
+      "Grilled salmon with roasted potatoes",
+      "Grilled salmon served with golden oven-roasted potatoes."
+    ],
+    "Pollo con verdure in salsa piccante e riso bianco": [
+      "Spicy chicken with vegetables and white rice",
+      "Chicken pieces with vegetables in a spicy sauce, served with white rice."
     ]
   },
   "zh": {
-    "Gnocchi di patate al gorgonzola e noci": [
-      "戈贡佐拉奶酪核桃土豆团子",
-      "土豆团子裹上柔滑的戈贡佐拉奶酪酱，点缀香脆核桃。"
+    "Riso alla cantonese": [
+      "广东炒饭",
+      "米饭配鸡蛋、熟火腿和豌豆翻炒。"
     ],
-    "Fusilli con crema di verdure e salsiccia": [
-      "蔬菜奶酪酱香肠螺旋面",
-      "螺旋面配香肠，以及胡萝卜、西葫芦、豌豆、土豆、洋葱和奶酪制成的蔬菜酱。"
+    "Ditalini con lenticchie, salsiccia e patate": [
+      "扁豆香肠土豆短管面",
+      "短管面配扁豆、香肠和土豆。"
     ],
-    "Tagliatelle con carciofi e mandorle": [
-      "朝鲜蓟杏仁鸡蛋宽面",
-      "鸡蛋宽面配朝鲜蓟和香脆杏仁。"
+    "Plin in brodo di carne": [
+      "肉汤皮埃蒙特小饺子",
+      "皮埃蒙特传统小饺子配肉汤。"
     ],
-    "Linguine con crema di zucchine, gamberetti* e avocado al profumo di limone": [
-      "柠檬香西葫芦酱虾仁*牛油果扁意面",
-      "扁意面配西葫芦酱、虾仁*、牛油果和淡淡柠檬香。"
+    "Conchigliette con patate, orata e zafferano": [
+      "土豆金头鲷藏红花小贝壳面",
+      "小贝壳面配土豆、金头鲷和藏红花。"
     ],
-    "Pollo alle mandorle con riso bianco": [
-      "杏仁鸡配白米饭",
-      "鸡肉搭配杏仁、胡萝卜和韭葱，佐以白米饭。"
+    "Spaghetti ai frutti di mare": [
+      "海鲜意大利面",
+      "意大利面配虾仁*、大虾*、贻贝和蛤蜊，佐少许番茄。"
     ],
-    "Filetto di maiale al gorgonzola con broccoli saltati": [
-      "戈贡佐拉奶酪猪里脊配炒西兰花",
-      "猪里脊佐戈贡佐拉奶酪酱，搭配炒西兰花。"
+    "Branzino alla griglia con patate al forno": [
+      "烤海鲈鱼配烤土豆",
+      "烤海鲈鱼搭配金黄烤土豆。"
     ],
-    "Insalata di finocchi, arancia, salmone fresco e avocado all’aceto balsamico": [
-      "茴香橙子鲜三文鱼牛油果沙拉佐意式香醋",
-      "茴香、橙子、鲜三文鱼和牛油果，佐以意式香醋。"
+    "Orata alla griglia con patate al forno": [
+      "烤金头鲷配烤土豆",
+      "烤金头鲷搭配金黄烤土豆。"
     ],
-    "Piatto misto con edamame, ravioli, riso cantonese e crêpe di verdure": [
-      "毛豆饺子广东炒饭及蔬菜薄饼拼盘",
-      "盐水毛豆、2只肉饺、2只虾仁*饺、广东炒饭，以及卷心菜胡萝卜薄饼。"
+    "Salmone alla griglia con patate al forno": [
+      "烤三文鱼配烤土豆",
+      "烤三文鱼搭配金黄烤土豆。"
+    ],
+    "Pollo con verdure in salsa piccante e riso bianco": [
+      "香辣蔬菜鸡肉配白米饭",
+      "鸡肉和蔬菜裹香辣酱，搭配白米饭。"
     ]
   }
 };
