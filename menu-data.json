@@ -136,6 +136,27 @@
           "tool": "image_gen",
           "note": "Peperoni arrostiti e acciuga, senza altri ingredienti visibili. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
+      },
+      {
+        "name": "Cozze di Sardegna alla marinara (poco pomodoro)",
+        "price": 10,
+        "description": "Cozze di Sardegna alla marinara, con poco pomodoro.",
+        "allergens": [
+          14
+        ],
+        "icon": "Shell",
+        "orderCourse": "Antipasto",
+        "dishPhoto": "cena-assets/20261127-cozze-sardegna-marinara.webp",
+        "translations": {
+          "en": {
+            "name": "Sardinian mussels marinara (a little tomato)",
+            "description": "Sardinian mussels marinara with a little tomato."
+          },
+          "zh": {
+            "name": "撒丁岛海虹（少量番茄）",
+            "description": "撒丁岛海虹，意式烹制，加入少量番茄。"
+          }
+        }
       }
     ],
     "primi": [
