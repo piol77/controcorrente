@@ -4,26 +4,9 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-12T11:54:09+00:00",
-  "provider_updated_at": "2026-12-12T11:21:15+00:00",
+  "fetched_at": "2026-12-13T20:08:34+00:00",
+  "provider_updated_at": "2026-12-13T19:18:27+00:00",
   "days": [
-    {
-      "date": "2026-12-12",
-      "lunch": {
-        "condition": "Sereno",
-        "icon": "☀",
-        "min_c": 6,
-        "max_c": 8,
-        "precipitation_mm": 0.0
-      },
-      "dinner": {
-        "condition": "Parzialmente nuvoloso",
-        "icon": "⛅",
-        "min_c": 1,
-        "max_c": 2,
-        "precipitation_mm": 0.0
-      }
-    },
     {
       "date": "2026-12-13",
       "lunch": {
@@ -31,14 +14,16 @@
         "icon": "⛅",
         "min_c": 5,
         "max_c": 7,
-        "precipitation_mm": 0.0
+        "precipitation_mm": 0.0,
+        "forecast_at": "2026-12-12T11:54:09+00:00"
       },
       "dinner": {
         "condition": "Parzialmente nuvoloso",
         "icon": "⛅",
         "min_c": 1,
         "max_c": 2,
-        "precipitation_mm": 0.0
+        "precipitation_mm": 0.0,
+        "forecast_at": "2026-12-12T11:54:09+00:00"
       }
     },
     {
@@ -46,7 +31,7 @@
       "lunch": {
         "condition": "Parzialmente nuvoloso",
         "icon": "⛅",
-        "min_c": 7,
+        "min_c": 6,
         "max_c": 8,
         "precipitation_mm": 0.0
       },
@@ -54,7 +39,24 @@
         "condition": "Parzialmente nuvoloso",
         "icon": "⛅",
         "min_c": 2,
-        "max_c": 4,
+        "max_c": 3,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "lunch": {
+        "condition": "Sereno",
+        "icon": "☀",
+        "min_c": 6,
+        "max_c": 9,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Parzialmente nuvoloso",
+        "icon": "⛅",
+        "min_c": 1,
+        "max_c": 2,
         "precipitation_mm": 0.0
       }
     }
