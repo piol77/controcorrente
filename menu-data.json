@@ -262,32 +262,26 @@
         }
       },
       {
-        "name": "Linguine con crema di zucchine, gamberetti* e avocado al profumo di limone",
+        "name": "Linguine al nero di seppia",
         "price": 13,
-        "description": "Linguine con crema di zucchine, gamberetti*, avocado e una nota di limone.",
+        "description": "Linguine condite con nero di seppia, dal sapore intenso di mare.",
         "allergens": [
           1,
-          2
+          14
         ],
-        "icon": "Shrimp",
+        "icon": "Shell",
         "orderCourse": "Primo",
-        "dishPhoto": "pranzo-assets/20261210-linguine.webp",
+        "dishPhoto": "cena-assets/linguine-nero-seppia-20261106-hd.webp",
         "photoLayout": "thumbnail",
         "translations": {
           "en": {
-            "name": "Linguine with zucchini cream, shrimp* and avocado, scented with lemon",
-            "description": "Linguine with zucchini cream, shrimp*, avocado and a hint of lemon."
+            "name": "Squid ink linguine",
+            "description": "Linguine dressed in a savoury squid ink sauce."
           },
           "zh": {
-            "name": "柠檬香西葫芦酱虾仁*牛油果扁意面",
-            "description": "扁意面配西葫芦酱、虾仁*、牛油果和淡淡柠檬香。"
+            "name": "墨鱼汁扁意面",
+            "description": "扁意面拌以墨鱼汁，鲜香浓郁。"
           }
-        },
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-12-10",
-          "tool": "image_gen",
-          "note": "Piatto avorio, fondo blu scuro e luce calda; immagine illustrativa, non fotografia del ristorante."
         }
       }
     ],
