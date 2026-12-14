@@ -280,7 +280,8 @@ window.ccReadPublishedJson = (url, validate) => {
     .cc-eq-panel label{display:grid;grid-template-columns:42px minmax(72px,1fr) 44px;align-items:center;gap:4px;min-height:42px}
     .cc-eq-panel input{width:100%;margin:0;accent-color:#cba76d}.cc-eq-panel output{text-align:right;font-size:11px}
     .cc-eq-panel button{cursor:pointer;border:1px solid #cba76d;border-radius:7px;background:#132b43;color:#f8e9cf;min-height:38px;padding:5px 8px;font:inherit}
-    .cc-eq-extra[aria-pressed="true"]{background:#cba76d;color:#081c30}.cc-eq-extra{margin-top:5px}
+    .cc-eq-extra[aria-pressed="true"],.cc-stereo-power[aria-pressed="true"]{background:#cba76d;color:#081c30}
+    .cc-eq-extra,.cc-stereo-power{margin-top:5px}.cc-eq-panel .cc-eq-stereo[hidden]{display:none}
     .cc-eq-panel small{display:block;margin:7px 0;color:#e5cda9}.cc-eq-panel p{margin:6px 0 0;font-size:12px}
   `;
   document.head.appendChild(radioStyle);
@@ -290,12 +291,13 @@ window.ccReadPublishedJson = (url, validate) => {
     wrapper.innerHTML='<summary aria-label="Equalizzatore radio"><span class="cc-eq-bars" aria-hidden="true"></span>EQ</summary>'
       +'<div class="cc-eq-panel"><button type="button" class="cc-eq-power">Attiva EQ</button> <button type="button" class="cc-eq-reset">Azzera</button>'
       +'<small class="cc-eq-status" role="status"></small><div class="cc-eq-bands"></div>'
-      +'<label class="cc-eq-stereo"><span>Stereo</span><input type="range" min="-12" max="12" step="1" value="0" aria-label="Ritardo stereo"><output>0 ms</output></label>'
+      +'<button type="button" class="cc-stereo-power" aria-pressed="false">Ritardo stereo: OFF</button>'
+      +'<label class="cc-eq-stereo" hidden><span>Stereo</span><input type="range" min="-60" max="60" step="1" value="40" aria-label="Ritardo stereo"><output>Dx 40 ms</output></label>'
       +'<button type="button" class="cc-eq-extra" aria-pressed="false">Extra Bass</button></div>';
     const bars=Array.from({length:6},(_,i)=>{const b=doc.createElement('i');b.style.setProperty('--bar',i);wrapper.querySelector('.cc-eq-bars').appendChild(b);return b;});
     const knobs=['Bassi','Medi','Alti'].map((name,i)=>{
       const label=doc.createElement('label');
-      label.innerHTML='<span>'+name+'</span><input type="range" min="-6" max="6" step="1" value="0" aria-label="'+name+'"><output>0 dB</output>';
+      label.innerHTML='<span>'+name+'</span><input type="range" min="-12" max="12" step="1" value="0" aria-label="'+name+'"><output>0 dB</output>';
       wrapper.querySelector('.cc-eq-bands').appendChild(label);
       const input=label.querySelector('input');
       input.addEventListener('input',()=>actions.changeBand(i,Number(input.value)));
@@ -307,7 +309,9 @@ window.ccReadPublishedJson = (url, validate) => {
     const stereo=wrapper.querySelector('.cc-eq-stereo input'), stereoOut=wrapper.querySelector('.cc-eq-stereo output'), extra=wrapper.querySelector('.cc-eq-extra');
     stereo.addEventListener('input',()=>actions.changeStereo(Number(stereo.value)));
     extra.addEventListener('click',actions.toggleExtraBass);
-    return {wrapper,bars,knobs,power,reset,stereo,stereoOut,extra,status:wrapper.querySelector('.cc-eq-status')};
+    const stereoPower=wrapper.querySelector('.cc-stereo-power');
+    stereoPower.addEventListener('click',actions.toggleStereo);
+    return {wrapper,bars,knobs,power,reset,stereo,stereoOut,stereoPower,extra,status:wrapper.querySelector('.cc-eq-status')};
   }
   // The top document owns the stream; internal pages keep their normal scripts
   // and share that player instead of creating one on every navigation.
@@ -363,7 +367,7 @@ window.ccReadPublishedJson = (url, validate) => {
   let audio=nativeAudio, eq=null, eqActive=false, eqNote='', eqFrame=null;
   let ownEqView=null, activeEqView=null, radioLevel=1, eqStartTimer=null;
   function clearEqStart(){if(eqStartTimer!==null){window.clearTimeout(eqStartTimer);eqStartTimer=null;}}
-  let stereoMs=0, extraBass=false;
+  let stereoMs=40, stereoOn=false, extraBass=false;
   const eqLevels=[0,0,0], reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const EqContext=window.AudioContext||window.webkitAudioContext;
   function setRadioLevel(value){
@@ -379,8 +383,9 @@ window.ccReadPublishedJson = (url, validate) => {
     const t=eq.context.currentTime;
     eq.filters.forEach((f,i)=>f.gain.setTargetAtTime(eqLevels[i],t,.025));
     eq.extraBassFilter.gain.setTargetAtTime(extraBass?4:0,t,.025);
-    eq.stereoDelays[0].delayTime.setTargetAtTime(Math.max(0,-stereoMs)/1000,t,.025);
-    eq.stereoDelays[1].delayTime.setTargetAtTime(Math.max(0,stereoMs)/1000,t,.025);
+    const delayMs=stereoOn?stereoMs:0;
+    eq.stereoDelays[0].delayTime.setTargetAtTime(Math.max(0,-delayMs)/1000,t,.025);
+    eq.stereoDelays[1].delayTime.setTargetAtTime(Math.max(0,delayMs)/1000,t,.025);
   }
   function eqViews(){return [...new Set([ownEqView,activeEqView])].filter(Boolean);}
   function renderEq(){
@@ -392,7 +397,11 @@ window.ccReadPublishedJson = (url, validate) => {
       v.power.disabled=!EqContext;
       v.reset.disabled=!eqActive;
       v.extra.disabled=!eqActive;v.extra.setAttribute('aria-pressed',String(extraBass));
-      v.stereo.disabled=!eqActive;v.stereo.value=String(stereoMs);
+      v.stereoPower.disabled=!eqActive;
+      v.stereoPower.textContent='Ritardo stereo: '+(stereoOn?'ON':'OFF');
+      v.stereoPower.setAttribute('aria-pressed',String(stereoOn));
+      v.stereo.closest('label').hidden=!stereoOn||!eqActive;
+      v.stereo.disabled=!eqActive||!stereoOn;v.stereo.value=String(stereoMs);
       const stereoLabel=stereoMs===0?'0 ms':(stereoMs<0?'Sx ':'Dx ')+Math.abs(stereoMs)+' ms';
       v.stereoOut.textContent=stereoLabel;
       v.stereo.setAttribute('aria-valuetext',stereoMs===0?'Nessun ritardo':(stereoMs<0?'Sinistra ':'Destra ')+Math.abs(stereoMs)+' millisecondi');
@@ -426,14 +435,15 @@ window.ccReadPublishedJson = (url, validate) => {
   }
   function changeBand(i,value){
     if(!Number.isInteger(i)||i<0||i>2||!Number.isFinite(value))return;
-    eqLevels[i]=Math.max(-6,Math.min(6,value));applyEq();renderEq();
+    eqLevels[i]=Math.max(-12,Math.min(12,value));applyEq();renderEq();
   }
   function changeStereo(value){
     if(!Number.isFinite(value))return;
-    stereoMs=Math.max(-12,Math.min(12,Math.round(value)));applyEq();renderEq();
+    stereoMs=Math.max(-60,Math.min(60,Math.round(value)));applyEq();renderEq();
   }
   function toggleExtraBass(){if(eqActive){extraBass=!extraBass;applyEq();renderEq();}}
-  function resetEq(){eqLevels.fill(0);stereoMs=0;extraBass=false;applyEq();renderEq();}
+  function toggleStereo(){if(eqActive){stereoOn=!stereoOn;if(stereoOn&&stereoMs===0)stereoMs=40;applyEq();renderEq();}}
+  function resetEq(){eqLevels.fill(0);stereoMs=40;stereoOn=false;extraBass=false;applyEq();renderEq();}
   function makeEq(){
     const node=makeRadioAudio(); node.crossOrigin='anonymous';
     const context=new EqContext();
@@ -445,7 +455,7 @@ window.ccReadPublishedJson = (url, validate) => {
       const stereoInput=context.createGain();
       stereoInput.channelCount=2;stereoInput.channelCountMode='explicit';stereoInput.channelInterpretation='speakers';
       const splitter=context.createChannelSplitter(2), merger=context.createChannelMerger(2);
-      const stereoDelays=[context.createDelay(.05),context.createDelay(.05)];
+      const stereoDelays=[context.createDelay(.08),context.createDelay(.08)];
       stereoDelays.forEach((node,i)=>{splitter.connect(node,i,0);node.connect(merger,0,i);});
       const analyser=context.createAnalyser();analyser.fftSize=1024;
       const gain=context.createGain();
@@ -487,7 +497,7 @@ window.ccReadPublishedJson = (url, validate) => {
       applyEq();switchRadio(eq.node);
     }catch(_){if(eqActive)fallbackEq();else{eqNote='Equalizzatore non disponibile. La radio resta normale.';renderEq();}}
   }
-  const eqActions={toggleEq,changeBand,changeStereo,toggleExtraBass,resetEq};
+  const eqActions={toggleEq,changeBand,changeStereo,toggleStereo,toggleExtraBass,resetEq};
   // A live stream may stall while the browser still considers play() active.
   // Retry the same station only after an explicit ON; never count a retry as ON.
   let reconnectTimer=null;
