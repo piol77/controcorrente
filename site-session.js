@@ -266,10 +266,46 @@ window.ccReadPublishedJson = (url, validate) => {
     @keyframes cc-radio-ripple{0%,100%{transform:scale(.96);opacity:.95}50%{transform:scale(1.13);opacity:.5}}
     @media(prefers-reduced-motion:reduce){#cc-jazz-toggle[data-music-state="on"]::before,#cc-jazz-toggle[data-music-state="on"]::after{animation:none;opacity:.45}#cc-jazz-toggle[data-music-state="on"]::after{inset:-9px}}
   `;
+  radioStyle.textContent += `
+    .cc-radio-eq{position:relative;color:var(--gold,#cba76d);font:600 13px/1.35 system-ui}
+    .cc-radio-eq summary{cursor:pointer;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:1px solid currentColor;border-radius:20px;list-style:none}
+    .cc-radio-eq summary::-webkit-details-marker{display:none}
+    .cc-radio-eq summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    .cc-eq-bars{display:inline-flex;align-items:end;gap:2px;height:15px}
+    .cc-eq-bars i{display:block;width:2px;height:3px;background:currentColor;border-radius:2px}
+    [data-eq-mode="decorative"] .cc-eq-bars i{animation:cc-eq-wave 1.15s ease-in-out infinite alternate;animation-delay:calc(var(--bar)*-.17s)}
+    @keyframes cc-eq-wave{to{height:13px}}
+    @media(prefers-reduced-motion:reduce){[data-eq-mode="decorative"] .cc-eq-bars i{animation:none;height:6px}}
+    .cc-eq-panel{position:absolute;z-index:25;right:0;top:calc(100% + 6px);width:min(230px,calc(100vw - 32px));box-sizing:border-box;padding:12px;border:1px solid var(--gold,#cba76d);border-radius:11px;background:#081c30;color:#f8e9cf;box-shadow:0 8px 22px #0006}
+    .cc-eq-panel label{display:grid;grid-template-columns:42px minmax(72px,1fr) 44px;align-items:center;gap:4px;min-height:42px}
+    .cc-eq-panel input{width:100%;margin:0;accent-color:#cba76d}.cc-eq-panel output{text-align:right;font-size:11px}
+    .cc-eq-panel button{cursor:pointer;border:1px solid #cba76d;border-radius:7px;background:#132b43;color:#f8e9cf;min-height:38px;padding:5px 8px;font:inherit}
+    .cc-eq-panel small{display:block;margin:7px 0;color:#e5cda9}.cc-eq-panel p{margin:6px 0 0;font-size:12px}
+  `;
   document.head.appendChild(radioStyle);
+  function makeEqView(doc, actions){
+    const wrapper=doc.createElement('details');
+    wrapper.className='cc-radio-eq';
+    wrapper.innerHTML='<summary aria-label="Equalizzatore radio"><span class="cc-eq-bars" aria-hidden="true"></span>EQ</summary>'
+      +'<div class="cc-eq-panel"><button type="button" class="cc-eq-power">Attiva EQ</button> <button type="button" class="cc-eq-reset">Azzera</button>'
+      +'<small class="cc-eq-status" role="status"></small><div class="cc-eq-bands"></div></div>';
+    const bars=Array.from({length:6},(_,i)=>{const b=doc.createElement('i');b.style.setProperty('--bar',i);wrapper.querySelector('.cc-eq-bars').appendChild(b);return b;});
+    const knobs=['Bassi','Medi','Alti'].map((name,i)=>{
+      const label=doc.createElement('label');
+      label.innerHTML='<span>'+name+'</span><input type="range" min="-6" max="6" step="1" value="0" aria-label="'+name+'"><output>0 dB</output>';
+      wrapper.querySelector('.cc-eq-bands').appendChild(label);
+      const input=label.querySelector('input');
+      input.addEventListener('input',()=>actions.changeBand(i,Number(input.value)));
+      return {input,out:label.querySelector('output')};
+    });
+    const power=wrapper.querySelector('.cc-eq-power'), reset=wrapper.querySelector('.cc-eq-reset');
+    power.addEventListener('click',actions.toggleEq);
+    reset.addEventListener('click',actions.resetEq);
+    return {wrapper,bars,knobs,power,reset,status:wrapper.querySelector('.cc-eq-status')};
+  }
   // The top document owns the stream; internal pages keep their normal scripts
   // and share that player instead of creating one on every navigation.
-  function placeRadioControls(button) {
+  function placeRadioControls(button, eqView) {
     const holder=document.createElement('div');
     holder.className='cc-radio-controls';
     button.style.margin='0';
@@ -283,7 +319,7 @@ window.ccReadPublishedJson = (url, validate) => {
     promo.setAttribute('role','status');
     promo.setAttribute('aria-live','polite');
     promo.hidden=true;
-    holder.append(button,listeners,promo);
+    holder.append(button); if(eqView)holder.appendChild(eqView.wrapper); holder.append(listeners,promo);
     const brandRow=header.querySelector('.brand-row');
     if(brandRow)brandRow.insertAdjacentElement('afterend',holder);
     else header.appendChild(holder);
@@ -294,8 +330,9 @@ window.ccReadPublishedJson = (url, validate) => {
   if (owner) {
     const button = owner.button.cloneNode(true);
     button.addEventListener('click', owner.toggle);
-    const controls=placeRadioControls(button);
-    owner.attach(button, window, controls.listeners, controls.promo);
+    const eqView=typeof owner.toggleEq==='function'?makeEqView(document,owner):null;
+    const controls=placeRadioControls(button,eqView);
+    owner.attach(button, window, controls.listeners, controls.promo, eqView);
     // Preserve the existing preorder redirect outside the persistent page frame.
     window.__DEMO_OPEN_WHATSAPP = url => { window.top.location.href = url; };
     return;
@@ -309,10 +346,120 @@ window.ccReadPublishedJson = (url, validate) => {
   let failed = false;
   let attempt = 0;
   let audible = false;
-  const audio = document.createElement('audio');
-  audio.preload = 'none';
-  audio.volume = 1;
-  audio.setAttribute('playsinline', '');
+  function makeRadioAudio(){
+    const node=document.createElement('audio');
+    node.preload='none';
+    node.volume=1;
+    node.setAttribute('playsinline','');
+    return node;
+  }
+  const nativeAudio=makeRadioAudio();
+  let audio=nativeAudio, eq=null, eqActive=false, eqNote='', eqFrame=null;
+  let ownEqView=null, activeEqView=null, radioLevel=1, eqStartTimer=null;
+  function clearEqStart(){if(eqStartTimer!==null){window.clearTimeout(eqStartTimer);eqStartTimer=null;}}
+  const eqLevels=[0,0,0], reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EqContext=window.AudioContext||window.webkitAudioContext;
+  function setRadioLevel(value){
+    radioLevel=value;
+    if(eqActive && eq){
+      eq.gain.gain.setTargetAtTime(value,eq.context.currentTime,.015);
+    }else{
+      audio.volume=value;
+    }
+  }
+  function applyEq(){
+    if(!eq)return;
+    eq.filters.forEach((f,i)=>f.gain.setTargetAtTime(eqLevels[i],eq.context.currentTime,.025));
+  }
+  function eqViews(){return [...new Set([ownEqView,activeEqView])].filter(Boolean);}
+  function renderEq(){
+    const playing=enabled && audible && !audio.paused && !failed;
+    const mode=playing?(eqActive?'live':'decorative'):'off';
+    for(const v of eqViews()){
+      v.wrapper.dataset.eqMode=mode;
+      v.power.textContent=eqActive?'Disattiva EQ':'Attiva EQ';
+      v.power.disabled=!EqContext;
+      v.reset.disabled=!eqActive;
+      const status=eqNote||(!EqContext?'Equalizzatore non supportato. La radio resta normale.':
+        eqActive?'Audio equalizzato · barrette dal suono reale.':'Audio originale · barrette indicative.');
+      if(v.status.textContent!==status)v.status.textContent=status;
+      v.knobs.forEach(({input,out},i)=>{
+        input.disabled=!eqActive; input.value=String(eqLevels[i]);
+        out.textContent=(eqLevels[i]>0?'+':'')+eqLevels[i]+' dB';
+      });
+      if(mode!=='live')v.bars.forEach(b=>b.style.removeProperty('height'));
+    }
+    if(mode==='live' && !document.hidden && eqFrame===null)eqFrame=window.requestAnimationFrame(updateEqBars);
+    if((mode!=='live'||document.hidden)&&eqFrame!==null){window.cancelAnimationFrame(eqFrame);eqFrame=null;}
+  }
+  let lastEqPaint=0;
+  function updateEqBars(now){
+    eqFrame=null;
+    if(!eqActive||!eq||!enabled||!audible||document.hidden)return;
+    if(now-lastEqPaint>=45){
+      lastEqPaint=now;
+      eq.analyser.getByteFrequencyData(eq.samples);
+      const chunks=[2,4,8,18,38,86,170];
+      eqViews().forEach(v=>v.bars.forEach((bar,i)=>{
+        const cells=eq.samples.subarray(chunks[i],chunks[i+1]);
+        const level=cells.reduce((a,b)=>a+b,0)/Math.max(1,cells.length);
+        bar.style.height=Math.round(3+level/255*12)+'px';
+      }));
+    }
+    eqFrame=window.requestAnimationFrame(updateEqBars);
+  }
+  function changeBand(i,value){
+    if(!Number.isInteger(i)||i<0||i>2||!Number.isFinite(value))return;
+    eqLevels[i]=Math.max(-6,Math.min(6,value));applyEq();renderEq();
+  }
+  function resetEq(){eqLevels.fill(0);applyEq();renderEq();}
+  function makeEq(){
+    const node=makeRadioAudio(); node.crossOrigin='anonymous';
+    const context=new EqContext();
+    try{
+      const filters=['lowshelf','peaking','highshelf'].map((kind,i)=>{
+        const f=context.createBiquadFilter();f.type=kind;f.frequency.value=[160,1000,5500][i];if(i===1)f.Q.value=.85;return f;
+      });
+      const analyser=context.createAnalyser();analyser.fftSize=1024;
+      const gain=context.createGain();
+      const limiter=context.createDynamicsCompressor();
+      limiter.threshold.value=-2;limiter.knee.value=0;limiter.ratio.value=12;
+      const source=context.createMediaElementSource(node);
+      source.connect(filters[0]);filters[0].connect(filters[1]);filters[1].connect(filters[2]);
+      filters[2].connect(analyser);analyser.connect(gain);gain.connect(limiter);limiter.connect(context.destination);
+      bindAudioEvents(node);
+      return {node,context,filters,analyser,gain,samples:new Uint8Array(analyser.frequencyBinCount)};
+    }catch(error){context.close?.().catch(()=>{});throw error;}
+  }
+  function switchRadio(next){
+    if(audio===next){renderEq();return;}
+    const old=audio;
+    attempt++;clearReconnectTimer();clearEqStart();
+    audio=next;
+    old.pause();old.removeAttribute('src');old.load();
+    pending=false;failed=false;audible=false;reconnectBlocked=false;streamPosition=null;
+    setRadioLevel(radioLevel);
+    if(enabled)start();else render();
+  }
+  function fallbackEq(){
+    if(!eqActive)return;
+    eqActive=false;eqNote='Equalizzatore non disponibile: ripristinato l’audio originale.';
+    switchRadio(nativeAudio);
+  }
+  function toggleEq(){
+    if(promoVolumeUntil){eqNote='Riprova dopo il segnale della promozione.';renderEq();return;}
+    eqNote='';
+    if(eqActive){eqActive=false;switchRadio(nativeAudio);return;}
+    if(!EqContext){renderEq();return;}
+    try{
+      if(!eq)eq=makeEq();
+      eqActive=true;
+      const ready=eq.context.resume();
+      ready?.catch(fallbackEq);
+      applyEq();switchRadio(eq.node);
+    }catch(_){if(eqActive)fallbackEq();else{eqNote='Equalizzatore non disponibile. La radio resta normale.';renderEq();}}
+  }
+  const eqActions={toggleEq,changeBand,resetEq};
   // A live stream may stall while the browser still considers play() active.
   // Retry the same station only after an explicit ON; never count a retry as ON.
   let reconnectTimer=null;
@@ -492,6 +639,7 @@ window.ccReadPublishedJson = (url, validate) => {
       target.style.boxShadow = playing ? '0 0 0 2px var(--gold,#cba76d)' : 'none';
     }
     renderListenerCount();
+    renderEq();
   }
   function remember() {
     try { sessionStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); } catch (_) {}
@@ -557,7 +705,7 @@ window.ccReadPublishedJson = (url, validate) => {
     if(trillAudio.readyState) {
       try { trillAudio.currentTime=0; } catch (_) {}
     }
-    audio.volume=1;
+    setRadioLevel(1);
   }
   function fallbackTrill() {
     if(!audioContext||audioContext.state!=='running')return;
@@ -580,7 +728,7 @@ window.ccReadPublishedJson = (url, validate) => {
   }
   function announcePromoFlash() {
     // Dieci secondi al 20% per la radio; il codice resta visibile a lungo.
-    audio.volume=0.20;
+    setRadioLevel(0.20);
     trillAudio.volume=1;
     trillAudio.muted=false;
     const playNative=()=>{
@@ -733,6 +881,7 @@ window.ccReadPublishedJson = (url, validate) => {
 
   function stop() {
     attempt++;
+    clearEqStart();
     clearReconnectTimer();
     if(reconnectMonitor!==null)window.clearInterval(reconnectMonitor);
     reconnectMonitor=null;
@@ -754,6 +903,11 @@ window.ccReadPublishedJson = (url, validate) => {
     if (!enabled || pending || (!audio.paused && !failed)) return;
     pending = true;
     const currentAttempt = ++attempt;
+    clearEqStart();
+    if(eqActive)eqStartTimer=window.setTimeout(()=>{
+      eqStartTimer=null;
+      if(eqActive && enabled && currentAttempt===attempt && !audible)fallbackEq();
+    },8000);
     failed = false;
     streamProgressAt=performance.now();
     ensureReconnectMonitor();
@@ -767,6 +921,7 @@ window.ccReadPublishedJson = (url, validate) => {
       if (result && typeof result.then === 'function') {
         result.then(() => { if (currentAttempt !== attempt) return; pending = false; render(); }).catch(error => {
           if (currentAttempt !== attempt) return;
+          if(eqActive && error?.name!=='AbortError'){fallbackEq();return;}
           pending = false;
           reconnectBlocked=error?.name==='NotAllowedError';
           failed=reconnectBlocked || error?.name!=='AbortError';
@@ -776,6 +931,7 @@ window.ccReadPublishedJson = (url, validate) => {
         });
       } else { pending = false; }
     } catch (error) {
+      if(eqActive){fallbackEq();return;}
       pending=false;
       reconnectBlocked=error?.name==='NotAllowedError';
       failed=true;
@@ -784,44 +940,55 @@ window.ccReadPublishedJson = (url, validate) => {
       render();
     }
   }
-  audio.addEventListener('playing', () => {
-    if (!enabled || audio.paused) return;
-    audible = true; pending = false; failed = false;
-    clearReconnectTimer();
-    reconnectAttempts=0;
-    streamPosition=null;
-    streamProgressAt=performance.now();
-    if(promoVolumeUntil && performance.now()>=promoVolumeUntil)finishPromoAudio();
-    ensureReconnectMonitor();
-    render();
-    if (promoInterval === null) promoInterval=window.setInterval(refreshRadioPromo,60000);
-    if (listenerTimer === null) listenerTimer=window.setInterval(updateListenerPresence,5000);
-    refreshRadioPromo();
-    updateListenerPresence();
-  });
-  audio.addEventListener('pause', () => {
-    audible=false; clearPromoFlash(); stopLiveChecks(); render();
-    if(enabled && !reconnectBlocked && reconnectTimer===null)scheduleReconnect(12000);
-  });
-  audio.addEventListener('waiting', () => {
-    audible=false; pending=enabled; streamProgressAt=performance.now();
-    clearPromoFlash(); stopLiveChecks(); render();
-    if(enabled)scheduleReconnect(20000);
-  });
-  audio.addEventListener('stalled', () => {
-    if(audio.readyState>=HTMLMediaElement.HAVE_FUTURE_DATA)return;
-    audible=false; pending=enabled; streamProgressAt=performance.now();
-    clearPromoFlash(); stopLiveChecks(); render();
-    if(enabled)scheduleReconnect(20000);
-  });
-  audio.addEventListener('ended', () => {
-    audible=false; pending=false; clearPromoFlash(); stopLiveChecks(); render();
-    if(enabled)scheduleReconnect(3500);
-  });
-  audio.addEventListener('error', () => {
-    audible=false; pending=false; failed=true; clearPromoFlash(); stopLiveChecks(); render();
-    if(enabled)scheduleReconnect(8000);
-  });
+  function bindAudioEvents(node){
+    node.addEventListener('playing', () => {
+      if(node!==audio)return;
+      if (!enabled || audio.paused) return;
+      audible = true; pending = false; failed = false;
+      clearEqStart();clearReconnectTimer();
+      reconnectAttempts=0;
+      streamPosition=null;
+      streamProgressAt=performance.now();
+      if(promoVolumeUntil && performance.now()>=promoVolumeUntil)finishPromoAudio();
+      ensureReconnectMonitor();
+      render();
+      if (promoInterval === null) promoInterval=window.setInterval(refreshRadioPromo,60000);
+      if (listenerTimer === null) listenerTimer=window.setInterval(updateListenerPresence,5000);
+      refreshRadioPromo();
+      updateListenerPresence();
+    });
+    node.addEventListener('pause', () => {
+      if(node!==audio)return;
+      audible=false; clearPromoFlash(); stopLiveChecks(); render();
+      if(enabled && !reconnectBlocked && reconnectTimer===null)scheduleReconnect(12000);
+    });
+    node.addEventListener('waiting', () => {
+      if(node!==audio)return;
+      audible=false; pending=enabled; streamProgressAt=performance.now();
+      clearPromoFlash(); stopLiveChecks(); render();
+      if(enabled)scheduleReconnect(20000);
+    });
+    node.addEventListener('stalled', () => {
+      if(node!==audio)return;
+      if(audio.readyState>=HTMLMediaElement.HAVE_FUTURE_DATA)return;
+      audible=false; pending=enabled; streamProgressAt=performance.now();
+      clearPromoFlash(); stopLiveChecks(); render();
+      if(enabled)scheduleReconnect(20000);
+    });
+    node.addEventListener('ended', () => {
+      if(node!==audio)return;
+      audible=false; pending=false; clearPromoFlash(); stopLiveChecks(); render();
+      if(enabled)scheduleReconnect(3500);
+    });
+    node.addEventListener('error', () => {
+      if(node!==audio)return;
+      if(eqActive){fallbackEq();return;}
+      audible=false; pending=false; failed=true; clearPromoFlash(); stopLiveChecks(); render();
+      if(enabled)scheduleReconnect(8000);
+    });
+  
+  }
+  bindAudioEvents(nativeAudio);
   function toggle() {
     if (enabled && (pending || (!audio.paused && !failed))) {
       enabled = false;
@@ -861,10 +1028,11 @@ window.ccReadPublishedJson = (url, validate) => {
     else if(!pending && !failed && audio.paused)start();
     else if(reconnectTimer===null)scheduleReconnect(5000);
   }
-  document.addEventListener('visibilitychange',resumeRadio);
+  document.addEventListener('visibilitychange',()=>{resumeRadio();renderEq();});
   window.addEventListener('pageshow',resumeRadio);
   window.addEventListener('focus',resumeRadio);
-  const ownControls=placeRadioControls(button);
+  ownEqView=makeEqView(document,eqActions);activeEqView=ownEqView;
+  const ownControls=placeRadioControls(button,ownEqView);
   ownListenerBadge=ownControls.listeners;
   activeListenerBadge=ownControls.listeners;
   ownPromoBadge=ownControls.promo;
@@ -927,8 +1095,9 @@ window.ccReadPublishedJson = (url, validate) => {
     view.document.addEventListener('keydown', onGesture, { capture: true, passive: true });
   }
   window.ccJazzPlayer = {
-    button, toggle, turnOff,
-    attach(nextButton, view, nextListenerBadge, nextPromoBadge) {
+    button, toggle, turnOff, ...eqActions,
+    attach(nextButton, view, nextListenerBadge, nextPromoBadge, nextEqView) {
+      activeEqView=nextEqView||ownEqView;
       activeButton = nextButton;
       activeListenerBadge = nextListenerBadge || ownListenerBadge;
       activePromoBadge = nextPromoBadge || ownPromoBadge;
