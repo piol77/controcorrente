@@ -383,6 +383,7 @@ window.ccReadPublishedJson = (url, validate) => {
     const t=eq.context.currentTime;
     eq.filters.forEach((f,i)=>f.gain.setTargetAtTime(eqLevels[i],t,.025));
     eq.extraBassFilter.gain.setTargetAtTime(extraBass?10:0,t,.025);
+    eq.bassPresence.gain.setTargetAtTime(extraBass?6:0,t,.025);
     const delayMs=stereoOn?stereoMs:0;
     eq.stereoDelays[0].delayTime.setTargetAtTime(Math.max(0,-delayMs)/1000,t,.025);
     eq.stereoDelays[1].delayTime.setTargetAtTime(Math.max(0,delayMs)/1000,t,.025);
@@ -397,6 +398,7 @@ window.ccReadPublishedJson = (url, validate) => {
       v.power.disabled=!EqContext;
       v.reset.disabled=!eqActive;
       v.extra.disabled=!eqActive;v.extra.setAttribute('aria-pressed',String(extraBass));
+      v.extra.textContent='Extra Bass: '+(eqActive && extraBass?'ON':'OFF');
       v.stereoPower.disabled=!eqActive;
       v.stereoPower.textContent='Ritardo stereo: '+(stereoOn?'ON':'OFF');
       v.stereoPower.setAttribute('aria-pressed',String(stereoOn));
@@ -452,6 +454,7 @@ window.ccReadPublishedJson = (url, validate) => {
         const f=context.createBiquadFilter();f.type=kind;f.frequency.value=[160,1000,5500][i];if(i===1)f.Q.value=.85;return f;
       });
       const extraBassFilter=context.createBiquadFilter();extraBassFilter.type='lowshelf';extraBassFilter.frequency.value=115;
+      const bassPresence=context.createBiquadFilter();bassPresence.type='peaking';bassPresence.frequency.value=185;bassPresence.Q.value=.85;
       const stereoInput=context.createGain();
       stereoInput.channelCount=2;stereoInput.channelCountMode='explicit';stereoInput.channelInterpretation='speakers';
       const splitter=context.createChannelSplitter(2), merger=context.createChannelMerger(2);
@@ -463,10 +466,10 @@ window.ccReadPublishedJson = (url, validate) => {
       limiter.threshold.value=-2;limiter.knee.value=0;limiter.ratio.value=12;
       const source=context.createMediaElementSource(node);
       source.connect(filters[0]);filters[0].connect(filters[1]);filters[1].connect(filters[2]);
-      filters[2].connect(extraBassFilter);extraBassFilter.connect(stereoInput);stereoInput.connect(splitter);
+      filters[2].connect(extraBassFilter);extraBassFilter.connect(bassPresence);bassPresence.connect(stereoInput);stereoInput.connect(splitter);
       merger.connect(analyser);analyser.connect(gain);gain.connect(limiter);limiter.connect(context.destination);
       bindAudioEvents(node);
-      return {node,context,filters,extraBassFilter,stereoDelays,analyser,gain,samples:new Uint8Array(analyser.frequencyBinCount)};
+      return {node,context,filters,extraBassFilter,bassPresence,stereoDelays,analyser,gain,samples:new Uint8Array(analyser.frequencyBinCount)};
     }catch(error){context.close?.().catch(()=>{});throw error;}
   }
   function switchRadio(next){
