@@ -382,7 +382,7 @@ window.ccReadPublishedJson = (url, validate) => {
     if(!eq)return;
     const t=eq.context.currentTime;
     eq.filters.forEach((f,i)=>f.gain.setTargetAtTime(eqLevels[i],t,.025));
-    eq.extraBassFilter.gain.setTargetAtTime(extraBass?4:0,t,.025);
+    eq.extraBassFilter.gain.setTargetAtTime(extraBass?10:0,t,.025);
     const delayMs=stereoOn?stereoMs:0;
     eq.stereoDelays[0].delayTime.setTargetAtTime(Math.max(0,-delayMs)/1000,t,.025);
     eq.stereoDelays[1].delayTime.setTargetAtTime(Math.max(0,delayMs)/1000,t,.025);
@@ -451,7 +451,7 @@ window.ccReadPublishedJson = (url, validate) => {
       const filters=['lowshelf','peaking','highshelf'].map((kind,i)=>{
         const f=context.createBiquadFilter();f.type=kind;f.frequency.value=[160,1000,5500][i];if(i===1)f.Q.value=.85;return f;
       });
-      const extraBassFilter=context.createBiquadFilter();extraBassFilter.type='lowshelf';extraBassFilter.frequency.value=85;
+      const extraBassFilter=context.createBiquadFilter();extraBassFilter.type='lowshelf';extraBassFilter.frequency.value=115;
       const stereoInput=context.createGain();
       stereoInput.channelCount=2;stereoInput.channelCountMode='explicit';stereoInput.channelInterpretation='speakers';
       const splitter=context.createChannelSplitter(2), merger=context.createChannelMerger(2);
