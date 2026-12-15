@@ -8,7 +8,7 @@
   "en": {
     "Riso saltato speziato con pollo, gamberetti* e verdure": [
       "Spiced fried rice with chicken, shrimp* and vegetables",
-      "Fried rice with chicken, shrimp*, egg, courgettes, peas and carrots, lightly spiced."
+      "Fried rice with chicken, shrimp*, egg, courgettes, peas and carrots, spiced."
     ],
     "Spaghetti all’arrabbiata": [
       "Spaghetti all’arrabbiata",
@@ -42,7 +42,7 @@
   "zh": {
     "Riso saltato speziato con pollo, gamberetti* e verdure": [
       "香料鸡肉虾仁蔬菜炒饭",
-      "米饭配鸡肉、虾仁*、鸡蛋、西葫芦、豌豆和胡萝卜，略带香料味。"
+      "米饭配鸡肉、虾仁*、鸡蛋、西葫芦、豌豆和胡萝卜，加入香料。"
     ],
     "Spaghetti all’arrabbiata": [
       "香辣番茄意大利面",

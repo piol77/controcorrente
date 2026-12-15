@@ -471,7 +471,7 @@
     {
       "name": "Riso saltato speziato con pollo, gamberetti* e verdure",
       "price": 10,
-      "description": "Riso saltato con pollo, gamberetti*, uovo, zucchine, piselli e carote, leggermente speziato.",
+      "description": "Riso saltato con pollo, gamberetti*, uovo, zucchine, piselli e carote, speziato.",
       "allergens": [
         2,
         3
@@ -483,11 +483,11 @@
       "translations": {
         "en": {
           "name": "Spiced fried rice with chicken, shrimp* and vegetables",
-          "description": "Fried rice with chicken, shrimp*, egg, courgettes, peas and carrots, lightly spiced."
+          "description": "Fried rice with chicken, shrimp*, egg, courgettes, peas and carrots, spiced."
         },
         "zh": {
           "name": "香料鸡肉虾仁蔬菜炒饭",
-          "description": "米饭配鸡肉、虾仁*、鸡蛋、西葫芦、豌豆和胡萝卜，略带香料味。"
+          "description": "米饭配鸡肉、虾仁*、鸡蛋、西葫芦、豌豆和胡萝卜，加入香料。"
         }
       },
       "photoSource": {
