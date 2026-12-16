@@ -10,6 +10,10 @@
       "Agnolotti with meat ragù",
       "Stuffed pasta with meat ragù."
     ],
+    "Spaghetti alla carbonara con guanciale e pecorino": [
+      "Spaghetti carbonara with guanciale and pecorino",
+      "Spaghetti carbonara with guanciale, eggs and pecorino."
+    ],
     "Orecchiette con cavolfiore, gamberetti* e limone": [
       "Orecchiette with cauliflower, shrimp* and lemon",
       "Orecchiette with cauliflower, shrimp* and lemon."
@@ -35,6 +39,10 @@
     "Agnolotti al ragù": [
       "肉酱意式小方饺",
       "意式夹馅小方饺配肉酱。"
+    ],
+    "Spaghetti alla carbonara con guanciale e pecorino": [
+      "意式培根蛋酱意面（猪颊肉和佩科里诺羊奶酪）",
+      "意式培根蛋酱意面，配猪颊肉、鸡蛋和佩科里诺羊奶酪。"
     ],
     "Orecchiette con cavolfiore, gamberetti* e limone": [
       "花椰菜虾仁柠檬猫耳朵面",

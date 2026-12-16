@@ -498,6 +498,36 @@
       }
     },
     {
+      "name": "Spaghetti alla carbonara con guanciale e pecorino",
+      "price": 10,
+      "description": "Spaghetti alla carbonara con guanciale, uova e pecorino.",
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/spaghetti-carbonara-20261111.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Spaghetti carbonara with guanciale and pecorino",
+          "description": "Spaghetti carbonara with guanciale, eggs and pecorino."
+        },
+        "zh": {
+          "name": "意式培根蛋酱意面（猪颊肉和佩科里诺羊奶酪）",
+          "description": "意式培根蛋酱意面，配猪颊肉、鸡蛋和佩科里诺羊奶酪。"
+        }
+      },
+      "photoSource": {
+        "type": "Previously approved AI-generated illustrative food image",
+        "date": "2026-11-11",
+        "tool": "image_gen",
+        "note": "Foto illustrativa già presente nel sito, con spaghetti alla carbonara, guanciale e formaggio su piatto chiaro e fondo blu. Non è fotografia del ristorante."
+      }
+    },
+    {
       "name": "Orecchiette con cavolfiore, gamberetti* e limone",
       "price": 12,
       "description": "Orecchiette con cavolfiore, gamberetti* e limone.",
