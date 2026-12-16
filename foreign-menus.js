@@ -6,71 +6,55 @@
 
   const LUNCH={
   "en": {
-    "Riso saltato speziato con pollo, gamberetti* e verdure": [
-      "Spiced fried rice with chicken, shrimp* and vegetables",
-      "Fried rice with chicken, shrimp*, egg, courgettes, peas and carrots, spiced."
+    "Agnolotti al ragù": [
+      "Agnolotti with meat ragù",
+      "Stuffed pasta with meat ragù."
     ],
-    "Spaghetti all’arrabbiata": [
-      "Spaghetti all’arrabbiata",
-      "Spaghetti with tomato and chilli pepper."
+    "Orecchiette con cavolfiore, gamberetti* e limone": [
+      "Orecchiette with cauliflower, shrimp* and lemon",
+      "Orecchiette with cauliflower, shrimp* and lemon."
     ],
-    "Orecchiette con cavolfiore, broccoli, acciughe e pangrattato croccante": [
-      "Orecchiette with cauliflower, broccoli, anchovies and crispy breadcrumbs",
-      "Orecchiette with cauliflower, broccoli, anchovies, crispy breadcrumbs and pecorino."
+    "Fusilli con branzino, zucchine e pomodorini": [
+      "Fusilli with sea bass, courgettes and cherry tomatoes",
+      "Fusilli with sea bass, courgettes and cherry tomatoes."
     ],
-    "Insalatona con finocchi, arance, avocado e salmone fresco": [
-      "Fennel, orange, avocado and fresh salmon salad",
-      "Fennel, oranges and avocado with pieces of fresh salmon."
+    "Milanese di pollo con verza viola cruda all’aceto balsamico": [
+      "Whole chicken Milanese with raw purple savoy cabbage and balsamic vinegar",
+      "Whole breaded chicken cutlet with raw purple savoy cabbage and balsamic vinegar."
     ],
-    "Fusilli con crema di broccoli, branzino e mandorle": [
-      "Fusilli with broccoli cream, sea bass and almonds",
-      "Fusilli with broccoli cream, sea bass and flaked almonds."
+    "Filetto di branzino gratinato con insalata di patate e prezzemolo": [
+      "Gratinated sea bass fillet with parsley potato salad",
+      "Gratinated sea bass fillet with potato and parsley salad."
     ],
-    "Fusi di pollo al forno con paprika piccante e patate al forno": [
-      "Oven-roasted chicken drumsticks with hot paprika and potatoes",
-      "Chicken drumsticks roasted with hot paprika, served with oven-roasted potatoes."
-    ],
-    "Straccetti di pollo con sedano e riso bianco": [
-      "Chicken strips with celery and white rice",
-      "Chicken strips sautéed with celery, served with white rice."
-    ],
-    "Filetti di branzino con verza e carote saltate": [
-      "Sea bass fillets with sautéed savoy cabbage and carrots",
-      "Sea bass fillets with sautéed savoy cabbage and carrots."
+    "Branzino alla griglia con verza e carote saltate": [
+      "Grilled sea bass with sautéed savoy cabbage and carrots",
+      "Grilled sea bass with sautéed savoy cabbage and carrots. Advance booking only."
     ]
   },
   "zh": {
-    "Riso saltato speziato con pollo, gamberetti* e verdure": [
-      "香料鸡肉虾仁蔬菜炒饭",
-      "米饭配鸡肉、虾仁*、鸡蛋、西葫芦、豌豆和胡萝卜，加入香料。"
+    "Agnolotti al ragù": [
+      "肉酱意式小方饺",
+      "意式夹馅小方饺配肉酱。"
     ],
-    "Spaghetti all’arrabbiata": [
-      "香辣番茄意大利面",
-      "意大利面配番茄和辣椒。"
+    "Orecchiette con cavolfiore, gamberetti* e limone": [
+      "花椰菜虾仁柠檬猫耳朵面",
+      "猫耳朵面配花椰菜、虾仁*和柠檬。"
     ],
-    "Orecchiette con cavolfiore, broccoli, acciughe e pangrattato croccante": [
-      "花椰菜西兰花鳀鱼酥面包屑猫耳朵面",
-      "猫耳朵面配花椰菜、西兰花、鳀鱼、酥面包屑和佩科里诺羊奶酪。"
+    "Fusilli con branzino, zucchine e pomodorini": [
+      "海鲈鱼西葫芦小番茄螺旋面",
+      "螺旋面配海鲈鱼、西葫芦和小番茄。"
     ],
-    "Insalatona con finocchi, arance, avocado e salmone fresco": [
-      "茴香橙子牛油果鲜三文鱼沙拉",
-      "茴香、橙子、牛油果配鲜三文鱼块。"
+    "Milanese di pollo con verza viola cruda all’aceto balsamico": [
+      "整块炸鸡排配香醋生紫皱叶甘蓝",
+      "整块香酥鸡排配香醋调味的生紫皱叶甘蓝。"
     ],
-    "Fusilli con crema di broccoli, branzino e mandorle": [
-      "西兰花酱海鲈鱼杏仁螺旋面",
-      "螺旋面配西兰花酱、海鲈鱼和杏仁片。"
+    "Filetto di branzino gratinato con insalata di patate e prezzemolo": [
+      "焗烤海鲈鱼柳配欧芹土豆沙拉",
+      "焗烤海鲈鱼柳配欧芹土豆沙拉。"
     ],
-    "Fusi di pollo al forno con paprika piccante e patate al forno": [
-      "辣椒粉烤鸡腿配烤土豆",
-      "辣椒粉烤鸡腿配烤土豆。"
-    ],
-    "Straccetti di pollo con sedano e riso bianco": [
-      "芹菜鸡肉条配白米饭",
-      "鸡肉条与芹菜炒制，配白米饭。"
-    ],
-    "Filetti di branzino con verza e carote saltate": [
-      "海鲈鱼片配炒皱叶甘蓝和胡萝卜",
-      "海鲈鱼片配炒皱叶甘蓝和胡萝卜。"
+    "Branzino alla griglia con verza e carote saltate": [
+      "烤海鲈鱼配炒皱叶甘蓝和胡萝卜",
+      "烤海鲈鱼配炒皱叶甘蓝和胡萝卜。仅接受提前预订。"
     ]
   }
 };
