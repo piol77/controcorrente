@@ -1,8 +1,40 @@
 {
   "source": "RaiNews",
   "source_url": "https://www.rainews.it/rss/tutti",
-  "fetched_at": "2026-12-17T16:45:42+00:00",
+  "fetched_at": "2026-12-17T21:24:12+00:00",
   "items": [
+    {
+      "title": "La Prima al San Carlo di Napoli è per chi vive in strada",
+      "url": "https://www.rainews.it/video/2026/12/la-prima-al-san-carlo-di-napoli-e-per-chi-vive-in-strada--2b543130-35d2-43ae-9534-b2cac1d9bcad.html",
+      "image": "https://www.rainews.it/dl/img/2026/12/17/1797537479959_videoframe.png",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-12-17T19:56:00+00:00"
+    },
+    {
+      "title": "Cosa c'è e cosa manca nelle carte di Epstein",
+      "url": "https://www.rainews.it/video/2026/12/cosa-ce-e-cosa-manca-nelle-carte-di-epstein-c9032263-19ec-4f3b-b6f5-35fa6ee527df.html",
+      "image": "https://www.rainews.it/dl/img/2026/12/17/1797537085241_videoframe.png",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-12-17T19:48:00+00:00"
+    },
+    {
+      "title": "Aiuti a Kiev, Crosetto: \"Il decreto passerà, le armi non partiranno fino al voto\"",
+      "url": "https://www.rainews.it/articoli/2026/12/aiuti-a-kiev-crosetto-il-decreto-passera-le-armi-non-partiranno-fino-al-voto-79cb4be7-da60-4f1e-9aa1-49bcf1851263.html",
+      "image": "https://www.rainews.it/dl/img/2026/11/11/1794395327225_crosettoxcode_mixframe.jpeg",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-12-17T17:15:00+00:00"
+    },
+    {
+      "title": "Pizzaballa, patriarca latino di Gerusalemme, è tornato a Gaza",
+      "url": "https://www.rainews.it/video/2026/12/pizzaballa-patriarca-latino-di-gerusalemme-e-tornato-a-gaza-9c273555-ed8e-4556-ba8e-03407a3ab037.html",
+      "image": "https://www.rainews.it/dl/img/2026/12/17/1797533276467_videoframe.png",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-12-17T18:46:00+00:00"
+    },
     {
       "title": "Violenza sessuale su una 15enne, il trapper Medy Cartier condannato a 7 anni",
       "url": "https://www.rainews.it/video/2026/12/violenza-sessuale-su-una-15enne-il-trapper-medy-cartier-condannato-a-7-anni-cc208023-3c25-43bc-b677-0c274d863a77.html",
@@ -10,38 +42,6 @@
       "source": "RaiNews",
       "area": "Italia",
       "published_at": "2026-12-17T16:23:00+00:00"
-    },
-    {
-      "title": "Usa, la Camera annulla veto di Trump su Epstein Files. Tycoon: \"Approvare carta diritti per vittime\"",
-      "url": "https://www.rainews.it/articoli/2026/12/usa-la-camera-annulla-veto-di-trump-su-epstein-files-tycoon-approvare-carta-diritti-per-vittime-8842ea82-4ba2-4468-91d4-226bd541594c.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/17/1797488522322_rainewsadebfcceccda.jpg",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-12-17T16:30:00+00:00"
-    },
-    {
-      "title": "Violentò una 15enne, il trapper Medy Cartier è stato condannato a 7 anni di reclusione",
-      "url": "https://www.rainews.it/articoli/2026/12/violento-una-15enne-il-trapper-medy-cartier-e-stato-condannato-a-7-anni-di-reclusione-84c9f781-8588-443e-8354-257299f2a76b.html",
-      "image": "https://www.rainews.it/dl/img/2024/02/24/1708768025928_RAPPER.png",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-12-17T12:16:00+00:00"
-    },
-    {
-      "title": "L'arrivo a Gaza di Pizzaballa in vista del Natale, domenica la messa",
-      "url": "https://www.rainews.it/video/2026/12/larrivo-a-gaza-del-patriarca-latino-di-gerusalemme-in-vista-del-natale-domenica-la-messa-9a9f2d08-dc64-498c-9eb6-ba4d08c30941.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/17/1797521414843_Pizzaballa_Gerusalemme__dicembre_frame.jpeg",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-12-17T16:10:00+00:00"
-    },
-    {
-      "title": "Anche un mazzo di fiori può essere stalking, a Torino confermata la condanna di un giovane",
-      "url": "https://www.rainews.it/articoli/2026/12/anche-un-mazzo-di-fiori-puo-essere-stalking-a-torino-confermata-la-condanna-di-un-giovane-d39a2b42-560e-4a9b-9102-6ea2f17f979a.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/17/1797523213876_congerdesignflowerbouquet.jpg",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-12-17T15:40:00+00:00"
     }
   ]
 }
