@@ -14,6 +14,9 @@
     ['Seicentododici · Cantine Delite (bottiglia)',20]
   ];
   catalog.natale = [['Menù Natale adulti', 40, 3], ['Menù Natale bimbi e ragazzi', 20, 3]];
+  const REGULAR_DINNER_CLOSED_DAYS = new Set(['2026-12-24', '2026-12-25', '2026-12-31']);
+  const REGULAR_DINNER_CLOSED_MESSAGE = 'La cena ordinaria non è prenotabile il 24, il 25 e il 31 dicembre. Per queste date consulta gli eventuali menù speciali.';
+  const regularDinnerClosed = (day, time) => REGULAR_DINNER_CLOSED_DAYS.has(day) && /^\d{2}:\d{2}$/.test(time) && time >= '19:00' && time <= '22:30';
   const NATALE_DAY = '2026-12-25';
   const NATALE_SOLD_OUT = true;
   const NATALE_CLOSED_MESSAGE = 'Pranzo di Natale: sala al completo. Non accettiamo nuove prenotazioni per il pranzo del 25 dicembre.';
@@ -390,6 +393,20 @@
     setupRoomAvailability(form, isNatale);
     const reset = form.querySelector('[data-reset-order]');
     let menuReady = false;
+    const timeInput = form.elements.namedItem('orario');
+    const dinnerClosureNotice = form.querySelector('[data-regular-dinner-closure]');
+    function updateDinnerClosure() {
+      const closed = !isNatale() && regularDinnerClosed(dayInput.value, timeInput.value);
+      if (dinnerClosureNotice) {
+        dinnerClosureNotice.textContent = closed ? REGULAR_DINNER_CLOSED_MESSAGE : '';
+        dinnerClosureNotice.hidden = !closed;
+      }
+      submit.disabled = !menuReady || (NATALE_SOLD_OUT && isNatale()) || closed;
+    }
+    for (const field of [dayInput, timeInput]) {
+      field.addEventListener('input', updateDinnerClosure);
+      field.addEventListener('change', updateDinnerClosure);
+    }
     async function refreshDaily() {
       submit.disabled = true; menuReady = false;
       try {
@@ -411,7 +428,7 @@
     function isLunch() { return Object.keys(read()).some(key => key.startsWith('pranzo:')); }
     function render() {
       const cart = read(), natale = isNatale(), closedChristmasCart = NATALE_SOLD_OUT && natale;
-      if (closedChristmasCart) submit.disabled = true;
+      updateDinnerClosure();
       list.replaceChildren(); let sum = 0;
       Object.values(cart).forEach(item => {
         if (!item || !Number.isInteger(item.qty) || item.qty < 1 || !Number.isFinite(item.price)) return;
@@ -494,6 +511,11 @@
       const data = new FormData(form);
       const requestedDay = String(data.get('giorno') || '');
       const requestedTime = String(data.get('orario') || '');
+      if (!isNatale() && regularDinnerClosed(requestedDay, requestedTime)) {
+        updateDinnerClosure();
+        window.alert(REGULAR_DINNER_CLOSED_MESSAGE);
+        return;
+      }
       if (`${requestedDay}T${requestedTime}` < nowInRomeMinute()) {
         window.alert('È impossibile prenotare retroattivamente.');
         return;
