@@ -4,51 +4,16 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-16T14:40:09+00:00",
-  "provider_updated_at": "2026-12-16T13:19:58+00:00",
+  "fetched_at": "2026-12-17T10:19:41+00:00",
+  "provider_updated_at": "2026-12-17T09:16:59+00:00",
   "days": [
-    {
-      "date": "2026-12-16",
-      "lunch": {
-        "condition": "Parzialmente nuvoloso",
-        "icon": "⛅",
-        "min_c": 5,
-        "max_c": 6,
-        "precipitation_mm": 0.0,
-        "forecast_at": "2026-12-15T06:52:47+00:00"
-      },
-      "dinner": {
-        "condition": "Nebbia",
-        "icon": "🌫",
-        "min_c": 0,
-        "max_c": 0,
-        "precipitation_mm": 0.0
-      }
-    },
     {
       "date": "2026-12-17",
       "lunch": {
         "condition": "Nebbia",
         "icon": "🌫",
-        "min_c": 2,
-        "max_c": 4,
-        "precipitation_mm": 0.0
-      },
-      "dinner": {
-        "condition": "Pioggia debole",
-        "icon": "🌧",
-        "min_c": 2,
-        "max_c": 2,
-        "precipitation_mm": 0.8
-      }
-    },
-    {
-      "date": "2026-12-18",
-      "lunch": {
-        "condition": "Coperto",
-        "icon": "☁",
-        "min_c": 5,
-        "max_c": 6,
+        "min_c": 4,
+        "max_c": 5,
         "precipitation_mm": 0.0
       },
       "dinner": {
@@ -56,7 +21,41 @@
         "icon": "🌧",
         "min_c": 4,
         "max_c": 4,
-        "precipitation_mm": 1.0
+        "precipitation_mm": 1.8
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "lunch": {
+        "condition": "Pioggia debole",
+        "icon": "🌧",
+        "min_c": 5,
+        "max_c": 5,
+        "precipitation_mm": 0.2
+      },
+      "dinner": {
+        "condition": "Pioggia",
+        "icon": "🌧",
+        "min_c": 4,
+        "max_c": 5,
+        "precipitation_mm": 0.8
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "lunch": {
+        "condition": "Nebbia",
+        "icon": "🌫",
+        "min_c": 6,
+        "max_c": 7,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Pioggia",
+        "icon": "🌧",
+        "min_c": 5,
+        "max_c": 6,
+        "precipitation_mm": 1.2
       }
     }
   ]
