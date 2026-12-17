@@ -1,6 +1,6 @@
 {
-  "lunchUpdatedAt": "2026-12-16",
-  "lunchDateLabel": "Mercoledì 16 dicembre 2026",
+  "lunchUpdatedAt": "2026-12-17",
+  "lunchDateLabel": "Giovedì 17 dicembre 2026",
   "dinner": {
     "antipasti": [
       {
@@ -469,207 +469,175 @@
   },
   "lunch": [
     {
-      "name": "Agnolotti al ragù",
+      "name": "Trofie al pesto di carote e mandorle con scaglie di parmigiano",
       "price": 10,
-      "description": "Agnolotti con ragù di carne.",
+      "description": "Il pesto di carote avvolge le trofie, con la nota delicata delle mandorle e le scaglie di parmigiano.",
       "allergens": [
         1,
-        3
+        7,
+        8
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261216-agnolotti-ragu.webp",
+      "dishPhoto": "pranzo-assets/20261217-trofie.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Agnolotti with meat ragù",
-          "description": "Stuffed pasta with meat ragù."
+          "name": "Trofie with carrot and almond pesto and Parmesan shavings",
+          "description": "Carrot pesto coats the trofie, complemented by delicate almonds and Parmesan shavings."
         },
         "zh": {
-          "name": "肉酱意式小方饺",
-          "description": "意式夹馅小方饺配肉酱。"
+          "name": "胡萝卜杏仁青酱扭面配帕尔马干酪薄片",
+          "description": "胡萝卜酱包裹扭面，搭配杏仁的清香与帕尔马干酪薄片。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro, luce calda e inquadratura coordinata. Immagine illustrativa, non fotografia del ristorante."
+        "note": "Scena ricostruita autonomamente dal master approvato: piatto avorio, fondo blu scuro e luce calda. Riferimenti web non uniformi o con ingredienti differenti. Immagine illustrativa, non fotografia del ristorante."
       }
     },
     {
-      "name": "Spaghetti al pomodoro con burrata e cipolla di Tropea caramellata",
-      "price": 10,
-      "description": "Spaghetti al pomodoro con burrata e cipolla di Tropea caramellata.",
+      "name": "Casarecce con melanzane e branzino (poco pomodoro)",
+      "price": 12,
+      "description": "La morbidezza delle melanzane incontra il gusto delicato del branzino, con un leggero tocco di pomodoro.",
       "allergens": [
         1,
+        4
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261217-casarecce.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Casarecce with aubergine and sea bass (a little tomato)",
+          "description": "Soft aubergine meets delicate sea bass, with a light touch of tomato."
+        },
+        "zh": {
+          "name": "茄子海鲈鱼卷曲面（少量番茄）",
+          "description": "柔软的茄子搭配鲜嫩海鲈鱼，以少量番茄提味。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-17",
+        "tool": "image_gen",
+        "note": "Scena ricostruita autonomamente dal master approvato: piatto avorio, fondo blu scuro e luce calda. Riferimenti web non uniformi o con ingredienti differenti. Immagine illustrativa, non fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Orecchiette con cavolfiore, salsiccia e curcuma",
+      "price": 10,
+      "description": "Cavolfiore e salsiccia si uniscono alle orecchiette, con il colore e la nota speziata della curcuma.",
+      "allergens": [
+        1
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/20261217-orecchiette.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Orecchiette with cauliflower, sausage and turmeric",
+          "description": "Cauliflower and sausage combine with orecchiette, with turmeric adding colour and a gently spiced note."
+        },
+        "zh": {
+          "name": "花椰菜香肠姜黄猫耳朵面",
+          "description": "花椰菜与香肠搭配猫耳朵面，姜黄增添金黄色泽和香料风味。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-17",
+        "tool": "image_gen",
+        "note": "Scena ricostruita autonomamente dal master approvato: piatto avorio, fondo blu scuro e luce calda. Riferimenti web non uniformi o con ingredienti differenti. Immagine illustrativa, non fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Straccetti di pollo con melanzane e riso bianco",
+      "price": 10,
+      "description": "Straccetti di pollo e melanzane morbide, accompagnati dalla semplicità del riso bianco.",
+      "allergens": [],
+      "icon": "Utensils",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261217-pollo.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Chicken strips with aubergine and white rice",
+          "description": "Chicken strips and soft aubergine, accompanied by simple white rice."
+        },
+        "zh": {
+          "name": "茄子鸡肉条配白米饭",
+          "description": "鸡肉条搭配柔软茄子，以清淡白米饭相伴。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-17",
+        "tool": "image_gen",
+        "note": "Scena ricostruita autonomamente dal master approvato: piatto avorio, fondo blu scuro e luce calda. Riferimenti web non uniformi o con ingredienti differenti. Immagine illustrativa, non fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Filetti di maiale con funghi champignon e patate al forno",
+      "price": 12,
+      "description": "Il gusto delicato del maiale si accompagna agli champignon e alle patate al forno.",
+      "allergens": [],
+      "icon": "Utensils",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261217-maiale.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Pork fillets with button mushrooms and roast potatoes",
+          "description": "Delicate pork fillets served with button mushrooms and oven-roasted potatoes."
+        },
+        "zh": {
+          "name": "白蘑菇猪里脊配烤土豆",
+          "description": "鲜嫩猪里脊搭配白蘑菇和烤土豆。"
+        }
+      },
+      "photoSource": {
+        "type": "AI-generated illustrative food image",
+        "date": "2026-12-17",
+        "tool": "image_gen",
+        "note": "Scena ricostruita autonomamente dal master approvato: piatto avorio, fondo blu scuro e luce calda. Riferimenti web non uniformi o con ingredienti differenti. Immagine illustrativa, non fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Piatto misto",
+      "price": 12,
+      "description": "Fusi di pollo, crêpe di verdure con carote, uova tonnate, bruschetta con peperoni, salsiccia e parmigiano e 2 ravioli orientali di carne. Solo su prenotazione anticipata.",
+      "allergens": [
+        1,
+        3,
+        4,
         7
       ],
       "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261216-spaghetti-pomodoro-burrata-tropea.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Spaghetti with tomato, burrata and caramelised Tropea onion",
-          "description": "Spaghetti with tomato sauce, burrata and caramelised Tropea onion."
-        },
-        "zh": {
-          "name": "番茄布拉塔奶酪焦糖特罗佩阿红洋葱意面",
-          "description": "番茄酱意面配布拉塔奶酪和焦糖特罗佩阿红洋葱。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-16",
-        "tool": "image_gen",
-        "note": "Nuova foto illustrativa con pomodoro, burrata e cipolla rossa caramellata, sul piatto avorio e fondo blu scuro del menù; non è fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Orecchiette con cavolfiore, gamberetti* e limone",
-      "price": 12,
-      "description": "Orecchiette con cavolfiore, gamberetti* e limone.",
-      "allergens": [
-        1,
-        2
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261216-orecchiette-cavolfiore-gamberetti-limone.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Orecchiette with cauliflower, shrimp* and lemon",
-          "description": "Orecchiette with cauliflower, shrimp* and lemon."
-        },
-        "zh": {
-          "name": "花椰菜虾仁柠檬猫耳朵面",
-          "description": "猫耳朵面配花椰菜、虾仁*和柠檬。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-16",
-        "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro, luce calda e inquadratura coordinata. Immagine illustrativa, non fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Fusilli con branzino, zucchine e pomodorini",
-      "price": 12,
-      "description": "Fusilli con branzino, zucchine e pomodorini.",
-      "allergens": [
-        1,
-        4
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/fusilli-branzino-zucchine-pomodori-coerente-20261022.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Fusilli with sea bass, courgettes and cherry tomatoes",
-          "description": "Fusilli with sea bass, courgettes and cherry tomatoes."
-        },
-        "zh": {
-          "name": "海鲈鱼西葫芦小番茄螺旋面",
-          "description": "螺旋面配海鲈鱼、西葫芦和小番茄。"
-        }
-      },
-      "photoSource": {
-        "type": "Previously approved illustrative food image",
-        "date": "2026-10-22",
-        "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro, luce calda e inquadratura coordinata. Immagine illustrativa, non fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Milanese di pollo con verza viola cruda all’aceto balsamico",
-      "price": 10,
-      "description": "Milanese di pollo intera con verza viola cruda all’aceto balsamico.",
-      "allergens": [
-        1,
-        3
-      ],
-      "icon": "Utensils",
       "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261216-milanese-pollo-verza-viola.webp",
+      "dishPhoto": "pranzo-assets/20261217-misto.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Whole chicken Milanese with raw purple savoy cabbage and balsamic vinegar",
-          "description": "Whole breaded chicken cutlet with raw purple savoy cabbage and balsamic vinegar."
+          "name": "Mixed plate",
+          "description": "Chicken drumsticks, vegetable crêpe with carrots, eggs with tuna sauce, bruschetta with peppers, sausage and Parmesan, and 2 oriental meat dumplings. Advance booking only."
         },
         "zh": {
-          "name": "整块炸鸡排配香醋生紫皱叶甘蓝",
-          "description": "整块香酥鸡排配香醋调味的生紫皱叶甘蓝。"
+          "name": "综合拼盘",
+          "description": "鸡小腿、胡萝卜蔬菜可丽饼、金枪鱼酱鸡蛋、甜椒香肠帕尔马干酪烤面包及2只东方肉饺。仅接受提前预订。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro, luce calda e inquadratura coordinata. Immagine illustrativa, non fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Filetto di branzino gratinato con insalata di patate e prezzemolo",
-      "price": 12,
-      "description": "Filetto di branzino gratinato con insalata di patate al prezzemolo.",
-      "allergens": [
-        1,
-        4
-      ],
-      "icon": "Fish",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261216-filetto-branzino-gratinato-patate.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Gratinated sea bass fillet with parsley potato salad",
-          "description": "Gratinated sea bass fillet with potato and parsley salad."
-        },
-        "zh": {
-          "name": "焗烤海鲈鱼柳配欧芹土豆沙拉",
-          "description": "焗烤海鲈鱼柳配欧芹土豆沙拉。"
-        }
+        "note": "Scena ricostruita autonomamente dal master approvato: piatto avorio, fondo blu scuro e luce calda. Riferimenti web non uniformi o con ingredienti differenti. Immagine illustrativa, non fotografia del ristorante."
       },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-16",
-        "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro, luce calda e inquadratura coordinata. Immagine illustrativa, non fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Branzino alla griglia con verza e carote saltate",
-      "price": 12,
-      "description": "Branzino alla griglia con verza e carote saltate. Solo su prenotazione.",
-      "allergens": [
-        4
-      ],
-      "icon": "Fish",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261216-branzino-griglia-verza-carote.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Grilled sea bass with sautéed savoy cabbage and carrots",
-          "description": "Grilled sea bass with sautéed savoy cabbage and carrots. Advance booking only."
-        },
-        "zh": {
-          "name": "烤海鲈鱼配炒皱叶甘蓝和胡萝卜",
-          "description": "烤海鲈鱼配炒皱叶甘蓝和胡萝卜。仅接受提前预订。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-16",
-        "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro, luce calda e inquadratura coordinata. Immagine illustrativa, non fotografia del ristorante."
-      },
-      "orderNotice": "Solo su prenotazione."
+      "orderNotice": "Solo su prenotazione anticipata."
     }
   ],
   "offers": [

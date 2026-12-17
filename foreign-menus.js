@@ -6,63 +6,55 @@
 
   const LUNCH={
   "en": {
-    "Agnolotti al ragù": [
-      "Agnolotti with meat ragù",
-      "Stuffed pasta with meat ragù."
+    "Trofie al pesto di carote e mandorle con scaglie di parmigiano": [
+      "Trofie with carrot and almond pesto and Parmesan shavings",
+      "Carrot pesto coats the trofie, complemented by delicate almonds and Parmesan shavings."
     ],
-    "Spaghetti al pomodoro con burrata e cipolla di Tropea caramellata": [
-      "Spaghetti with tomato, burrata and caramelised Tropea onion",
-      "Spaghetti with tomato sauce, burrata and caramelised Tropea onion."
+    "Casarecce con melanzane e branzino (poco pomodoro)": [
+      "Casarecce with aubergine and sea bass (a little tomato)",
+      "Soft aubergine meets delicate sea bass, with a light touch of tomato."
     ],
-    "Orecchiette con cavolfiore, gamberetti* e limone": [
-      "Orecchiette with cauliflower, shrimp* and lemon",
-      "Orecchiette with cauliflower, shrimp* and lemon."
+    "Orecchiette con cavolfiore, salsiccia e curcuma": [
+      "Orecchiette with cauliflower, sausage and turmeric",
+      "Cauliflower and sausage combine with orecchiette, with turmeric adding colour and a gently spiced note."
     ],
-    "Fusilli con branzino, zucchine e pomodorini": [
-      "Fusilli with sea bass, courgettes and cherry tomatoes",
-      "Fusilli with sea bass, courgettes and cherry tomatoes."
+    "Straccetti di pollo con melanzane e riso bianco": [
+      "Chicken strips with aubergine and white rice",
+      "Chicken strips and soft aubergine, accompanied by simple white rice."
     ],
-    "Milanese di pollo con verza viola cruda all’aceto balsamico": [
-      "Whole chicken Milanese with raw purple savoy cabbage and balsamic vinegar",
-      "Whole breaded chicken cutlet with raw purple savoy cabbage and balsamic vinegar."
+    "Filetti di maiale con funghi champignon e patate al forno": [
+      "Pork fillets with button mushrooms and roast potatoes",
+      "Delicate pork fillets served with button mushrooms and oven-roasted potatoes."
     ],
-    "Filetto di branzino gratinato con insalata di patate e prezzemolo": [
-      "Gratinated sea bass fillet with parsley potato salad",
-      "Gratinated sea bass fillet with potato and parsley salad."
-    ],
-    "Branzino alla griglia con verza e carote saltate": [
-      "Grilled sea bass with sautéed savoy cabbage and carrots",
-      "Grilled sea bass with sautéed savoy cabbage and carrots. Advance booking only."
+    "Piatto misto": [
+      "Mixed plate",
+      "Chicken drumsticks, vegetable crêpe with carrots, eggs with tuna sauce, bruschetta with peppers, sausage and Parmesan, and 2 oriental meat dumplings. Advance booking only."
     ]
   },
   "zh": {
-    "Agnolotti al ragù": [
-      "肉酱意式小方饺",
-      "意式夹馅小方饺配肉酱。"
+    "Trofie al pesto di carote e mandorle con scaglie di parmigiano": [
+      "胡萝卜杏仁青酱扭面配帕尔马干酪薄片",
+      "胡萝卜酱包裹扭面，搭配杏仁的清香与帕尔马干酪薄片。"
     ],
-    "Spaghetti al pomodoro con burrata e cipolla di Tropea caramellata": [
-      "番茄布拉塔奶酪焦糖特罗佩阿红洋葱意面",
-      "番茄酱意面配布拉塔奶酪和焦糖特罗佩阿红洋葱。"
+    "Casarecce con melanzane e branzino (poco pomodoro)": [
+      "茄子海鲈鱼卷曲面（少量番茄）",
+      "柔软的茄子搭配鲜嫩海鲈鱼，以少量番茄提味。"
     ],
-    "Orecchiette con cavolfiore, gamberetti* e limone": [
-      "花椰菜虾仁柠檬猫耳朵面",
-      "猫耳朵面配花椰菜、虾仁*和柠檬。"
+    "Orecchiette con cavolfiore, salsiccia e curcuma": [
+      "花椰菜香肠姜黄猫耳朵面",
+      "花椰菜与香肠搭配猫耳朵面，姜黄增添金黄色泽和香料风味。"
     ],
-    "Fusilli con branzino, zucchine e pomodorini": [
-      "海鲈鱼西葫芦小番茄螺旋面",
-      "螺旋面配海鲈鱼、西葫芦和小番茄。"
+    "Straccetti di pollo con melanzane e riso bianco": [
+      "茄子鸡肉条配白米饭",
+      "鸡肉条搭配柔软茄子，以清淡白米饭相伴。"
     ],
-    "Milanese di pollo con verza viola cruda all’aceto balsamico": [
-      "整块炸鸡排配香醋生紫皱叶甘蓝",
-      "整块香酥鸡排配香醋调味的生紫皱叶甘蓝。"
+    "Filetti di maiale con funghi champignon e patate al forno": [
+      "白蘑菇猪里脊配烤土豆",
+      "鲜嫩猪里脊搭配白蘑菇和烤土豆。"
     ],
-    "Filetto di branzino gratinato con insalata di patate e prezzemolo": [
-      "焗烤海鲈鱼柳配欧芹土豆沙拉",
-      "焗烤海鲈鱼柳配欧芹土豆沙拉。"
-    ],
-    "Branzino alla griglia con verza e carote saltate": [
-      "烤海鲈鱼配炒皱叶甘蓝和胡萝卜",
-      "烤海鲈鱼配炒皱叶甘蓝和胡萝卜。仅接受提前预订。"
+    "Piatto misto": [
+      "综合拼盘",
+      "鸡小腿、胡萝卜蔬菜可丽饼、金枪鱼酱鸡蛋、甜椒香肠帕尔马干酪烤面包及2只东方肉饺。仅接受提前预订。"
     ]
   }
 };
