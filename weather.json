@@ -4,8 +4,8 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-17T10:19:41+00:00",
-  "provider_updated_at": "2026-12-17T09:16:59+00:00",
+  "fetched_at": "2026-12-17T16:45:42+00:00",
+  "provider_updated_at": "2026-12-17T13:16:38+00:00",
   "days": [
     {
       "date": "2026-12-17",
@@ -14,14 +14,15 @@
         "icon": "🌫",
         "min_c": 4,
         "max_c": 5,
-        "precipitation_mm": 0.0
+        "precipitation_mm": 0.0,
+        "forecast_at": "2026-12-17T10:19:41+00:00"
       },
       "dinner": {
-        "condition": "Pioggia intensa",
+        "condition": "Pioggia",
         "icon": "🌧",
         "min_c": 4,
         "max_c": 4,
-        "precipitation_mm": 1.8
+        "precipitation_mm": 2.0
       }
     },
     {
@@ -30,32 +31,32 @@
         "condition": "Pioggia debole",
         "icon": "🌧",
         "min_c": 5,
-        "max_c": 5,
-        "precipitation_mm": 0.2
-      },
-      "dinner": {
-        "condition": "Pioggia",
-        "icon": "🌧",
-        "min_c": 4,
-        "max_c": 5,
-        "precipitation_mm": 0.8
-      }
-    },
-    {
-      "date": "2026-12-19",
-      "lunch": {
-        "condition": "Nebbia",
-        "icon": "🌫",
-        "min_c": 6,
-        "max_c": 7,
-        "precipitation_mm": 0.0
+        "max_c": 6,
+        "precipitation_mm": 0.6
       },
       "dinner": {
         "condition": "Pioggia",
         "icon": "🌧",
         "min_c": 5,
-        "max_c": 6,
-        "precipitation_mm": 1.2
+        "max_c": 5,
+        "precipitation_mm": 1.7
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "lunch": {
+        "condition": "Parzialmente nuvoloso",
+        "icon": "⛅",
+        "min_c": 6,
+        "max_c": 7,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Pioggia debole",
+        "icon": "🌧",
+        "min_c": 5,
+        "max_c": 5,
+        "precipitation_mm": 0.8
       }
     }
   ]
