@@ -4,59 +4,58 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-17T16:45:42+00:00",
-  "provider_updated_at": "2026-12-17T13:16:38+00:00",
+  "fetched_at": "2026-12-18T08:33:17+00:00",
+  "provider_updated_at": "2026-12-18T08:17:16+00:00",
   "days": [
-    {
-      "date": "2026-12-17",
-      "lunch": {
-        "condition": "Nebbia",
-        "icon": "🌫",
-        "min_c": 4,
-        "max_c": 5,
-        "precipitation_mm": 0.0,
-        "forecast_at": "2026-12-17T10:19:41+00:00"
-      },
-      "dinner": {
-        "condition": "Pioggia",
-        "icon": "🌧",
-        "min_c": 4,
-        "max_c": 4,
-        "precipitation_mm": 2.0
-      }
-    },
     {
       "date": "2026-12-18",
       "lunch": {
         "condition": "Pioggia debole",
         "icon": "🌧",
         "min_c": 5,
-        "max_c": 6,
-        "precipitation_mm": 0.6
+        "max_c": 5,
+        "precipitation_mm": 0.1
       },
       "dinner": {
         "condition": "Pioggia",
         "icon": "🌧",
-        "min_c": 5,
+        "min_c": 4,
         "max_c": 5,
-        "precipitation_mm": 1.7
+        "precipitation_mm": 0.8
       }
     },
     {
       "date": "2026-12-19",
       "lunch": {
-        "condition": "Parzialmente nuvoloso",
-        "icon": "⛅",
+        "condition": "Nebbia",
+        "icon": "🌫",
         "min_c": 6,
         "max_c": 7,
         "precipitation_mm": 0.0
       },
       "dinner": {
-        "condition": "Pioggia debole",
+        "condition": "Pioggia intensa",
         "icon": "🌧",
         "min_c": 5,
         "max_c": 5,
-        "precipitation_mm": 0.8
+        "precipitation_mm": 2.8
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "lunch": {
+        "condition": "Parzialmente nuvoloso",
+        "icon": "⛅",
+        "min_c": 7,
+        "max_c": 9,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Nebbia",
+        "icon": "🌫",
+        "min_c": 2,
+        "max_c": 4,
+        "precipitation_mm": 0.0
       }
     }
   ]
