@@ -511,11 +511,6 @@
       const data = new FormData(form);
       const requestedDay = String(data.get('giorno') || '');
       const requestedTime = String(data.get('orario') || '');
-      if (!isNatale() && regularDinnerClosed(requestedDay, requestedTime)) {
-        updateDinnerClosure();
-        window.alert(REGULAR_DINNER_CLOSED_MESSAGE);
-        return;
-      }
       if (`${requestedDay}T${requestedTime}` < nowInRomeMinute()) {
         window.alert('È impossibile prenotare retroattivamente.');
         return;
@@ -771,6 +766,14 @@
       }
       openWhatsapp(whatsappUrl);
     });
+    // La chiusura festiva appartiene al calendario del sito, non alla convalida ordinaria.
+    form.addEventListener('submit', event => {
+      if (isNatale() || !regularDinnerClosed(dayInput.value, timeInput.value)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      updateDinnerClosure();
+      window.alert(REGULAR_DINNER_CLOSED_MESSAGE);
+    }, {capture: true});
     function whatsappLink(lines) {
       const encodedMessage = encodeURIComponent(lines.join('\n'));
       const webWhatsappUrl = 'https://wa.me/' + PHONE + '?text=' + encodedMessage;
