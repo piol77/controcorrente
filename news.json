@@ -1,23 +1,39 @@
 {
   "source": "RaiNews",
   "source_url": "https://www.rainews.it/rss/tutti",
-  "fetched_at": "2026-12-19T13:26:06+00:00",
+  "fetched_at": "2026-12-19T18:38:30+00:00",
   "items": [
     {
-      "title": "Definito il testo della legge di bilancio per l'approdo in aula, intesa anche sul condono",
-      "url": "https://www.rainews.it/video/2026/12/definito-il-testo-della-legge-di-bilancio-per-lapprodo-in-aula-intesa-anche-sul-condono-dde3b742-6c66-4634-b040-65495897656a.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/19/1797682358893_.png",
+      "title": "Entra e danneggia statue e dipinti a Villa Albani, arrestato 25enne",
+      "url": "https://www.rainews.it/articoli/2026/12/roma-danneggia-statue-e-dipinti-a-villa-albani-arrestato-2080b674-18ab-444c-9182-79b9c9fccafd.html",
+      "image": "https://www.rainews.it/dl/img/2026/12/19/1797698709460_Villa_AlbaniTorlonia.jpg",
       "source": "RaiNews",
       "area": "Italia",
-      "published_at": "2026-12-19T12:28:00+00:00"
+      "published_at": "2026-12-19T17:59:00+00:00"
     },
     {
-      "title": "Incendio a stabilimento aerospaziale vicino Strasburgo, tre feriti",
-      "url": "https://www.rainews.it/articoli/2026/12/incendio-a-stabilimento-aerospaziale-vicino-strasburgo-tre-feriti-88592f51-dee5-4417-a56f-3b1af94e2973.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/19/1797675001402_rainewscbaffafbcfdaadfc.jpg",
+      "title": "Bosnia-Erzegovina, separatismo e influenza russa: ambasciatrice Castellani sulle sfide dei Balcani",
+      "url": "https://www.rainews.it/video/2026/12/bosnia-erzegovina-separatismo-e-influenza-russa-lambasciatrice-castellani-sulle-sfide-per-la-stabilita-dei-balcani-21574b15-81bb-4665-8fe2-0b037358f9ff.html",
+      "image": "https://www.rainews.it/dl/img/2026/12/19/1797698397102_ranframe.jpeg",
       "source": "RaiNews",
       "area": "Mondo",
-      "published_at": "2026-12-19T10:00:00+00:00"
+      "published_at": "2026-12-19T16:38:00+00:00"
+    },
+    {
+      "title": "Banda della minicar, 16enne trasferito da comunità in carcere: \"È violento\"",
+      "url": "https://www.rainews.it/articoli/2026/12/banda-della-minicar-16enne-trasferito-da-comunita-in-carcere-e-violento-09560821-5ffe-408f-97bc-0edaea5ef8b0.html",
+      "image": "https://www.rainews.it/dl/img/2026/10/15/1792060435035_rainewseceafbbbdcaa.jpg",
+      "source": "RaiNews",
+      "area": "Italia",
+      "published_at": "2026-12-19T17:19:00+00:00"
+    },
+    {
+      "title": "Albania, nuovi scontri: lanci di pietre e petardi, la polizia apre gli idranti",
+      "url": "https://www.rainews.it/video/2026/12/albania-nuovi-scontri-lanci-di-pietre-e-petardi-la-polizia-apre-gli-idranti-5f779341-1ecc-44af-92ca-79b6119d3136.html",
+      "image": "https://www.rainews.it/dl/img/2026/12/19/1797697184954_TZLOPRPRTRMADPBASEIMAGEXALBANIAPROTEST.JPG",
+      "source": "RaiNews",
+      "area": "Mondo",
+      "published_at": "2026-12-19T16:54:00+00:00"
     },
     {
       "title": "Manovra: salta la riapertura del condono 2003. Meloni: \"Nessuna sanatoria dopo nuovi abusi\"",
@@ -25,23 +41,7 @@
       "image": "https://www.rainews.it/dl/img/2026/12/19/1797679552795_Giorgia_Meloni_e_la_commissione_Bilancio_della_Camera.jpg",
       "source": "RaiNews",
       "area": "Italia",
-      "published_at": "2026-12-19T11:45:00+00:00"
-    },
-    {
-      "title": "Fuoco fiamme, bombardamento russo si abbatte su Zaporizhzhia: video",
-      "url": "https://www.rainews.it/video/2026/12/fuoco-fiamme-bombardamento-russo-si-abbatte-su-zaporizhzhia-video-la-guerra-in-ucraina-95bf1b76-72e6-48a4-8ed4-d4eee735a01f.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/19/1797666665852_.jpg",
-      "source": "RaiNews",
-      "area": "Mondo",
-      "published_at": "2026-12-19T07:52:00+00:00"
-    },
-    {
-      "title": "Incendio in appartamento, morti marito e moglie: ipotesi cortocircuito",
-      "url": "https://www.rainews.it/articoli/2026/12/incendio-in-unabitazione-a-livorno-morti-marito-e-moglie-6c41d919-e0f9-44dc-8665-d42b50ef1c18.html",
-      "image": "https://www.rainews.it/dl/img/2026/12/19/1797678388049_rainewsdcbbacaeedfbdcb.jpg",
-      "source": "RaiNews",
-      "area": "Italia",
-      "published_at": "2026-12-19T11:44:00+00:00"
+      "published_at": "2026-12-19T17:27:00+00:00"
     }
   ]
 }
