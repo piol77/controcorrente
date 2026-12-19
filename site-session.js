@@ -364,6 +364,25 @@ window.ccReadPublishedJson = (url, validate) => {
     return node;
   }
   const nativeAudio=makeRadioAudio();
+  // Flussi ufficiali: FLAC 24 bit / 48 kHz dentro Ogg, con MP3 di riserva.
+  const calicoFlac='https://stream.radio-calico.com/calico';
+  const calicoMp3='https://stream.radio-calico.com/calico.mp3';
+  const supportsCalicoFlac=Boolean(nativeAudio.canPlayType('audio/ogg; codecs="flac"'));
+  let useCalicoMp3=!supportsCalicoFlac;
+  let formatTimer=null;
+  function clearFormatTimer(){
+    if(formatTimer!==null){window.clearTimeout(formatTimer);formatTimer=null;}
+  }
+  function tryCalicoMp3(){
+    if(useCalicoMp3 || !enabled)return false;
+    useCalicoMp3=true;
+    attempt++;
+    clearFormatTimer();clearEqStart();clearReconnectTimer();
+    pending=false;failed=false;audible=false;
+    audio.pause();audio.removeAttribute('src');audio.load();
+    start();
+    return true;
+  }
   let audio=nativeAudio, eq=null, eqActive=false, eqNote='', eqFrame=null;
   let ownEqView=null, activeEqView=null, radioLevel=1, eqStartTimer=null;
   function clearEqStart(){if(eqStartTimer!==null){window.clearTimeout(eqStartTimer);eqStartTimer=null;}}
@@ -475,7 +494,7 @@ window.ccReadPublishedJson = (url, validate) => {
   function switchRadio(next){
     if(audio===next){renderEq();return;}
     const old=audio;
-    attempt++;clearReconnectTimer();clearEqStart();
+    attempt++;clearReconnectTimer();clearEqStart();clearFormatTimer();
     audio=next;
     old.pause();old.removeAttribute('src');old.load();
     pending=false;failed=false;audible=false;reconnectBlocked=false;streamPosition=null;
@@ -923,6 +942,7 @@ window.ccReadPublishedJson = (url, validate) => {
   function stop() {
     attempt++;
     clearEqStart();
+    clearFormatTimer();
     clearReconnectTimer();
     if(reconnectMonitor!==null)window.clearInterval(reconnectMonitor);
     reconnectMonitor=null;
@@ -944,7 +964,11 @@ window.ccReadPublishedJson = (url, validate) => {
     if (!enabled || pending || (!audio.paused && !failed)) return;
     pending = true;
     const currentAttempt = ++attempt;
-    clearEqStart();
+    clearEqStart();clearFormatTimer();
+    if(!useCalicoMp3)formatTimer=window.setTimeout(()=>{
+      formatTimer=null;
+      if(currentAttempt===attempt && pending && !audible)tryCalicoMp3();
+    },6500);
     if(eqActive)eqStartTimer=window.setTimeout(()=>{
       eqStartTimer=null;
       if(eqActive && enabled && currentAttempt===attempt && !audible)fallbackEq();
@@ -955,13 +979,14 @@ window.ccReadPublishedJson = (url, validate) => {
     scheduleReconnect(20000);
     render();
     if (!audio.getAttribute('src')) {
-      audio.src = 'https://cdn1.zetcast.net/stream';
+      audio.src = useCalicoMp3 ? calicoMp3 : calicoFlac;
     }
     try {
       const result = audio.play();
       if (result && typeof result.then === 'function') {
         result.then(() => { if (currentAttempt !== attempt) return; pending = false; render(); }).catch(error => {
           if (currentAttempt !== attempt) return;
+          if(error?.name!=='AbortError' && error?.name!=='NotAllowedError' && tryCalicoMp3())return;
           if(eqActive && error?.name!=='AbortError'){fallbackEq();return;}
           pending = false;
           reconnectBlocked=error?.name==='NotAllowedError';
@@ -972,6 +997,7 @@ window.ccReadPublishedJson = (url, validate) => {
         });
       } else { pending = false; }
     } catch (error) {
+      if(error?.name!=='NotAllowedError' && tryCalicoMp3())return;
       if(eqActive){fallbackEq();return;}
       pending=false;
       reconnectBlocked=error?.name==='NotAllowedError';
@@ -986,7 +1012,7 @@ window.ccReadPublishedJson = (url, validate) => {
       if(node!==audio)return;
       if (!enabled || audio.paused) return;
       audible = true; pending = false; failed = false;
-      clearEqStart();clearReconnectTimer();
+      clearEqStart();clearFormatTimer();clearReconnectTimer();
       reconnectAttempts=0;
       streamPosition=null;
       streamProgressAt=performance.now();
@@ -1022,7 +1048,8 @@ window.ccReadPublishedJson = (url, validate) => {
       if(enabled)scheduleReconnect(3500);
     });
     node.addEventListener('error', () => {
-      if(node!==audio)return;
+      if(node!==audio || !audio.getAttribute('src'))return;
+      if(tryCalicoMp3())return;
       if(eqActive){fallbackEq();return;}
       audible=false; pending=false; failed=true; clearPromoFlash(); stopLiveChecks(); render();
       if(enabled)scheduleReconnect(8000);
@@ -1372,7 +1399,7 @@ window.ccReadPublishedJson = (url, validate) => {
   ticker.setAttribute('aria-live', 'off');
   const tickerText = document.createElement('span');
   tickerText.className = 'cc-nowplaying-text';
-  tickerText.textContent = '♪ 60 North Radio · MP3 320 kbps';
+  tickerText.textContent = '♪ Radio Calico';
   ticker.appendChild(tickerText);
   // Una striscia stretta e lunga SOTTO la zona pulsanti del sito.
   // Non inserirla nel gruppo flex del pulsante radio o si restringe.
@@ -1389,10 +1416,9 @@ window.ccReadPublishedJson = (url, validate) => {
     return;
   }
 
-  // 60 North Radio (Shetland): stream MP3 320 kbps e brani sullo stesso CDN.
-  // Verificati il 5/11/2026: /status-json.xsl HTTPS 200, CORS *, /stream 320k.
-  const currentSongUrl = 'https://cdn1.zetcast.net/status-json.xsl';
-  const stationLabel = '♪ 60 North Radio · MP3 320 kbps';
+  // Titolo e artista dall’endpoint ufficiale Radio Calico.
+  const currentSongUrl = 'https://d3d4yli4hf5bmh.cloudfront.net/metadatav2.json';
+  const stationLabel = '♪ Radio Calico';
   let activeTicker = ticker;
   let activeButton = radioButton;
   let currentLabel = stationLabel;
@@ -1414,15 +1440,12 @@ window.ccReadPublishedJson = (url, validate) => {
     if (playing) writeLabel();
   }
   function songFromApi(data) {
-    if (!data || !data.icestats || !data.icestats.source) return null;
-    const all = Array.isArray(data.icestats.source)
-      ? data.icestats.source : [data.icestats.source];
-    // Esattamente la stessa fonte /stream che il lettore suona.
-    const source = all.find(item => item && item.mount === '/stream');
-    if (!source || typeof source.title !== 'string') return null;
-    const clean = source.title.replace(/\s+/g,' ').trim().slice(0,180);
-    return clean && !/^(?:60 north radio|unknown|none|n\/a|live)$/i.test(clean)
-      ? clean : null;
+    const clean = value => typeof value === 'string'
+      ? value.replace(/\s+/g,' ').trim().slice(0,120) : '';
+    const title = clean(data?.title);
+    if (!title || /^(?:unknown|none|n\/a|live)$/i.test(title)) return null;
+    const artist = clean(data?.artist);
+    return artist ? artist + ' — ' + title : title;
   }
   async function refresh() {
     if (!playing || inFlight) return;
@@ -1434,10 +1457,10 @@ window.ccReadPublishedJson = (url, validate) => {
       const response = await fetch(currentSongUrl + '?t=' + Date.now(), {
         cache:'no-store', credentials:'omit', signal:requestController.signal
       });
-      if (!response.ok) throw new Error('Metadati 60 North non disponibili');
+      if (!response.ok) throw new Error('Metadati Radio Calico non disponibili');
       const song = songFromApi(await response.json());
       if (playing && !requestController.signal.aborted)
-        setLabel(song ? '♪ '+song+' · 60 North Radio' : stationLabel);
+        setLabel(song ? '♪ '+song+' · Radio Calico' : stationLabel);
     } catch (_) {
       if (playing && !requestController.signal.aborted) setLabel(stationLabel);
     } finally {
