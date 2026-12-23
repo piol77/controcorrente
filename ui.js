@@ -89,7 +89,6 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
   [
     chat,
     nav.querySelector('a[href="club.html"]'),
-    nav.querySelector('a[href="tessera-punti-pranzo.html"]'),
     nav.querySelector('a[href="radio-premi.html"]'),
     nav.querySelector('a[href="avvento.html"]')
   ].forEach(function(link){if(link)nav.insertBefore(link,langs)});
