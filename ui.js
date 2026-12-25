@@ -84,8 +84,7 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
   [
     chat,
     nav.querySelector('a[href="club.html"]'),
-    nav.querySelector('a[href="radio-premi.html"]'),
-    nav.querySelector('a[href="avvento.html"]')
+    nav.querySelector('a[href="radio-premi.html"]')
   ].forEach(function(link){if(link)nav.insertBefore(link,langs)});
 })();
 
@@ -100,10 +99,14 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
 
 // Cena: manteniamo i vecchi collegamenti, compreso quello nella home.
 (() => {
-  for(const a of document.querySelectorAll('nav#site-nav a[href="avvento.html"]'))a.textContent='Posti a cena';
+  for(const a of document.querySelectorAll('nav#site-nav a[href="avvento.html"]')) {
+    a.textContent='Prenota tavolo cena';
+    const dinner=a.closest('nav').querySelector('a[href^="cena.html"],a[href$="#foreign-dinner"]');
+    if(dinner) dinner.after(a);
+  }
   for(const a of document.querySelectorAll('.promo-news__card[href="avvento.html"]')){
     const h=a.querySelector('h2'), p=a.querySelector('p');
-    if(h)h.textContent='Posti a cena';
+    if(h)h.textContent='Prenota tavolo cena';
     if(p)p.textContent='Controlla i posti disponibili e prenota solo il tavolo. Scegli i piatti al ristorante.';
     if(a.parentElement?.classList.contains('promo-news'))a.parentElement.setAttribute('aria-label','Prenotazioni e novità');
   }
