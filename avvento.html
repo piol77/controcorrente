@@ -4,145 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082a43">
-  <title>Calendario dell’Avvento | Controcorrente Torino</title>
+  <title>Posti a cena | Controcorrente Torino</title>
   <link rel="icon" href="icons/Anchor.svg">
   <link rel="stylesheet" href="styles.css?v=20261121-spazio-menu">
   <link rel="stylesheet" href="promozioni.css?v=20261113">
-  <style>
-    .av-house{max-width:650px;margin:22px auto}
-    .av-roof{height:clamp(86px,17vw,145px);display:grid;place-items:end center;padding-bottom:20px;
-      background:linear-gradient(135deg,#ac4340,#69292a);clip-path:polygon(50% 0,100% 86%,96% 100%,4% 100%,0 86%);
-      color:#ffe8a8;font-size:1.2rem;letter-spacing:.13em;text-align:center}
-    .av-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;
-      background:repeating-linear-gradient(0deg,transparent 0 63px,#fff1 64px 66px),linear-gradient(145deg,#155775,#082a43);
-      border:5px solid #cba76d;border-radius:0 0 13px 13px;padding:clamp(9px,3vw,22px);box-shadow:0 14px 35px #0005}
-    .av-grid button{min-height:clamp(45px,9vw,68px);border:3px double #f4d69b;border-radius:5px;
-      background:linear-gradient(120deg,#ac4741,#743337);color:#fff6dd;font:700 1.2rem Georgia,serif;cursor:pointer;
-      transition:transform .24s ease;transform-origin:left center}
-    .av-grid button:not(:disabled):hover{transform:perspective(180px) rotateY(-15deg)}
-    .av-grid button:disabled{background:#23475d;color:#b9cad4;border-color:#718a97;cursor:default}
-    .av-grid button.opened{background:#d5aa58;color:#082a43}
-    .av-grid .av-jolly{grid-column:1/-1;background:#d5aa58;color:#082a43}
-    .av-grid button.is-opening{animation:av-door .58s ease-in-out}
-    .av-page dialog{border:1px solid #cba76d;border-radius:14px;background:#082a43;
-      color:#fff7e5;padding:clamp(15px,3vw,25px);line-height:1.55}
-    .av-status{min-height:2em;text-align:center}
-    .av-actions button{padding:8px 12px;border-radius:5px}
-    .av-page dialog{max-width:min(90vw,480px);text-align:center}
-    .av-page dialog::backdrop{background:#001528bb}
-    .av-page dialog[open] .av-stars{animation:av-open .6s ease-out}
-    .av-page code{display:block;margin:12px 0;color:#ffe1a0;font-size:1.18rem;overflow-wrap:anywhere;user-select:all}
-    .av-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-    .av-actions [hidden]{display:none}
-    .av-page :focus-visible{outline:3px solid #ffe1a0;outline-offset:3px}
-    .av-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-    .av-confetti i{position:absolute;left:50%;top:32%;width:8px;height:13px;background:var(--color);animation:av-spark .8s ease-out both}
-    @keyframes av-spark{to{transform:translate(var(--x),var(--y)) rotate(230deg);opacity:0}}
-    @keyframes av-door{45%{transform:perspective(220px) rotateY(-55deg)}80%{transform:perspective(220px) rotateY(-12deg)}}
-    @keyframes av-open{from{transform:scale(.4) rotate(-20deg);opacity:.2}to{transform:scale(1);opacity:1}}
-    @media(prefers-reduced-motion:reduce){.av-page *{animation:none!important;transition:none!important}}
-  </style>
+  <link rel="stylesheet" href="posti-cena.css?v=1">
 </head>
 <body>
-  <header class="top"><div class="brand-row"><a class="logo" href="index.html"><img class="brand-logo" src="logo-controcorrente.webp?v=202610031345" alt="Controcorrente" width="2172" height="724"></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><img class="icon " src="icons/Menu.svg" alt="" aria-hidden="true"><span>Menù</span></button></div><nav id="site-nav"><a href="index.html">Novità</a><a href="il-locale.html">Il Locale</a><a href="pranzo.html">Menù pranzo</a><a href="cena.html?v=20261110-cena-senza-linguine-v2">Menù cena</a><a href="offerta.html">Offerta del giorno</a><a href="bibite-vini.html">Bibite & vini</a><a href="allergeni.html">Allergeni</a><a href="contatti.html">Contatti</a><a href="divertentismo.html">Divertentismo <span aria-hidden="true" style="font-size:.75em;color:var(--gold);margin-left:.35em">☺</span></a><a href="chat-incontri.html">Chat commensali</a><a href="club.html">Club</a><a href="avvento.html" aria-current="page">🎄 Calendario dell’Avvento</a><span class="languages"><a href="english.html" lang="en">EN</a><a href="cinese.html" lang="zh">中文</a></span></nav></header>
-  <main class="promo-page av-page">
+  <header class="top"><div class="brand-row"><a class="logo" href="index.html"><img class="brand-logo" src="logo-controcorrente.webp?v=202610031345" alt="Controcorrente" width="2172" height="724"></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><img class="icon " src="icons/Menu.svg" alt="" aria-hidden="true"><span>Menù</span></button></div><nav id="site-nav"><a href="index.html">Novità</a><a href="il-locale.html">Il Locale</a><a href="pranzo.html">Menù pranzo</a><a href="cena.html?v=20261110-cena-senza-linguine-v2">Menù cena</a><a href="offerta.html">Offerta del giorno</a><a href="bibite-vini.html">Bibite & vini</a><a href="allergeni.html">Allergeni</a><a href="contatti.html">Contatti</a><a href="divertentismo.html">Divertentismo <span aria-hidden="true" style="font-size:.75em;color:var(--gold);margin-left:.35em">☺</span></a><a href="chat-incontri.html">Chat commensali</a><a href="club.html">Club</a><a href="avvento.html" aria-current="page">Posti a cena</a><span class="languages"><a href="english.html" lang="en">EN</a><a href="cinese.html" lang="zh">中文</a></span></nav></header>
+  <main class="promo-page serata">
     <header class="promo-hero">
-      <h1>Il Calendario dell’Avvento</h1>
-      <p>Dal 1° al 25 dicembre 2026</p>
-      <p>Tocca la casella di oggi per aprire il calendario.</p>
+      <h1>Posti a cena</h1>
+      <p>Qui prenoti solo il tavolo. Scegli i piatti quando arrivi.</p>
     </header>
-    <div class="av-house">
-      <div class="av-roof" aria-hidden="true">✦ ❄ 25 sorprese ❄ ✦</div>
-      <div class="av-grid" id="avvento-days" aria-label="Cassettini dell’Avvento"></div>
-    </div>
-    <p class="av-status" id="avvento-status" role="status">Controllo la data di apertura…</p>
-    <section class="promo-panel">
-      <h2>Come funziona</h2>
-      <p><strong>C’è un solo premio al giorno, a rotazione, per una sola persona.</strong> Spetta alla prima persona che ottiene una prenotazione valida con un preordine di almeno 50 € prima del premio.</p>
-      <ol>
-        <li><strong>Tocca la casella di oggi</strong> per aprire il calendario e ottenere il codice.</li>
-        <li><strong>Tocca «Prenota con il premio»</strong>, scegli i piatti dal menù cena e apri «Riepilogo preordine». Se il codice non compare nelle note, copialo dal calendario e incollalo nelle note o nel messaggio WhatsApp.</li>
-        <li><strong>Invia la prenotazione con il codice entro le 23:59 di oggi, ora italiana.</strong> Scegli una cena in un servizio disponibile, da oggi fino al settimo giorno successivo compreso. Attendi la conferma del ristorante.</li>
-      </ol>
-      <p>Il codice si usa una sola volta. Sono esclusi festivi e chiusure. Il premio non è cumulabile con altre promozioni, menù promozionali e vantaggi Club.</p>
-      <p class="promo-note">I premi dei giorni trascorsi si possono consultare, ma non prenotare. Fa fede la conferma del ristorante su WhatsApp.</p>
+    <section class="promo-panel calendario" aria-label="Calendario delle disponibilità">
+      <div class="fascia"><label for="ora">A che ora arrivi?</label>
+        <input id="ora" type="time" min="19:00" max="22:30" required value="20:00"></div>
+      <p id="avviso">Dalle 19:00 alle 22:30 · Lunedì chiuso</p>
+      <div class="mesi"><button id="prima" aria-label="Mese precedente">‹</button>
+        <h2 id="mese" aria-live="polite"></h2>
+        <button id="dopo" aria-label="Mese successivo">›</button></div>
+      <div class="settimana" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
+      <div id="giorni"></div>
+      <noscript>Per aprire il calendario attiva JavaScript o chiama <a href="tel:+393272292006">327 229 2006</a>.</noscript>
+      <p class="legenda">Sotto ogni data trovi i posti liberi all’ora scelta. <strong>0</strong> = nessun posto · <strong>?</strong> = da verificare. Seleziona un giorno per la richiesta.</p>
+      <p id="condizioni">Il coperto costa 1,50 € a persona. Se <a href="cena.html">prenoti anche i piatti</a> entro le 18, il coperto è in omaggio e il servizio è più veloce.</p>
     </section>
-    <section class="promo-panel" id="avvento-confermati">
-      <h2>Codici pubblicati</h2>
-      <p class="promo-note">Registro dei premi confermati o utilizzati.</p>
-      <div class="promo-table"><table aria-label="Registro pubblico dei codici Avvento">
-        <thead><tr><th scope="col">Codice</th><th scope="col">Premio</th><th scope="col">Stato</th></tr></thead>
-        <tbody><tr><td colspan="3">Caricamento del registro…</td></tr></tbody>
-      </table></div>
-      <p class="promo-note promo-update" role="status"></p>
-    </section>
-    <details class="promo-panel promo-console" id="avvento-access">
-      <summary>Console riservata al titolare</summary>
-      <form data-av-login method="post">
-        <label>Email titolare<input name="email" type="email" autocomplete="username" required></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-        <button type="submit" disabled>Accedi</button>
-      </form>
-      <p class="promo-note promo-update" role="status" data-av-auth-status></p>
-      <div class="promo-console__private" data-av-private hidden>
-        <button type="button" data-av-logout>Esci dalla console</button>
-        <details class="promo-console__section" id="avvento-admin">
-          <summary>Codici e impostazioni Avvento</summary>
-          <p role="status" aria-live="polite">Apri la scheda per aggiornare il registro.</p>
-          <button type="button" data-refresh>Aggiorna registro</button>
-          <div class="promo-table promo-table--admin"><table aria-label="Gestione codici Avvento">
-            <thead><tr><th scope="col">Codice</th><th scope="col">Premio</th><th scope="col">Emissione</th><th scope="col">Entro mezzanotte</th><th scope="col">Ultima cena</th><th scope="col">Stato</th><th scope="col">Prenotazione</th><th scope="col">Azioni</th></tr></thead>
-            <tbody></tbody>
-          </table></div>
-          <form>
-            <fieldset>
-              <legend>Impostazioni Avvento</legend>
-              <label><input name="active" type="checkbox"> Iniziativa abilitata</label>
-              <p>Indica il peso di ciascun premio. Un peso pari a zero esclude il premio dalle estrazioni.</p>
-              <label>Dolce <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Due caffè <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Calice di vino <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Sconto 3 € <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Sconto 5% <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Sconto 5 € <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Un amaro e un caffè in omaggio (amaro solo maggiorenni) <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Due bibite in lattina in omaggio <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Mezzo litro di vino della casa e un caffè in omaggio (vino solo maggiorenni) <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>10% di sconto, fino a 7 € <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>6 € di sconto <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Un amaro e una bibita in omaggio (amaro solo maggiorenni) <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Un dolce e un caffè in omaggio <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Mezzo litro di vino della casa in omaggio (solo maggiorenni) <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Due amari in omaggio (solo maggiorenni) <input name="weight" type="number" min="0" max="1000" required></label>
-              <label>Chiusure aggiuntive (AAAA-MM-GG) <input name="closed" type="text"></label>
-              <button type="submit">Salva Avvento</button>
-            </fieldset>
-          </form>
-        </details>
+    <form class="daily-menu order-card order-form" id="richiesta" hidden>
+      <h2 tabindex="-1" id="titolo">Solo tavolo</h2>
+      <input type="hidden" name="giorno">
+      <div class="order-fields">
+        <label>Numero di persone<input name="persone" type="number" min="1" max="30" value="2" required></label>
+        <label>Orario di arrivo<input name="orario" type="time" min="19:00" max="22:30" required></label>
       </div>
-    </details>
-    <dialog id="avvento-prize" aria-labelledby="avvento-prize-name">
-      <div class="av-confetti" aria-hidden="true"></div>
-      <p class="av-stars" aria-hidden="true">✨ 🎁 ✨</p>
-      <h2 id="avvento-prize-name"></h2>
-      <p data-joke></p>
-      <p>Il tuo codice <code></code></p>
-      <p data-deadline></p>
-      <p data-use-code>Usa «Prenota con il premio» per ritrovare il codice nelle note, oppure copialo e incollalo nel tuo ordine su WhatsApp.</p>
-      <div class="av-actions">
-        <a class="button" href="cena.html" data-book>Prenota con il premio</a>
-        <button type="button" data-copy>Copia codice</button>
-        <button type="button" data-close>Chiudi</button>
-      </div>
-    </dialog>
+      <p role="status" id="esito"></p>
+      <label>Nome e cognome (entrambi obbligatori)<input name="nome" required autocomplete="name" maxlength="100" placeholder="Es. Mario Rossi"></label>
+      <label>Allergie e altre note<textarea name="note" rows="3" maxlength="500" placeholder="Eventuali esigenze o richieste"></textarea></label>
+      <p class="order-small">I dati servono per preparare il messaggio WhatsApp. Per le allergie puoi anche <a href="tel:+393272292006">chiamarci</a>. Evita informazioni sanitarie non necessarie. <a href="privacy.html">Privacy</a></p>
+      <p id="domenica" hidden>La domenica sera apriamo solo su prenotazione anticipata. La richiesta resta in sospeso fino alla conferma.</p>
+      <p>Invia il messaggio su WhatsApp. <strong>Il tavolo è confermato solo dopo la risposta del ristorante.</strong> Per le richieste entro le 18 rispondiamo entro le 18:30. Dopo le 18 attendi la conferma prima di partire.</p>
+      <button class="button whatsapp-button" type="submit">Apri WhatsApp e invia la richiesta</button>
+      <button class="button" type="button" id="cambia">Cambia giorno</button>
+    </form>
   </main>
   <footer><img class="footer-waves" src="footer-onde.webp?v=202610031345" alt="" aria-hidden="true" width="2172" height="724" loading="lazy"><div data-legal-footer><p>Controcorrente di Moretti Paolo · P. IVA 10770840014<br>Via San Paolo 16, Torino · <a href="tel:+393272292006">327 229 2006</a></p><p><a href="informazioni-legali.html">Informazioni sul gestore e sulle richieste</a> · <a href="privacy.html">Privacy</a> · <a href="servizi-esterni.html">Cookie e servizi esterni</a></p></div></footer>
-  <script src="ui.js?v=20261208-capodanno"></script>
+  <script src="ui.js?v=20261225-posti-cena"></script>
   <script src="site-session.js?v=20261125-contatori-ripristino"></script>
   <script src="walkie.js?v=20261110-risorse-v1"></script>
-  <script src="avvento-api.js?v=20261205-premi-varieta" defer></script>
-  <script src="avvento.js?v=20261205-premi-varieta" defer></script>
-  <script src="avvento-ledger.js?v=20261113-promozioni" defer></script>
-  <script src="avvento-admin.js?v=20261113-jolly" defer></script>
-<script src="avviso-chiusura.js?v=20261125" defer></script></body>
+<script src="avviso-chiusura.js?v=20261125" defer></script><script src="posti-cena.js?v=1"></script></body>
 </html>
+

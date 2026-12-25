@@ -700,7 +700,7 @@ Questa sezione prevale sulle note discordanti precedenti relative a voce, primo 
 - Conservare quattro acquisizioni giornaliere per le notizie e due per il meteo tramite il workflow esistente. Divertentismo resta statico nel browser, con edizione delle 08:00 Europe/Rome, recupero solo se manca l’edizione quotidiana e tre vignette visibili.
 
 ## Pagine delle promozioni — 13 novembre 2026
-- Radio Premi (`radio-premi.html`) e Calendario dell’Avvento (`avvento.html`) hanno voci distinte nel menù pubblico. Il Club è dedicato alla tessera punti e alla classifica.
+- Radio Premi (`radio-premi.html`) e Posti a cena (`avvento.html`) hanno voci distinte nel menù pubblico. Il Club è dedicato alla tessera punti e alla classifica.
 - Nelle Novità mostra due riquadri brevi e di pari dimensioni, subito sotto notizie e meteo. Le pagine delle promozioni usano `promozioni.css` per le istruzioni, il registro pubblico e la console titolare. Conserva per ciascun registro gli stati previsti dalla rispettiva promozione.
 - La console Radio Premi si apre dalla relativa pagina. Mantieni il collegamento storico `radio-premi-gestione.html` come reindirizzamento alla console. Entrambe le console mantengono le verifiche titolare esistenti.
 
@@ -717,3 +717,9 @@ Questa sezione prevale sulle note discordanti precedenti relative a voce, primo 
 ## Avvento — varietà e valore degli omaggi (5 dicembre 2026, seconda revisione)
 - Dal 6 dicembre, privilegiare omaggi di valore al pubblico circa 5–7 €, comunque inferiori a 10 €, alternando dolci, caffè, bibite, amari, vino della casa e sconti. Il 10% è limitato a 7 €. Evitare la stessa tipologia in giorni consecutivi quando possibile e la stessa voce nelle ultime tre giornate quando esistono alternative.
 - Gli identificativi storici 0–6 restano invariati; i nuovi 7–15 sono in `avvento-api.js`. Mai cambiare retroattivamente premi e codici già assegnati. Conservare minimo 50 €, singolo beneficiario, conferma effettiva, scadenza a mezzanotte e cena entro sette giorni. Aggiornare insieme catalogo JS, maschera pesi, funzione SQL e validazione Edge; gli alcolici sono per soli maggiorenni. Mantenere l'estrazione automatica esistente.
+
+## Posti a cena — 25 dicembre 2026
+- Il calendario mensile «Posti a cena» sostituisce l’Avvento in Novità e nel menù, conservando l’URL `avvento.html`. Le precedenti regole dell’Avvento restano valide per i premi già emessi; non ripristinare il calendario promozionale.
+- Solo tavolo, solo cena: nome e cognome, giorno, orario 19:00–22:30, persone e note facoltative. Rispettare chiusure, date speciali, domenica su prenotazione anticipata e conferma via WhatsApp. Coperto omaggio solo per tavolo e menù entro le 18, alle condizioni ordinarie.
+- Leggere la stessa disponibilità anonima di `ordine.html` da `controcorrente-sala`. Il registro unico di Gwen gestisce tavoli, fasce, riassetti e conferme di entrambi i percorsi. Nessun dato nominativo nel calendario pubblico. Senza dato recente indicare «Da verificare». Nessuna assegnazione locale nel browser.
+- Gwen privilegia la comodità a cena; controllo alle 18:59, piantina al titolare alle 19. Conservare il percorso con i piatti, il pranzo e le relative regole di sala.

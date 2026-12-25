@@ -1,0 +1,27 @@
+.serata{max-width:760px;padding:24px clamp(10px,3vw,24px) 60px}
+.serata .promo-hero h1{color:var(--gold);font-size:clamp(2.4rem,7vw,3.8rem)}
+.serata .calendario{padding:clamp(8px,2.4vw,25px);background:var(--panel);border-radius:8px;color:var(--ink)}
+.serata .fascia,.serata .mesi{display:flex;align-items:center;justify-content:center;gap:14px}
+.serata .fascia{font:1.2rem var(--serif);margin:7px auto}
+.serata #ora,.serata .mesi button{background:var(--navy);color:var(--ink);border:1px solid var(--gold);border-radius:5px;font:1rem Arial;padding:9px}
+.serata #avviso,.serata .legenda{font-size:.875rem;color:var(--muted);text-align:center}
+.serata .mesi{justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}
+.serata .mesi button{font:1.75rem/1 var(--serif);width:42px;height:42px;padding:0}
+.serata button:disabled{opacity:.48;cursor:default}
+.serata #mese{font-size:clamp(1.28rem,4vw,1.9rem);color:var(--gold);margin:0;text-transform:capitalize}
+.serata .settimana,.serata #giorni{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.8vw,8px);text-align:center}
+.serata .settimana{margin-bottom:7px;color:var(--muted);font-size:.8rem}
+.serata #giorni button{display:grid;align-content:center;justify-items:center;gap:4px;min-width:0;min-height:clamp(54px,9vw,76px);padding:3px 0;border:1px solid #526a7b;border-radius:5px;background:var(--navy);color:var(--ink);font:1.23rem/1.1 var(--serif)}
+.serata #giorni small{font:600 .8rem/1.25 Arial;color:#addbc5}
+.serata #giorni [data-stato="zero"] small{color:#ffb5a3}
+.serata #giorni [data-stato="attesa"] small{color:var(--gold)}
+.serata #giorni button:not(:disabled):hover,.serata .mesi button:not(:disabled):hover{background:var(--hover);border-color:var(--gold)}
+.serata #giorni button[aria-pressed=true]:not(:disabled){background:#e8cf9f;color:var(--navy)}
+.serata #giorni button[aria-pressed=true] small{color:var(--navy)}
+.serata .legenda{margin:14px auto}
+.serata #condizioni{margin:0;padding:14px 4px 3px;border-top:1px solid var(--line);font-size:.95rem}
+.serata #richiesta{margin:22px auto 0;scroll-margin-top:40px}
+.serata #titolo{font-size:1.6rem;outline:none}
+.serata #esito,.serata #domenica{color:#ffe1a0}
+.serata #richiesta input,.serata #richiesta textarea{min-width:0;font-size:1rem}
+@media(max-width:480px){.serata .fascia{font-size:1.04rem;gap:8px}.serata .mesi{gap:4px}.serata #giorni button{font-size:1.1rem}.serata #richiesta .order-fields{grid-template-columns:1fr}}
