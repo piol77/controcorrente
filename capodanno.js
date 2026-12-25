@@ -89,12 +89,11 @@
     const pending = 'Caparra del 20% tramite Satispay: ' + money(deposit) + '. In attesa della verifica del versamento e della conferma del Ristorante.';
     const lines = ['Buongiorno Controcorrente, vorrei richiedere questo preordine:', '',
       '*Nome e cognome: ' + clean(name) + '*', '*Persone: ' + people + '*', '*Orario richiesto: ' + time + '*', '',
-      '*' + people + ' × Menù di Capodanno · ' + money(PRICE) + ' a persona · ' + money(total) + '*',
+      '*' + people + ' × Menù di Capodanno — ' + money(total) + '*',
       'Servizio: Cena', 'Totale preordine: ' + money(total), '',
       'Giorno: giovedì 31 dicembre 2026',
-      '*Allergie / note: Richiesta Cena di Capodanno 2026. ' + pending + ' ' + clean(field('note').value || 'Nessuna nota') + '*', '',
-      conditions, confirmation,
-      'Il tavolo e i piatti sono confermati solo dopo la risposta del Ristorante.'];
+      '*Allergie / note: Richiesta Cena di Capodanno 2026. Prezzo: ' + money(PRICE) + ' a persona. ' + pending + ' ' + conditions + ' ' + confirmation + ' ' + clean(field('note').value || 'Nessuna nota') + '*', '',
+      'Attendo la vostra conferma via WhatsApp entro le 18:30. Il tavolo e i piatti sono confermati solo dopo la risposta del Ristorante.'];
     const encoded = encodeURIComponent(lines.join('\n'));
     const webUrl = 'https://wa.me/393272292006?text=' + encoded;
     const url = /Android/i.test(navigator.userAgent)
