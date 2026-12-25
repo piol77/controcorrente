@@ -13,7 +13,7 @@
   };
   const minute=()=>time.value && time.validity.valid ? time.valueAsNumber/60000 : NaN;
   const valid=m=>Number.isInteger(m)&&m>=1140&&m<=1350;
-  const reason=(d,m,n=now())=>d<n.day?'Data passata':special.has(d)?'Cena ordinaria non disponibile':date(d).getUTCDay()===1?'Lunedì chiuso':d===n.day&&m<n.minute?'Orario passato':'';
+  const reason=(d,m,n=now())=>d<n.day?'Data passata':d==='2026-12-26'?'Chiusura straordinaria':special.has(d)?'Cena ordinaria non disponibile':date(d).getUTCDay()===1?'Lunedì chiuso':d===n.day&&m<n.minute?'Orario passato':'';
   const initial=now();
   if(initial.minute>=1200 && initial.minute<1350){
     const t=Math.min(1350,Math.ceil((initial.minute+10)/15)*15);

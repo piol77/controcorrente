@@ -19,7 +19,7 @@
   const regularDinnerClosed = (day, time) => REGULAR_DINNER_CLOSED_DAYS.has(day) && /^\d{2}:\d{2}$/.test(time) && time >= '19:00' && time <= '22:30';
   const LUNCH_FULL_MESSAGE = 'Pranzo del 18 dicembre: sala al completo. Non accettiamo nuove prenotazioni per questo servizio.';
   const lunchFullDec18 = (day, time) => day === '2026-12-18' && /^\d{2}:\d{2}$/.test(time) && time >= '12:00' && time <= '14:30';
-  const regularClosureMessage = (day, time) => lunchFullDec18(day, time) ? LUNCH_FULL_MESSAGE : (regularDinnerClosed(day, time) ? REGULAR_DINNER_CLOSED_MESSAGE : '');
+  const regularClosureMessage = (day, time) => day === '2026-12-26' ? 'Sabato 26 dicembre: chiusura straordinaria a pranzo e a cena.' : lunchFullDec18(day, time) ? LUNCH_FULL_MESSAGE : (regularDinnerClosed(day, time) ? REGULAR_DINNER_CLOSED_MESSAGE : '');
   const NATALE_DAY = '2026-12-25';
   const NATALE_SOLD_OUT = true;
   const NATALE_CLOSED_MESSAGE = 'Pranzo di Natale: sala al completo. Non accettiamo nuove prenotazioni per il pranzo del 25 dicembre.';
