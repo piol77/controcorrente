@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "chiusure": [
+    {
+      "giorno": "2026-12-26",
+      "servizi": [
+        "pranzo",
+        "cena"
+      ],
+      "avvisoDal": "2026-12-25"
+    }
+  ]
+}

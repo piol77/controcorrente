@@ -19,7 +19,12 @@
   const regularDinnerClosed = (day, time) => REGULAR_DINNER_CLOSED_DAYS.has(day) && /^\d{2}:\d{2}$/.test(time) && time >= '19:00' && time <= '22:30';
   const LUNCH_FULL_MESSAGE = 'Pranzo del 18 dicembre: sala al completo. Non accettiamo nuove prenotazioni per questo servizio.';
   const lunchFullDec18 = (day, time) => day === '2026-12-18' && /^\d{2}:\d{2}$/.test(time) && time >= '12:00' && time <= '14:30';
-  const regularClosureMessage = (day, time) => day === '2026-12-26' ? 'Sabato 26 dicembre: chiusura straordinaria a pranzo e a cena.' : lunchFullDec18(day, time) ? LUNCH_FULL_MESSAGE : (regularDinnerClosed(day, time) ? REGULAR_DINNER_CLOSED_MESSAGE : '');
+  const extraordinaryClosure = (day, time) => {
+    if (!day) return '';
+    const service = /^\d{2}:\d{2}$/.test(time) ? (time >= '19:00' && time <= '22:30' ? 'cena' : time >= '12:00' && time <= '14:30' ? 'pranzo' : undefined) : undefined;
+    return window.CCChiusure?.message(day, service) || (!window.CCChiusure?.ready ? 'Impossibile verificare le chiusure. Attendi o ricarica la pagina.' : '');
+  };
+  const regularClosureMessage = (day, time) => extraordinaryClosure(day, time) || (lunchFullDec18(day, time) ? LUNCH_FULL_MESSAGE : (regularDinnerClosed(day, time) ? REGULAR_DINNER_CLOSED_MESSAGE : ''));
   const NATALE_DAY = '2026-12-25';
   const NATALE_SOLD_OUT = true;
   const NATALE_CLOSED_MESSAGE = 'Pranzo di Natale: sala al completo. Non accettiamo nuove prenotazioni per il pranzo del 25 dicembre.';
@@ -287,6 +292,8 @@
     const endpoint = 'https://nchtaewykddmnjolcebs.supabase.co/functions/v1/controcorrente-sala';
     let last = '', result = null, active = null;
     function render() {
+      const closure = !isNatale() ? extraordinaryClosure(date.value, time.value) : '';
+      if (closure) { status.textContent = closure; return; }
       if (!result) {
         status.textContent = isNatale()
           ? 'Disponibilità da verificare con il Ristorante.'
@@ -346,6 +353,7 @@
     people.addEventListener('input',() => { if (!status.hidden && result) render(); });
     form.addEventListener('reset',() => setTimeout(refresh));
     document.addEventListener('visibilitychange',refresh);
+    document.addEventListener('cc:chiusure',refresh);
     window.addEventListener('pageshow',refresh);
     setInterval(refresh,10000);
     refresh();
@@ -411,6 +419,7 @@
       field.addEventListener('input', updateDinnerClosure);
       field.addEventListener('change', updateDinnerClosure);
     }
+    document.addEventListener('cc:chiusure', updateDinnerClosure);
     async function refreshDaily() {
       submit.disabled = true; menuReady = false;
       try {
@@ -478,6 +487,12 @@
     refreshDaily();
     form.addEventListener('submit', async event => {
       event.preventDefault();
+      // Controllo aggiornato prima di qualsiasi effetto della prenotazione; mantiene il contratto del modulo.
+      {
+        await window.CCChiusure?.refresh();
+        const closure = !isNatale() ? regularClosureMessage(dayInput.value, timeInput.value) : '';
+        if (closure) { updateDinnerClosure(); window.alert(closure); return; }
+      }
       clearTimeout(promoTimer);
       if (NATALE_SOLD_OUT && isNatale()) { window.alert(NATALE_CLOSED_MESSAGE); return; }
       if (!menuReady) return;

@@ -13,7 +13,9 @@
   };
   const minute=()=>time.value && time.validity.valid ? time.valueAsNumber/60000 : NaN;
   const valid=m=>Number.isInteger(m)&&m>=1140&&m<=1350;
-  const reason=(d,m,n=now())=>d<n.day?'Data passata':d==='2026-12-26'?'Chiusura straordinaria':special.has(d)?'Cena ordinaria non disponibile':date(d).getUTCDay()===1?'Lunedì chiuso':d===n.day&&m<n.minute?'Orario passato':'';
+  const chiusure=window.CCChiusure;
+  const closed=d=>chiusure?.isClosed(d,'cena')===true;
+  const reason=(d,m,n=now())=>d<n.day?'Data passata':closed(d)?'Chiusura straordinaria':special.has(d)?'Cena ordinaria non disponibile':date(d).getUTCDay()===1?'Lunedì chiuso':d===n.day&&m<n.minute?'Orario passato':!chiusure?.ready?'Verifica chiusure in corso o non disponibile':'';
   const initial=now();
   if(initial.minute>=1200 && initial.minute<1350){
     const t=Math.min(1350,Math.ceil((initial.minute+10)/15)*15);
@@ -49,9 +51,9 @@
     const b=cells.get(d);if(!b)return;
     const why=reason(d,minute());
     b.disabled=!!why;
-    const label=why?'–':s===undefined?'…':!s?'?':String(s.a);
+    const label=closed(d)?'CHIUSO':why?(why.startsWith('Verifica')?'…':'–'):s===undefined?'…':!s?'?':String(s.a);
     b.lastChild.textContent=label;
-    b.dataset.stato=!s?'attesa':s.a?'ok':'zero';
+    b.dataset.stato=closed(d)?'chiuso':!s?'attesa':s.a?'ok':'zero';
     b.setAttribute('aria-label',title(d)+' · '+(why||(s?s.a+' posti alle '+time.value:s===undefined?'verifica in corso':'da verificare')));
     b.setAttribute('aria-pressed',String(day===d));
     b.title=b.getAttribute('aria-label');
@@ -127,7 +129,10 @@
     const d=day,m=minute(),name=fields.nome.value.trim().replace(/\s+/g,' '),p=Number(fields.persone.value);
     if(checking||!d||d!==fields.giorno.value||!cells.has(d)||reason(d,m)||!valid(m)||fields.orario.value!==time.value||!form.reportValidity())return show();
     if(!/^\S+ .+/.test(name)){fields.nome.setCustomValidity('Indica nome e cognome.');fields.nome.reportValidity();return}
-    const id=++seq;checking=true;show();
+    checking=true;show();
+    await chiusure?.refresh();
+    if(reason(d,m)){checking=false;paint(d,null);show();return;}
+    const id=++seq;
     const s=await lookup(d,m);checking=false;
     if(id!==seq||day!==d||minute()!==m||reason(d,m)||!form.reportValidity()){
       show();refreshDay();return;
@@ -158,5 +163,6 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)tick(true)});
   setInterval(()=>tick(false),15000);
   setInterval(()=>{if(!day)tick(true);else if(!checking&&!document.hidden)refresh()},90000);
+  document.addEventListener('cc:chiusure',()=>{if(day&&closed(day))close();refresh()});
   draw();
 })();

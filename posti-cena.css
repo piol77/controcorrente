@@ -25,3 +25,7 @@
 .serata #esito,.serata #domenica{color:#ffe1a0}
 .serata #richiesta input,.serata #richiesta textarea{min-width:0;font-size:1rem}
 @media(max-width:480px){.serata .fascia{font-size:1.04rem;gap:8px}.serata .mesi{gap:4px}.serata #giorni button{font-size:1.1rem}.serata #richiesta .order-fields{grid-template-columns:1fr}}
+
+/* Una chiusura non deve mai sembrare un posto libero. */
+.serata #giorni button[data-stato="chiuso"]{opacity:1;background:#512d33;border-color:#e4a099;color:#fff4ea;cursor:not-allowed}
+.serata #giorni [data-stato="chiuso"] small{color:#ffe0d7;font:700 clamp(.51rem,1.7vw,.7rem)/1.1 Arial}
