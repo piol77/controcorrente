@@ -2,11 +2,11 @@
   'use strict';
   const form = document.querySelector('[data-capodanno-form]');
   if (!form) return;
-  const DAY = '2026-12-31', DEADLINE = '2026-12-26', PRICE = 45, RATE = 0.20;
+  const DAY = '2026-12-31', DEADLINE = '2026-12-29', PRICE = 45, RATE = 0.20;
   const API = 'https://nchtaewykddmnjolcebs.supabase.co/functions/v1/controcorrente-coperti/counter';
   const COUNTER = 'controcorrente_capodanno_2026_persone_v1';
   const confirmation = 'Attendere la conferma del Ristorante per considerare valido l’ordine.';
-  const conditions = 'Prenotazioni e annullamenti entro il 26 dicembre 2026, salvo esaurimento dei posti.';
+  const conditions = 'Prenotazioni e annullamenti entro il 29 dicembre 2026, salvo esaurimento dei posti.';
   const money = n => new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'}).format(n);
   const field = name => form.elements.namedItem(name);
   const button = form.querySelector('[type="submit"]');
@@ -68,7 +68,7 @@
     event.preventDefault();
     if (launching || launched) return;
     if (today() > DEADLINE) {
-      window.alert('Il termine per le richieste di Capodanno era il 26 dicembre 2026. Contatta il Ristorante.');
+      window.alert('Il termine per le richieste di Capodanno era il 29 dicembre 2026. Contatta il Ristorante.');
       return;
     }
     if (!form.reportValidity()) return;
