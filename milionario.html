@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Milionario per Capodanno · Controcorrente</title>
+<meta name="theme-color" content="#041625">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda8b;--line:#ffffff33;--mint:#79f1da;font-family:system-ui,sans-serif;color:#f6fbff;background:#03131f}
+body{margin:0;background:radial-gradient(ellipse at 50% 26%,#13526a66,transparent 58%),linear-gradient(165deg,#081729,#032531 60%,#030f1e);min-height:100svh}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header,main,footer{position:relative;width:min(94%,1660px);margin:auto}
+header,nav,.row,.tools{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header{justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line)}
+header a{color:white;text-decoration:none;letter-spacing:.14em;font-weight:650;font-size:.86rem}header a b{font: bold 1.65rem Georgia;color:var(--gold);vertical-align:middle}
+button,input{cursor:pointer;accent-color:var(--gold);font:inherit}input{width:85px}
+button{color:white;background:#0b3042;border:1px solid #ffffff44;padding:.72em 1.08em;border-radius:12px;font-weight:600;transition:.18s}
+button:hover:enabled,button:focus-visible{border-color:var(--gold);background-color:#19475b;outline:1px solid var(--gold)}
+nav button{font-size:.87rem;background:#061b29cc}button[aria-pressed=false],button:disabled:not(.option){opacity:.54}button:disabled{cursor:default}
+.primary,.primary:hover:enabled,.primary:focus-visible{background:linear-gradient(110deg,#ffdf94,#efb65c);color:#152334;border:0;box-shadow:0 6px 30px #ffc56529;font-weight:750;padding:.91em 1.75em}
+#home{text-align:center;min-height:calc(100svh - 155px);display:grid;place-content:center;justify-items:center;padding:4vh 0}
+#clock{width:clamp(115px,20vh,245px);filter:drop-shadow(0 0 15px #f4bb5550);animation:appear .8s}
+h1{font:normal clamp(3rem,8vw,9rem)/.99 Georgia,serif;letter-spacing:-.05em;margin:.2em 0}
+h1 i{display:block;color:var(--gold);font-size:.68em;letter-spacing:-.03em}
+.label{font-size:clamp(.75rem,1vw,1.1rem);letter-spacing:.15em;font-weight:700;color:var(--gold);text-transform:uppercase}
+p{line-height:1.55;margin:.8em 0;color:#d0e6ea}
+#home p{font-size:clamp(1rem,1.4vw,1.6rem);max-width:39em;margin:1.25em auto}
+#home button{font-size:clamp(1.05rem,1.45vw,1.6rem)}
+footer{text-align:center;font-size:.8rem;color:#a6c1cb;padding:1.25em 0}
+#board{display:grid;grid-template-columns:1fr minmax(205px,19%);align-items:center;gap:3vw;padding:2.4vh 0;min-height:calc(100svh - 150px);font-size:clamp(1rem,1.25vw,1.55rem)}
+.row{justify-content:space-between}
+strong{color:var(--gold)}
+#amount{font:normal 1.85em Georgia}
+h2{font-size:clamp(1.65rem,2.7vw,3.8rem);line-height:1.18;margin:.65em 0;letter-spacing:-.025em;text-wrap:balance}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:.7em;margin:1.4em 0}
+.option{display:flex;align-items:center;gap:.72em;text-align:left;font-size:1.17em;line-height:1.25;padding:.85em;background:linear-gradient(120deg,#103c50,#0a273c);min-height:3.75em}
+.option b{color:var(--gold);font-size:.85em;border:1px solid #ebc57577;border-radius:50%;min-width:2em;text-align:center;line-height:1.95}
+.option.chosen{background:#63451c;border-color:var(--gold)}
+.option.good{background:#086051;border-color:var(--mint)}
+.option.bad{background:#80283f;border-color:#ff98a2}
+.option.out{opacity:.33}
+.wait{animation:pulse .72s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 35px #ffc95e77,inset 0 0 30px #ffbd5377}}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+.tools button{font-size:.91em;border-radius:30px}
+#panel{margin-top:1em;border-top:1px solid var(--line);padding-top:1em;animation:appear .25s}
+#panel p{margin:0 0 .7em}
+#panel .row{justify-content:flex-start}
+#panel strong{font-size:1.15em}
+aside{background:#031321bb;border:1px solid #ffe8ae3b;border-radius:20px;padding:1em .72em;font-size:clamp(.91rem,min(1.2vw,2.15vh),1.6rem);font-variant-numeric:tabular-nums}
+aside div{display:flex;justify-content:space-between;padding:.29em .65em;color:#bbd2dc;border-radius:7px}
+aside .safe{color:var(--mint)}aside .now{color:#102334;background:var(--gold);font-weight:bold}
+aside small{display:block;text-align:center;margin-top:1em;color:var(--mint)}
+#poll{display:flex;gap:.45em;margin:.55em 0}
+#poll span{flex:1;background:linear-gradient(to right,#106563 var(--n),#123040 var(--n));text-align:center;border-radius:6px;padding:.45em 0}
+@media(max-width:850px){
+header{justify-content:center;gap:.45em;padding:.5em 0}nav{gap:.35rem}nav button{padding:.68em .7em}input{width:62px}
+#board{display:block;padding:1em 0}aside{margin-top:1.2em}#home{min-height:calc(100svh - 200px)}.tools{gap:.4em}.tools button{padding:.72em .8em}h2{font-size:clamp(1.32rem,4vw,1.85rem)}#amount{font-size:1.38em}.label{letter-spacing:.09em}
+}
+@media(max-width:590px){.answers{grid-template-columns:1fr;margin:.9em 0;gap:.46em}.option{min-height:3em;font-size:1.04em;padding:.52em .7em}.tools button{font-size:.84em}#panel{margin-top:.7em;padding-top:.7em}#panel button{padding:.75em 1em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body.wide header a,body.wide footer{display:none}
+body.playing #sky{opacity:.22}#home p{text-wrap:balance}@media(max-width:850px){body:not(.playing) #sky{mask-image:linear-gradient(black 32%,#0002 46%,#0002 81%,black)}nav{justify-content:center}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><a href="index.html"><b>≋</b> CONTROCORRENTE</a><nav>
+<button id="voice" aria-pressed="true">Voce</button><button id="music" aria-pressed="true">Musica</button>
+<input type="range" min="0" max="100" value="75" aria-label="Volume" id="vol">
+<button id="full">⛶ Schermo intero</button></nav></header>
+<main id="stage"></main>
+<footer>Controcorrente · Torino &nbsp; ✦ &nbsp; Quiz indipendente a scopo ricreativo. Premi virtuali senza valore in denaro.</footer>
+<script src="milionario-domande.js"></script>
+<script src="milionario.js"></script></html>
