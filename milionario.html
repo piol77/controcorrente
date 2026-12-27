@@ -61,13 +61,14 @@ header{justify-content:center;gap:.45em;padding:.5em 0}nav{gap:.35rem}nav button
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 body.wide header a,body.wide footer{display:none}
 body.playing #sky{opacity:.22}#home p{text-wrap:balance}@media(max-width:850px){body:not(.playing) #sky{mask-image:linear-gradient(black 32%,#0002 46%,#0002 81%,black)}nav{justify-content:center}}
+nav select{font:inherit;font-size:.87rem;max-width:min(210px,72vw);color:white;background:#061b29;border:1px solid #ffffff44;border-radius:12px;padding:.68em .7em;cursor:pointer}nav select:disabled{opacity:.54}nav select:focus-visible{outline:2px solid var(--gold)}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <header><a href="index.html"><b>≋</b> CONTROCORRENTE</a><nav>
-<button id="voice" aria-pressed="true">Voce</button><button id="music" aria-pressed="true">Musica</button>
+<button id="voice" aria-pressed="true">Voce</button><select id="voice-choice" aria-label="Scegli la voce del presentatore"><option value="">Presentatore: automatico</option></select><button id="music" aria-pressed="true">Musica</button>
 <input type="range" min="0" max="100" value="75" aria-label="Volume" id="vol">
 <button id="full">⛶ Schermo intero</button></nav></header>
 <main id="stage"></main>
 <footer>Controcorrente · Torino &nbsp; ✦ &nbsp; Quiz indipendente a scopo ricreativo. Premi virtuali senza valore in denaro.</footer>
 <script src="milionario-domande.js"></script>
-<script src="milionario.js"></script></html>
+<script src="milionario.js?v=20261227-presentatore"></script></html>
