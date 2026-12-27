@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10263a">
-<meta name="description" content="L’impiccato di Capodanno di Controcorrente. Indovina la parola, lettera dopo lettera, prima del lancio del razzo.">
+<meta name="description" content="L’impiccato di Capodanno di Controcorrente. Indovina la parola, lettera dopo lettera, prima che il disegno dell’impiccato sia completo.">
 <title>L’impiccato di Capodanno · Controcorrente</title>
 <link rel="icon" href="icons/Anchor.svg">
-<link rel="stylesheet" href="impiccato.css?v=1">
+<link rel="stylesheet" href="impiccato.css?v=20261228-classico">
 <script src="impiccato-parole.js?v=1" defer></script>
-<script src="impiccato.js?v=1" defer></script>
+<script src="impiccato.js?v=20261228-classico" defer></script>
 </head>
 <body>
 <header class="site-header frame">
@@ -18,10 +18,10 @@
 </header>
 <main class="frame">
  <h1>L’impiccato <em>di Capodanno</em></h1>
- <p class="intro">Indovina la parola prima che il razzo parta. Al sesto errore si accende la miccia!</p>
+ <p class="intro">Indovina la parola, lettera dopo lettera. Al sesto errore il disegno dell’impiccato è completo!</p>
  <div class="game">
   <div class="scene">
-   <canvas id="rocket" width="600" height="600" aria-hidden="true"></canvas>
+   <canvas id="hangman" width="600" height="600" aria-hidden="true"></canvas>
    <div class="fuel">
     <span id="attempts">6 tentativi rimasti</span>
     <div id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -41,6 +41,7 @@
    <p id="status" role="status" aria-atomic="true"></p>
    <div id="keyboard" aria-label="Scegli una lettera"></div>
    <div class="actions">
+    <button type="button" id="sound" aria-pressed="true" aria-label="Effetti sonori">🔊 Audio</button>
     <button type="button" id="hint" title="Svela una lettera al costo di un tentativo">Svela una lettera <span>−1 tentativo</span></button>
     <button type="button" id="next">Nuova parola <span aria-hidden="true">→</span></button>
    </div>

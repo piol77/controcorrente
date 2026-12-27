@@ -50,6 +50,8 @@ select { display: block; color: var(--ink); background: #fffaf0; border: 1px sol
 .key[aria-disabled=true]:not([aria-pressed=true]) { opacity: .56; }
 .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 20px; }
 .actions button { padding: .62rem .8rem; min-height: 44px; border-radius: 9px; font-weight: 760; }
+#sound { color: #1d4152; background: #e7f0e2; border: 1px solid #76968b; }
+#sound[aria-pressed=false] { background: transparent; opacity: .7; }
 #hint { color: #1d4152; border: 1px solid #a79881; background: transparent; }
 #hint span { display: block; font-size: .66rem; font-weight: 540; }
 #hint:disabled { opacity: .48; }
@@ -62,8 +64,8 @@ footer { padding: 18px 0 25px; }
   .back { font-size: .75rem; }
   .intro { font-size: .9rem; margin-bottom: 14px; }
   .game { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
-  .scene { height: 146px; }
-  canvas { height: 186px; width: 210px; align-self: center; margin-top: -26px; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .scene { height: 214px; }
+  canvas { height: 188px; width: 188px; align-self: center; margin-bottom: 26px; flex-shrink: 0; }
   .fuel { padding: 6px 0 8px; background: #10263ae6; font-size: .74rem; }
   #lights { margin-top: 4px; }
   .board { padding: 14px; }
