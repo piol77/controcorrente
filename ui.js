@@ -80,6 +80,14 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
     if (/\/capodanno\.html$/.test(window.location.pathname)) link.setAttribute('aria-current', 'page');
     nav.insertBefore(link, nav.querySelector('a[href="offerta.html"]') || nav.querySelector('.languages'));
   }
+  if(!nav.querySelector('a[href="milionario.html"]')){
+    const quiz=document.createElement('a');
+    quiz.href='milionario.html';
+    quiz.textContent='Il Milionario per Capodanno';
+    quiz.target='_blank';
+    quiz.rel='noopener';
+    nav.appendChild(quiz);
+  }
   var langs=nav.querySelector('.languages');
   [
     chat,
