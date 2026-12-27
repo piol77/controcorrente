@@ -80,20 +80,43 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
     if (/\/capodanno\.html$/.test(window.location.pathname)) link.setAttribute('aria-current', 'page');
     nav.insertBefore(link, nav.querySelector('a[href="offerta.html"]') || nav.querySelector('.languages'));
   }
-  if(!nav.querySelector('a[href="milionario.html"]')){
-    const quiz=document.createElement('a');
-    quiz.href='milionario.html';
-    quiz.textContent='Il Milionario per Capodanno';
-    quiz.target='_blank';
-    quiz.rel='noopener';
-    nav.appendChild(quiz);
-  }
   var langs=nav.querySelector('.languages');
   [
     chat,
     nav.querySelector('a[href="club.html"]'),
     nav.querySelector('a[href="radio-premi.html"]')
   ].forEach(function(link){if(link)nav.insertBefore(link,langs)});
+
+  const games=document.createElement('section');
+  games.id='giochi-capodanno';
+  games.setAttribute('aria-labelledby','giochi-capodanno-title');
+  Object.assign(games.style,{
+    flexBasis:'100%',gridColumn:'1 / -1',borderTop:'1px solid var(--line)',
+    marginTop:'12px',paddingTop:'12px'
+  });
+  const title=document.createElement('h2');
+  title.id='giochi-capodanno-title';
+  title.textContent='Giochi di Capodanno';
+  Object.assign(title.style,{fontSize:'1rem',margin:'0 0 6px',color:'var(--gold)'});
+  games.appendChild(title);
+  [
+    ['milionario.html','Il Milionario per Capodanno'],
+    ['impiccato.html','L’impiccato di Capodanno']
+  ].forEach(function(entry){
+    const link=nav.querySelector('a[href="'+entry[0]+'"]') || document.createElement('a');
+    link.href=entry[0];
+    link.textContent=entry[1];
+    if(entry[0]==='milionario.html'){
+      link.target='_blank';
+      link.rel='noopener';
+    }
+    Object.assign(link.style,{display:'block',width:'fit-content',paddingBlock:'9px'});
+    games.appendChild(link);
+  });
+  nav.appendChild(games);
+  if(location.hash==='#giochi-capodanno'){
+    requestAnimationFrame(function(){games.scrollIntoView({block:'nearest'})});
+  }
 })();
 
 // Opt-in notifiche condiviso da tutte le sezioni, anche nel frame della radio.
