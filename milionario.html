@@ -62,12 +62,17 @@ header{justify-content:center;gap:.45em;padding:.5em 0}nav{gap:.35rem}nav button
 body.wide header a,body.wide footer{display:none}
 body.playing #sky{opacity:.22}#home p{text-wrap:balance}@media(max-width:850px){body:not(.playing) #sky{mask-image:linear-gradient(black 32%,#0002 46%,#0002 81%,black)}nav{justify-content:center}}
 nav select{font:inherit;font-size:.87rem;max-width:min(210px,72vw);color:white;background:#061b29;border:1px solid #ffffff44;border-radius:12px;padding:.68em .7em;cursor:pointer}nav select:disabled{opacity:.54}nav select:focus-visible{outline:2px solid var(--gold)}
+/* Persistent return link: independent of the quiz stage and fullscreen fallback. */
+html{scroll-padding-top:80px}
+#return-site{position:sticky;top:.35rem;z-index:10;display:flex;align-items:center;justify-content:center;gap:.45em;width:min(94%,380px);min-height:54px;margin:.7rem auto;padding:.8em 1.15em;border:1px solid #ffda8b;border-radius:14px;background:#ffda8b;color:#152334;text-decoration:none;font-size:clamp(1.05rem,1.35vw,1.35rem);font-weight:800;box-shadow:0 6px 22px #0005;text-align:center}
+#return-site:hover,#return-site:focus-visible{background:#ffe9b7;outline:2px solid #fff;outline-offset:3px}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <header><a href="index.html"><b>≋</b> CONTROCORRENTE</a><nav>
 <button id="voice" aria-pressed="true">Voce</button><select id="voice-choice" aria-label="Scegli la voce del presentatore"><option value="qwen">Presentatore: Qwen</option></select><button id="music" aria-pressed="true">Musica</button>
 <input type="range" min="0" max="100" value="75" aria-label="Volume" id="vol">
 <button id="full">⛶ Schermo intero</button></nav></header>
+<a id="return-site" href="index.html"><span aria-hidden="true">←</span> Torna al sito</a>
 <main id="stage"></main>
 <footer>Controcorrente · Torino &nbsp; ✦ &nbsp; Quiz indipendente a scopo ricreativo. Premi virtuali senza valore in denaro.</footer>
 <script src="milionario-domande.js?v=20261227-qwen"></script>
