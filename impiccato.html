@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10263a">
+<meta name="description" content="L’impiccato di Capodanno di Controcorrente. Indovina la parola, lettera dopo lettera, prima del lancio del razzo.">
+<title>L’impiccato di Capodanno · Controcorrente</title>
+<link rel="icon" href="icons/Anchor.svg">
+<link rel="stylesheet" href="impiccato.css?v=1">
+<script src="impiccato-parole.js?v=1" defer></script>
+<script src="impiccato.js?v=1" defer></script>
+</head>
+<body>
+<header class="site-header frame">
+ <a class="brand" href="index.html">Controcorrente</a>
+ <a class="back" href="capodanno.html#giochi-capodanno">← Giochi di Capodanno</a>
+</header>
+<main class="frame">
+ <h1>L’impiccato <em>di Capodanno</em></h1>
+ <p class="intro">Indovina la parola prima che il razzo parta. Al sesto errore si accende la miccia!</p>
+ <div class="game">
+  <div class="scene">
+   <canvas id="rocket" width="600" height="600" aria-hidden="true"></canvas>
+   <div class="fuel">
+    <span id="attempts">6 tentativi rimasti</span>
+    <div id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+  </div>
+  <section class="board" aria-label="Partita dell’impiccato">
+   <div class="board-top">
+    <label for="category">Categoria
+     <select id="category"><option value="">Tutte le categorie</option></select>
+    </label>
+    <p id="score">Vittorie 0 · Serie 0</p>
+   </div>
+   <div class="puzzle">
+    <p id="topic"></p>
+    <div id="word"></div>
+   </div>
+   <p id="status" role="status" aria-atomic="true"></p>
+   <div id="keyboard" aria-label="Scegli una lettera"></div>
+   <div class="actions">
+    <button type="button" id="hint" title="Svela una lettera al costo di un tentativo">Svela una lettera <span>−1 tentativo</span></button>
+    <button type="button" id="next">Nuova parola <span aria-hidden="true">→</span></button>
+   </div>
+  </section>
+ </div>
+ <noscript>Attiva JavaScript per giocare.</noscript>
+</main>
+<footer class="frame"><a href="milionario.html">Gioca anche al Milionario per Capodanno →</a></footer>
+</body>
+</html>
