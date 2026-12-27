@@ -131,13 +131,13 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
 // Cena: manteniamo i vecchi collegamenti, compreso quello nella home.
 (() => {
   for(const a of document.querySelectorAll('nav#site-nav a[href="avvento.html"]')) {
-    a.textContent='Prenota tavolo cena';
+    a.textContent='Prenota posto cena';
     const dinner=a.closest('nav').querySelector('a[href^="cena.html"],a[href$="#foreign-dinner"]');
     if(dinner) dinner.after(a);
   }
   for(const a of document.querySelectorAll('.promo-news__card[href="avvento.html"]')){
     const h=a.querySelector('h2'), p=a.querySelector('p');
-    if(h)h.textContent='Prenota tavolo cena';
+    if(h)h.textContent='Prenota posto cena';
     if(p)p.textContent='Controlla i posti disponibili e prenota solo il tavolo. Scegli i piatti al ristorante.';
     if(a.parentElement?.classList.contains('promo-news'))a.parentElement.setAttribute('aria-label','Prenotazioni e novità');
   }
