@@ -6,55 +6,63 @@
 
   const LUNCH={
   "en": {
-    "Trofie al pesto di carote e mandorle con scaglie di parmigiano": [
-      "Trofie with carrot and almond pesto and Parmesan shavings",
-      "Carrot pesto coats the trofie, complemented by delicate almonds and Parmesan shavings."
+    "Trofie con crema di zucca, Taleggio e funghi": [
+      "Trofie with pumpkin cream, Taleggio and mushrooms",
+      "Trofie with pumpkin cream, Taleggio and mushrooms."
     ],
-    "Casarecce con melanzane e branzino (poco pomodoro)": [
-      "Casarecce with aubergine and sea bass (a little tomato)",
-      "Soft aubergine meets delicate sea bass, with a light touch of tomato."
+    "Fusilli con crema di broccoli, zucchine e orata": [
+      "Fusilli with broccoli cream, zucchini and sea bream",
+      "Fusilli with broccoli cream, zucchini and sea bream."
     ],
-    "Orecchiette con cavolfiore, salsiccia e curcuma": [
-      "Orecchiette with cauliflower, sausage and turmeric",
-      "Cauliflower and sausage combine with orecchiette, with turmeric adding colour and a gently spiced note."
+    "Spaghetti di soia con verdure, pollo e gamberetti*": [
+      "Soy vermicelli with vegetables, chicken and shrimp*",
+      "Soy vermicelli with vegetables, chicken and shrimp*."
     ],
-    "Straccetti di pollo con melanzane e riso bianco": [
-      "Chicken strips with aubergine and white rice",
-      "Chicken strips and soft aubergine, accompanied by simple white rice."
+    "Tagliatelle con gamberoni*, aglio, olio e peperoncino": [
+      "Tagliatelle with king prawns*, garlic, oil and chili",
+      "Tagliatelle with king prawns*, garlic, oil and chili."
     ],
-    "Filetti di maiale con funghi champignon e patate al forno": [
-      "Pork fillets with button mushrooms and roast potatoes",
-      "Delicate pork fillets served with button mushrooms and oven-roasted potatoes."
+    "Milanese di pollo con verza viola cruda e aceto balsamico": [
+      "Breaded chicken cutlet with raw purple cabbage and balsamic vinegar",
+      "Breaded chicken cutlet with raw purple cabbage and balsamic vinegar."
     ],
-    "Piatto misto": [
-      "Mixed plate",
-      "Chicken drumsticks, vegetable crêpe with carrots, eggs with tuna sauce, bruschetta with peppers, sausage and Parmesan, and 2 oriental meat dumplings. Advance booking only."
+    "Filetti di orata all’arancia e pepe rosa, con finocchio crudo e aceto balsamico": [
+      "Sea bream fillets with orange, pink pepper, raw fennel and balsamic vinegar",
+      "Sea bream fillets with orange, pink pepper, raw fennel and balsamic vinegar."
+    ],
+    "Filetti di maiale ai funghi e Taleggio, con patate al prezzemolo": [
+      "Pork fillets with mushrooms and Taleggio, served with parsley potatoes",
+      "Pork fillets with mushrooms and Taleggio, served with parsley potatoes."
     ]
   },
   "zh": {
-    "Trofie al pesto di carote e mandorle con scaglie di parmigiano": [
-      "胡萝卜杏仁青酱扭面配帕尔马干酪薄片",
-      "胡萝卜酱包裹扭面，搭配杏仁的清香与帕尔马干酪薄片。"
+    "Trofie con crema di zucca, Taleggio e funghi": [
+      "南瓜奶油塔莱焦奶酪蘑菇扭面",
+      "南瓜奶油塔莱焦奶酪蘑菇扭面。"
     ],
-    "Casarecce con melanzane e branzino (poco pomodoro)": [
-      "茄子海鲈鱼卷曲面（少量番茄）",
-      "柔软的茄子搭配鲜嫩海鲈鱼，以少量番茄提味。"
+    "Fusilli con crema di broccoli, zucchine e orata": [
+      "西兰花泥西葫芦海鲷螺旋面",
+      "西兰花泥西葫芦海鲷螺旋面。"
     ],
-    "Orecchiette con cavolfiore, salsiccia e curcuma": [
-      "花椰菜香肠姜黄猫耳朵面",
-      "花椰菜与香肠搭配猫耳朵面，姜黄增添金黄色泽和香料风味。"
+    "Spaghetti di soia con verdure, pollo e gamberetti*": [
+      "蔬菜鸡肉虾仁*粉丝",
+      "蔬菜鸡肉虾仁*粉丝。"
     ],
-    "Straccetti di pollo con melanzane e riso bianco": [
-      "茄子鸡肉条配白米饭",
-      "鸡肉条搭配柔软茄子，以清淡白米饭相伴。"
+    "Tagliatelle con gamberoni*, aglio, olio e peperoncino": [
+      "大虾*蒜油辣椒宽面",
+      "大虾*蒜油辣椒宽面。"
     ],
-    "Filetti di maiale con funghi champignon e patate al forno": [
-      "白蘑菇猪里脊配烤土豆",
-      "鲜嫩猪里脊搭配白蘑菇和烤土豆。"
+    "Milanese di pollo con verza viola cruda e aceto balsamico": [
+      "炸鸡排配紫甘蓝和香醋",
+      "炸鸡排配紫甘蓝和香醋。"
     ],
-    "Piatto misto": [
-      "综合拼盘",
-      "鸡小腿、胡萝卜蔬菜可丽饼、金枪鱼酱鸡蛋、甜椒香肠帕尔马干酪烤面包及2只东方肉饺。仅接受提前预订。"
+    "Filetti di orata all’arancia e pepe rosa, con finocchio crudo e aceto balsamico": [
+      "香橙粉红胡椒海鲷鱼片配生茴香和香醋",
+      "香橙粉红胡椒海鲷鱼片配生茴香和香醋。"
+    ],
+    "Filetti di maiale ai funghi e Taleggio, con patate al prezzemolo": [
+      "蘑菇塔莱焦奶酪猪里脊配欧芹土豆",
+      "蘑菇塔莱焦奶酪猪里脊配欧芹土豆。"
     ]
   }
 };
@@ -161,6 +169,7 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
 
 
 
