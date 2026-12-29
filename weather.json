@@ -4,28 +4,9 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-28T20:57:35+00:00",
-  "provider_updated_at": "2026-12-28T19:17:35+00:00",
+  "fetched_at": "2026-12-29T12:53:49+00:00",
+  "provider_updated_at": "2026-12-29T11:28:19+00:00",
   "days": [
-    {
-      "date": "2026-12-28",
-      "lunch": {
-        "condition": "Sereno",
-        "icon": "☀",
-        "min_c": 6,
-        "max_c": 8,
-        "precipitation_mm": 0.0,
-        "forecast_at": "2026-12-28T10:01:30+00:00"
-      },
-      "dinner": {
-        "condition": "Sereno",
-        "icon": "☾",
-        "min_c": 1,
-        "max_c": 2,
-        "precipitation_mm": 0.0,
-        "forecast_at": "2026-12-28T10:01:30+00:00"
-      }
-    },
     {
       "date": "2026-12-29",
       "lunch": {
@@ -33,13 +14,14 @@
         "icon": "☀",
         "min_c": 6,
         "max_c": 8,
-        "precipitation_mm": 0.0
+        "precipitation_mm": 0.0,
+        "forecast_at": "2026-12-28T20:57:35+00:00"
       },
       "dinner": {
         "condition": "Nebbia",
         "icon": "🌫",
-        "min_c": 1,
-        "max_c": 3,
+        "min_c": 0,
+        "max_c": 2,
         "precipitation_mm": 0.0
       }
     },
@@ -57,7 +39,24 @@
         "icon": "🌧",
         "min_c": 2,
         "max_c": 2,
-        "precipitation_mm": 0.3
+        "precipitation_mm": 0.1
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "lunch": {
+        "condition": "Nebbia",
+        "icon": "🌫",
+        "min_c": 4,
+        "max_c": 6,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Nebbia",
+        "icon": "🌫",
+        "min_c": 1,
+        "max_c": 3,
+        "precipitation_mm": 0.0
       }
     }
   ]
