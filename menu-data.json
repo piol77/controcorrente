@@ -56,61 +56,6 @@
         }
       },
       {
-        "name": "Vitello tonnato",
-        "price": 12,
-        "description": "Fettine di vitello con salsa tonnata, uova e acciughe.",
-        "allergens": [
-          3,
-          4
-        ],
-        "icon": "Fish",
-        "orderCourse": "Antipasto",
-        "dishPhoto": "cena-assets/20261204-vitello-tonnato.webp",
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-12-04",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
-        },
-        "translations": {
-          "en": {
-            "name": "Vitello tonnato",
-            "description": "Thin slices of veal with tuna sauce, eggs and anchovies."
-          },
-          "zh": {
-            "name": "金枪鱼酱小牛肉",
-            "description": "薄切小牛肉佐金枪鱼酱、鸡蛋和凤尾鱼。"
-          }
-        }
-      },
-      {
-        "name": "Funghi champignon fritti",
-        "price": 10,
-        "description": "Champignon dorati e croccanti, serviti con una fettina di limone.",
-        "allergens": [
-          1,
-          3
-        ],
-        "icon": "Leaf",
-        "dishPhoto": "cena-assets/champignon-fritti-limone-20261120.webp",
-        "translations": {
-          "en": {
-            "name": "Fried button mushrooms",
-            "description": "Golden, crisp fried button mushrooms served with a slice of lemon."
-          },
-          "zh": {
-            "name": "香炸白蘑菇",
-            "description": "金黄酥脆的炸白蘑菇，配一片柠檬。"
-          }
-        },
-        "photoSource": {
-          "type": "AI-edited illustrative image",
-          "date": "2026-11-20",
-          "tool": "image_gen",
-          "note": "Existing illustrative photograph edited to show a more generous portion on absorbent paper with a lemon slice."
-        }
-      },
-      {
         "name": "Peperoni alla monferrina",
         "price": 8,
         "description": "Peperoni arrostiti con acciuga.",
@@ -138,9 +83,9 @@
         }
       },
       {
-        "name": "Cozze di Sardegna alla marinara (poco pomodoro)",
+        "name": "Cozze alla marinara (poco pomodoro)",
         "price": 10,
-        "description": "Cozze di Sardegna alla marinara, con poco pomodoro.",
+        "description": "Cozze alla marinara, con poco pomodoro.",
         "allergens": [
           14
         ],
@@ -149,12 +94,33 @@
         "dishPhoto": "cena-assets/20261127-cozze-sardegna-marinara.webp",
         "translations": {
           "en": {
-            "name": "Sardinian mussels marinara (a little tomato)",
-            "description": "Sardinian mussels marinara with a little tomato."
+            "name": "Mussels marinara (a little tomato)",
+            "description": "Mussels marinara with a little tomato."
           },
           "zh": {
-            "name": "撒丁岛海虹（少量番茄）",
-            "description": "撒丁岛海虹，意式烹制，加入少量番茄。"
+            "name": "意式海虹（少量番茄）",
+            "description": "意式烹制海虹，加入少量番茄。"
+          }
+        }
+      },
+      {
+        "name": "Carne cruda con limone e grana (160 g)",
+        "price": 10,
+        "description": "Carne cruda con limone e scaglie di grana (160 g).",
+        "allergens": [
+          7
+        ],
+        "icon": "Milk",
+        "orderCourse": "Antipasto",
+        "dishPhoto": "cena-assets/20261223-carne-cruda-torretta.webp",
+        "translations": {
+          "en": {
+            "name": "Raw beef with lemon and Grana cheese (160 g)",
+            "description": "Raw beef with lemon and Grana cheese shavings (160 g)."
+          },
+          "zh": {
+            "name": "柠檬格拉纳奶酪生牛肉（160克）",
+            "description": "生牛肉配柠檬和格拉纳奶酪薄片（160克）。"
           }
         }
       }
@@ -201,34 +167,6 @@
           "resolution": "1536 × 1024 px",
           "format": "WebP",
           "note": "Tagliatelle, carciofi e orata su piatto avorio e fondo blu. Immagine illustrativa, non fotografia del piatto servito."
-        }
-      },
-      {
-        "name": "Spaghetti di soia con verdure, gamberetti* e pollo",
-        "price": 10,
-        "description": "Spaghetti di soia con zucchine, verza e carote, arricchiti da gamberetti* e bocconcini di pollo.",
-        "allergens": [
-          2,
-          6
-        ],
-        "icon": "Shrimp",
-        "orderCourse": "Primo",
-        "dishPhoto": "pranzo-assets/20261209-spaghetti-soia.webp",
-        "translations": {
-          "en": {
-            "name": "Soy vermicelli with vegetables, shrimp* and chicken",
-            "description": "Soy vermicelli with zucchini, savoy cabbage and carrots, shrimp* and bite-sized chicken pieces."
-          },
-          "zh": {
-            "name": "蔬菜虾仁*鸡肉粉丝",
-            "description": "粉丝搭配西葫芦、皱叶甘蓝、胡萝卜、虾仁*和鸡肉块。"
-          }
-        },
-        "photoSource": {
-          "type": "AI-generated illustrative food image",
-          "date": "2026-12-09",
-          "tool": "image_gen",
-          "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante. Riferimenti web esaminati non fedeli a ingredienti o presentazione; generata immagine specifica."
         }
       },
       {
@@ -282,6 +220,34 @@
             "name": "墨鱼汁扁意面",
             "description": "扁意面拌以墨鱼汁，鲜香浓郁。"
           }
+        }
+      },
+      {
+        "name": "Trofie con crema di zucca, Taleggio e funghi",
+        "price": 12,
+        "description": "Trofie con crema di zucca, Taleggio e funghi.",
+        "allergens": [
+          1,
+          7
+        ],
+        "icon": "Wheat",
+        "orderCourse": "Primo",
+        "dishPhoto": "cena-assets/20261229-trofie-zucca-taleggio-funghi.webp",
+        "translations": {
+          "en": {
+            "name": "Trofie with pumpkin cream, Taleggio and mushrooms",
+            "description": "Trofie with pumpkin cream, Taleggio and mushrooms."
+          },
+          "zh": {
+            "name": "南瓜奶油塔莱焦奶酪蘑菇扭面",
+            "description": "南瓜奶油塔莱焦奶酪蘑菇扭面。"
+          }
+        },
+        "photoSource": {
+          "type": "AI-generated illustrative food image",
+          "date": "2026-12-29",
+          "tool": "image_gen",
+          "note": "Immagine illustrativa coordinata alle foto approvate del menù: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       }
     ],
@@ -418,35 +384,35 @@
         }
       },
       {
-        "name": "Filetti di maiale al gorgonzola con patate al forno",
-        "price": 13,
-        "description": "Filetti di maiale con salsa al gorgonzola e patate al forno.",
+        "name": "Filetti di maiale con Taleggio e funghi, con patate al forno",
+        "price": 14,
+        "description": "Filetti di maiale con salsa al Taleggio e funghi, accompagnati da patate al forno.",
         "allergens": [
           7
         ],
-        "icon": "Utensils",
+        "icon": "Milk",
         "orderCourse": "Secondo",
-        "dishPhoto": "cena-assets/20261210-maiale-gorgonzola-patate.webp",
+        "dishPhoto": "cena-assets/20261229-maiale-taleggio-funghi-patate.webp",
         "translations": {
           "en": {
-            "name": "Pork fillets with Gorgonzola and roasted potatoes",
-            "description": "Pork fillets with Gorgonzola sauce and oven-roasted potatoes."
+            "name": "Pork fillets with Taleggio, mushrooms and roasted potatoes",
+            "description": "Pork fillets with Taleggio sauce and mushrooms, served with oven-roasted potatoes."
           },
           "zh": {
-            "name": "戈贡佐拉奶酪猪里脊配烤土豆",
-            "description": "猪里脊配戈贡佐拉奶酪酱和烤土豆。"
+            "name": "塔莱焦奶酪蘑菇猪里脊配烤土豆",
+            "description": "猪里脊搭配塔莱焦奶酪酱和蘑菇，配烤土豆。"
           }
         },
         "photoSource": {
           "type": "AI-generated illustrative food image",
-          "date": "2026-12-10",
+          "date": "2026-12-29",
           "tool": "image_gen",
-          "note": "Filetti di maiale al gorgonzola del pranzo con patate al forno in luogo dei broccoli. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+          "note": "Immagine illustrativa coordinata alle foto approvate del menù: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
         }
       },
       {
         "name": "Branzino alla griglia con patate al forno",
-        "price": 14,
+        "price": 15,
         "description": "Branzino alla griglia, accompagnato da patate dorate al forno.",
         "allergens": [
           4
@@ -672,62 +638,76 @@
   ],
   "offers": [
     {
-      "name": "Spaghetti con salsiccia e zafferano",
-      "price": 10,
-      "description": "Spaghetti con salsiccia e zafferano.",
+      "name": "Ravioli orientali di carne (5 pezzi)",
+      "price": 6,
+      "description": "Cinque ravioli fatti in casa, con ripieno di carne.",
       "allergens": [
         1
       ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "offerta-assets/20261210-spaghetti-salsiccia-zafferano.webp",
-      "photoLayout": "side",
+      "icon": "Wheat",
+      "orderCourse": "Antipasto",
+      "dishPhoto": "offerta-assets/ravioli.webp",
       "translations": {
         "en": {
-          "name": "Spaghetti with sausage and saffron",
-          "description": "Spaghetti with sausage and saffron."
+          "name": "Homemade Asian meat dumplings (5 pieces)",
+          "description": "Five homemade dumplings filled with meat."
         },
         "zh": {
-          "name": "香肠藏红花意大利面",
-          "description": "意大利面搭配香肠和藏红花。"
+          "name": "自制肉馅饺子（5个）",
+          "description": "五个自制肉馅饺子。"
         }
       },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-10",
-        "tool": "image_gen",
-        "note": "Spaghetti con salsiccia e zafferano, senza guarnizioni aggiunte. Piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
+      "photoLayout": "side"
+    },
+    {
+      "name": "Fusilli con crema di broccoli, pomodori secchi e scaglie di Parmigiano",
+      "price": 10,
+      "description": "Fusilli con crema di broccoli, pomodori secchi e Parmigiano, finiti con scaglie di Parmigiano.",
+      "allergens": [
+        1,
+        7
+      ],
+      "icon": "Wheat",
+      "orderCourse": "Primo",
+      "dishPhoto": "offerta-assets/20261218-fusilli-broccoli.webp",
+      "translations": {
+        "en": {
+          "name": "Fusilli with broccoli cream, sun-dried tomatoes and Parmesan shavings",
+          "description": "Fusilli with broccoli cream, sun-dried tomatoes and Parmesan, finished with Parmesan shavings."
+        },
+        "zh": {
+          "name": "西兰花泥风干番茄帕玛森奶酪螺旋面",
+          "description": "螺旋面搭配西兰花泥、风干番茄及帕玛森奶酪薄片。"
+        }
       }
     },
     {
-      "name": "Piatto misto con edamame, ravioli, riso cantonese e crêpe di verdure",
-      "price": 12,
-      "description": "Edamame lessati in acqua salata, 2 ravioli di carne, 2 ravioli di gamberetti*, riso cantonese e una crêpe di verza e carote.",
+      "name": "Gnocchi di patate con gorgonzola, barbabietola e noci",
+      "price": 10,
+      "description": "Gnocchi di patate con crema di barbabietola e gorgonzola, guarniti con noci.",
       "allergens": [
         1,
-        2,
-        3,
-        6
+        7,
+        8
       ],
-      "icon": "Shrimp",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261210-misto.webp",
-      "photoLayout": "side",
+      "icon": "Wheat",
+      "orderCourse": "Primo",
+      "dishPhoto": "offerta-assets/20261229-gnocchi-barbabietola-gorgonzola-noci.webp",
       "translations": {
         "en": {
-          "name": "Mixed plate with edamame, dumplings, Cantonese rice and vegetable crêpe",
-          "description": "Boiled salted edamame, 2 meat dumplings, 2 shrimp* dumplings, Cantonese fried rice and a cabbage and carrot crêpe."
+          "name": "Potato gnocchi with Gorgonzola, beetroot and walnuts",
+          "description": "Potato gnocchi with beetroot and Gorgonzola cream, topped with walnuts."
         },
         "zh": {
-          "name": "毛豆饺子广东炒饭及蔬菜薄饼拼盘",
-          "description": "盐水毛豆、2只肉饺、2只虾仁*饺、广东炒饭，以及卷心菜胡萝卜薄饼。"
+          "name": "甜菜根戈尔贡佐拉奶酪核桃土豆团子",
+          "description": "土豆团子搭配甜菜根和戈尔贡佐拉奶酪酱，撒上核桃。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-10",
+        "date": "2026-12-29",
         "tool": "image_gen",
-        "note": "Piatto avorio, fondo blu scuro e luce calda; immagine illustrativa, non fotografia del ristorante."
+        "note": "Immagine illustrativa coordinata alle foto approvate del menù: piatto avorio, fondo blu scuro e luce calda; non è una fotografia del ristorante."
       }
     }
   ],
