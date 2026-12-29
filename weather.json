@@ -4,8 +4,8 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-29T12:53:49+00:00",
-  "provider_updated_at": "2026-12-29T11:28:19+00:00",
+  "fetched_at": "2026-12-29T20:53:45+00:00",
+  "provider_updated_at": "2026-12-29T19:16:58+00:00",
   "days": [
     {
       "date": "2026-12-29",
@@ -22,7 +22,8 @@
         "icon": "🌫",
         "min_c": 0,
         "max_c": 2,
-        "precipitation_mm": 0.0
+        "precipitation_mm": 0.0,
+        "forecast_at": "2026-12-29T12:53:49+00:00"
       }
     },
     {
@@ -35,11 +36,11 @@
         "precipitation_mm": 0.0
       },
       "dinner": {
-        "condition": "Pioggia debole",
-        "icon": "🌧",
+        "condition": "Nebbia",
+        "icon": "🌫",
         "min_c": 2,
-        "max_c": 2,
-        "precipitation_mm": 0.1
+        "max_c": 3,
+        "precipitation_mm": 0.0
       }
     },
     {
@@ -55,7 +56,7 @@
         "condition": "Nebbia",
         "icon": "🌫",
         "min_c": 1,
-        "max_c": 3,
+        "max_c": 2,
         "precipitation_mm": 0.0
       }
     }
