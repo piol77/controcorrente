@@ -430,6 +430,31 @@
             "description": "烤海鲈鱼搭配金黄香酥的烤土豆。"
           }
         }
+      },
+      {
+        "name": "Galletto ripieno di frutta, salsiccia e castagne con patate al forno",
+        "price": 14,
+        "description": "Galletto ripieno di pera, mela, prugna, salsiccia e castagne, servito con patate al forno. Per gli allergeni del ripieno, chiedere al personale.",
+        "allergens": [],
+        "icon": "Utensils",
+        "orderCourse": "Secondo",
+        "dishPhoto": "cena-assets/20261222-galletto-affettato.webp",
+        "translations": {
+          "en": {
+            "name": "Spring chicken stuffed with fruit, sausage and chestnuts, with roasted potatoes",
+            "description": "Spring chicken stuffed with pear, apple, plum, sausage and chestnuts, served with roasted potatoes. Please ask staff about allergens in the stuffing."
+          },
+          "zh": {
+            "name": "水果香肠栗子馅烤小鸡配烤土豆",
+            "description": "小鸡内馅为梨、苹果、李子、香肠和栗子，搭配烤土豆。馅料中的过敏原请咨询工作人员。"
+          }
+        },
+        "photoSource": {
+          "type": "Existing AI-generated illustrative food image",
+          "date": "2026-12-22",
+          "tool": "reused existing asset",
+          "note": "Immagine illustrativa già approvata: galletto ripieno affettato, patate al forno, piatto avorio e fondo blu scuro."
+        }
       }
     ]
   },
