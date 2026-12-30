@@ -24,6 +24,13 @@
         "cena"
       ],
       "avvisoDal": "2026-12-26"
+    },
+    {
+      "giorno": "2026-12-31",
+      "servizi": [
+        "pranzo"
+      ],
+      "avvisoDal": "2026-12-30"
     }
   ]
 }
