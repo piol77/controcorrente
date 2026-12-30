@@ -1,6 +1,6 @@
 {
-  "lunchUpdatedAt": "2026-12-29",
-  "lunchDateLabel": "Martedì 29 dicembre 2026",
+  "lunchUpdatedAt": "2026-12-30",
+  "lunchDateLabel": "Mercoledì 30 dicembre 2026",
   "dinner": {
     "antipasti": [
       {
@@ -435,204 +435,203 @@
   },
   "lunch": [
     {
-      "name": "Trofie con crema di zucca, Taleggio e funghi",
+      "name": "Trofie con crema di verdure miste e scaglie di Parmigiano",
       "price": 10,
-      "description": "Trofie con crema di zucca, Taleggio e funghi.",
+      "description": "Crema di piselli, carote, broccoli, patate e zucchine, con scaglie di Parmigiano.",
       "allergens": [
         1,
         7
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-0.webp",
+      "dishPhoto": "pranzo-assets/20261230-trofie-crema-verdure-parmigiano.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Trofie with pumpkin cream, Taleggio and mushrooms",
-          "description": "Trofie with pumpkin cream, Taleggio and mushrooms."
+          "name": "Trofie with mixed vegetable cream and Parmesan shavings",
+          "description": "Cream of peas, carrots, broccoli, potatoes and courgettes, finished with Parmesan shavings."
         },
         "zh": {
-          "name": "南瓜奶油塔莱焦奶酪蘑菇扭面",
-          "description": "南瓜奶油塔莱焦奶酪蘑菇扭面。"
+          "name": "杂蔬奶油酱扭面配帕尔马干酪薄片",
+          "description": "豌豆、胡萝卜、西兰花、土豆和西葫芦制成的蔬菜泥，配帕尔马干酪薄片。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
       }
     },
     {
-      "name": "Fusilli con crema di broccoli, zucchine e orata",
+      "name": "Paccheri al sugo di orata con olive, leggermente piccanti",
       "price": 12,
-      "description": "Fusilli con crema di broccoli, zucchine e orata.",
+      "description": "Paccheri al sugo di orata con olive e una delicata nota piccante.",
       "allergens": [
         1,
         4
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-1.webp",
+      "dishPhoto": "pranzo-assets/20261218-paccheri.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Fusilli with broccoli cream, zucchini and sea bream",
-          "description": "Fusilli with broccoli cream, zucchini and sea bream."
+          "name": "Paccheri with sea bream and olives, mildly spicy",
+          "description": "Paccheri in a sea bream and olive sauce with a mild spicy kick."
         },
         "zh": {
-          "name": "西兰花泥西葫芦海鲷螺旋面",
-          "description": "西兰花泥西葫芦海鲷螺旋面。"
+          "name": "微辣海鲷橄榄粗管意面",
+          "description": "粗管意面配海鲷鱼和橄榄酱汁，略带辣味。"
         }
       },
       "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
-        "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
+        "type": "Existing coordinated illustrative food image",
+        "date": "2026-12-30",
+        "tool": "reused existing asset",
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
       }
     },
     {
-      "name": "Spaghetti di soia con verdure, pollo e gamberetti*",
+      "name": "Penne con zucchine, panna e salsiccia",
       "price": 10,
-      "description": "Spaghetti di soia con verdure, pollo e gamberetti*.",
+      "description": "Penne con zucchine, panna e salsiccia.",
       "allergens": [
+        1,
+        7
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Primo",
+      "dishPhoto": "pranzo-assets/penne-zucchine-salsiccia-panna.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Penne with courgettes, cream and sausage",
+          "description": "Penne with courgettes, cream and sausage."
+        },
+        "zh": {
+          "name": "西葫芦奶油香肠斜管面",
+          "description": "斜管意面配西葫芦、奶油和香肠。"
+        }
+      },
+      "photoSource": {
+        "type": "Existing coordinated illustrative food image",
+        "date": "2026-12-30",
+        "tool": "reused existing asset",
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Udon con verdure miste, pollo e gamberetti*",
+      "price": 10,
+      "description": "Udon con verdure miste, pollo e gamberetti*.",
+      "allergens": [
+        1,
         2
       ],
       "icon": "Utensils",
       "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-2.webp",
+      "dishPhoto": "pranzo-assets/20261126-udon-gamberetti-pollo-verdure.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Soy vermicelli with vegetables, chicken and shrimp*",
-          "description": "Soy vermicelli with vegetables, chicken and shrimp*."
+          "name": "Udon with mixed vegetables, chicken and shrimp*",
+          "description": "Udon noodles with mixed vegetables, chicken and shrimp*."
         },
         "zh": {
-          "name": "蔬菜鸡肉虾仁*粉丝",
-          "description": "蔬菜鸡肉虾仁*粉丝。"
+          "name": "杂蔬鸡肉虾仁*乌冬面",
+          "description": "乌冬面配杂蔬、鸡肉和虾仁*。"
         }
       },
       "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
-        "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
+        "type": "Existing coordinated illustrative food image",
+        "date": "2026-12-30",
+        "tool": "reused existing asset",
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
       }
     },
     {
-      "name": "Tagliatelle con gamberoni*, aglio, olio e peperoncino",
+      "name": "Insalata di finocchi, arance, avocado e salmone fresco all’aceto balsamico",
       "price": 12,
-      "description": "Tagliatelle con gamberoni*, aglio, olio e peperoncino.",
-      "allergens": [
-        1,
-        2,
-        3
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Primo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-3.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Tagliatelle with king prawns*, garlic, oil and chili",
-          "description": "Tagliatelle with king prawns*, garlic, oil and chili."
-        },
-        "zh": {
-          "name": "大虾*蒜油辣椒宽面",
-          "description": "大虾*蒜油辣椒宽面。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
-        "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Milanese di pollo con verza viola cruda e aceto balsamico",
-      "price": 10,
-      "description": "Milanese di pollo con verza viola cruda e aceto balsamico.",
-      "allergens": [
-        1,
-        3
-      ],
-      "icon": "Utensils",
-      "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-4.webp",
-      "photoLayout": "thumbnail",
-      "translations": {
-        "en": {
-          "name": "Breaded chicken cutlet with raw purple cabbage and balsamic vinegar",
-          "description": "Breaded chicken cutlet with raw purple cabbage and balsamic vinegar."
-        },
-        "zh": {
-          "name": "炸鸡排配紫甘蓝和香醋",
-          "description": "炸鸡排配紫甘蓝和香醋。"
-        }
-      },
-      "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
-        "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
-      }
-    },
-    {
-      "name": "Filetti di orata all’arancia e pepe rosa, con finocchio crudo e aceto balsamico",
-      "price": 12,
-      "description": "Filetti di orata all’arancia e pepe rosa, con finocchio crudo e aceto balsamico.",
+      "description": "Finocchi, arance, avocado e bocconcini di salmone fresco, con aceto balsamico.",
       "allergens": [
         4
       ],
       "icon": "Utensils",
       "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-5.webp",
+      "dishPhoto": "pranzo-assets/20261126-insalatona-finocchi-arancia-bocconcini-salmone-fresco-avocado.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Sea bream fillets with orange, pink pepper, raw fennel and balsamic vinegar",
-          "description": "Sea bream fillets with orange, pink pepper, raw fennel and balsamic vinegar."
+          "name": "Fennel, orange, avocado and fresh salmon salad with balsamic vinegar",
+          "description": "Fennel, oranges, avocado and fresh salmon bites with balsamic vinegar."
         },
         "zh": {
-          "name": "香橙粉红胡椒海鲷鱼片配生茴香和香醋",
-          "description": "香橙粉红胡椒海鲷鱼片配生茴香和香醋。"
+          "name": "茴香橙子牛油果鲜三文鱼沙拉配意大利黑醋",
+          "description": "茴香、橙子、牛油果和鲜三文鱼块，佐意大利黑醋。"
         }
       },
       "photoSource": {
-        "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
-        "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
+        "type": "Existing coordinated illustrative food image",
+        "date": "2026-12-30",
+        "tool": "reused existing asset",
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
       }
     },
     {
-      "name": "Filetti di maiale ai funghi e Taleggio, con patate al prezzemolo",
+      "name": "Salmone alla griglia con verdure miste",
       "price": 12,
-      "description": "Filetti di maiale ai funghi e Taleggio, con patate al prezzemolo.",
+      "description": "Trancio di salmone alla griglia, accompagnato da verdure miste.",
+      "allergens": [
+        4
+      ],
+      "icon": "Utensils",
+      "orderCourse": "Secondo",
+      "dishPhoto": "pranzo-assets/20261120-salmone.webp",
+      "photoLayout": "thumbnail",
+      "translations": {
+        "en": {
+          "name": "Grilled salmon with mixed vegetables",
+          "description": "Grilled salmon served with mixed vegetables."
+        },
+        "zh": {
+          "name": "烤三文鱼配杂蔬",
+          "description": "烤三文鱼搭配杂蔬。"
+        }
+      },
+      "photoSource": {
+        "type": "Existing coordinated illustrative food image",
+        "date": "2026-12-30",
+        "tool": "reused existing asset",
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
+      }
+    },
+    {
+      "name": "Petti di pollo con zucca e gorgonzola, con patate al prezzemolo",
+      "price": 10,
+      "description": "Petti di pollo con zucca e gorgonzola, accompagnati da patate al prezzemolo.",
       "allergens": [
         7
       ],
       "icon": "Utensils",
       "orderCourse": "Secondo",
-      "dishPhoto": "pranzo-assets/20261229-piatto-6.webp",
+      "dishPhoto": "pranzo-assets/20261230-pollo-zucca-gorgonzola-patate-prezzemolo.webp",
       "photoLayout": "thumbnail",
       "translations": {
         "en": {
-          "name": "Pork fillets with mushrooms and Taleggio, served with parsley potatoes",
-          "description": "Pork fillets with mushrooms and Taleggio, served with parsley potatoes."
+          "name": "Chicken breasts with pumpkin and Gorgonzola, served with parsley potatoes",
+          "description": "Chicken breasts with pumpkin and Gorgonzola, accompanied by parsley potatoes."
         },
         "zh": {
-          "name": "蘑菇塔莱焦奶酪猪里脊配欧芹土豆",
-          "description": "蘑菇塔莱焦奶酪猪里脊配欧芹土豆。"
+          "name": "南瓜戈贡佐拉蓝纹奶酪鸡胸肉配欧芹土豆",
+          "description": "鸡胸肉搭配南瓜和戈贡佐拉蓝纹奶酪，配欧芹土豆。"
         }
       },
       "photoSource": {
         "type": "AI-generated illustrative food image",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "tool": "image_gen",
-        "note": "Illustrazione su piatto avorio, fondo blu scuro e luce uniforme. Non è una fotografia del ristorante."
+        "note": "Immagine illustrativa coordinata: piatto avorio, fondo blu scuro e luce uniforme; non è una fotografia del ristorante."
       }
     }
   ],

@@ -6,63 +6,63 @@
 
   const LUNCH={
   "en": {
-    "Trofie con crema di zucca, Taleggio e funghi": [
-      "Trofie with pumpkin cream, Taleggio and mushrooms",
-      "Trofie with pumpkin cream, Taleggio and mushrooms."
+    "Trofie con crema di verdure miste e scaglie di Parmigiano": [
+      "Trofie with mixed vegetable cream and Parmesan shavings",
+      "Cream of peas, carrots, broccoli, potatoes and courgettes, finished with Parmesan shavings."
     ],
-    "Fusilli con crema di broccoli, zucchine e orata": [
-      "Fusilli with broccoli cream, zucchini and sea bream",
-      "Fusilli with broccoli cream, zucchini and sea bream."
+    "Paccheri al sugo di orata con olive, leggermente piccanti": [
+      "Paccheri with sea bream and olives, mildly spicy",
+      "Paccheri in a sea bream and olive sauce with a mild spicy kick."
     ],
-    "Spaghetti di soia con verdure, pollo e gamberetti*": [
-      "Soy vermicelli with vegetables, chicken and shrimp*",
-      "Soy vermicelli with vegetables, chicken and shrimp*."
+    "Penne con zucchine, panna e salsiccia": [
+      "Penne with courgettes, cream and sausage",
+      "Penne with courgettes, cream and sausage."
     ],
-    "Tagliatelle con gamberoni*, aglio, olio e peperoncino": [
-      "Tagliatelle with king prawns*, garlic, oil and chili",
-      "Tagliatelle with king prawns*, garlic, oil and chili."
+    "Udon con verdure miste, pollo e gamberetti*": [
+      "Udon with mixed vegetables, chicken and shrimp*",
+      "Udon noodles with mixed vegetables, chicken and shrimp*."
     ],
-    "Milanese di pollo con verza viola cruda e aceto balsamico": [
-      "Breaded chicken cutlet with raw purple cabbage and balsamic vinegar",
-      "Breaded chicken cutlet with raw purple cabbage and balsamic vinegar."
+    "Insalata di finocchi, arance, avocado e salmone fresco all’aceto balsamico": [
+      "Fennel, orange, avocado and fresh salmon salad with balsamic vinegar",
+      "Fennel, oranges, avocado and fresh salmon bites with balsamic vinegar."
     ],
-    "Filetti di orata all’arancia e pepe rosa, con finocchio crudo e aceto balsamico": [
-      "Sea bream fillets with orange, pink pepper, raw fennel and balsamic vinegar",
-      "Sea bream fillets with orange, pink pepper, raw fennel and balsamic vinegar."
+    "Salmone alla griglia con verdure miste": [
+      "Grilled salmon with mixed vegetables",
+      "Grilled salmon served with mixed vegetables."
     ],
-    "Filetti di maiale ai funghi e Taleggio, con patate al prezzemolo": [
-      "Pork fillets with mushrooms and Taleggio, served with parsley potatoes",
-      "Pork fillets with mushrooms and Taleggio, served with parsley potatoes."
+    "Petti di pollo con zucca e gorgonzola, con patate al prezzemolo": [
+      "Chicken breasts with pumpkin and Gorgonzola, served with parsley potatoes",
+      "Chicken breasts with pumpkin and Gorgonzola, accompanied by parsley potatoes."
     ]
   },
   "zh": {
-    "Trofie con crema di zucca, Taleggio e funghi": [
-      "南瓜奶油塔莱焦奶酪蘑菇扭面",
-      "南瓜奶油塔莱焦奶酪蘑菇扭面。"
+    "Trofie con crema di verdure miste e scaglie di Parmigiano": [
+      "杂蔬奶油酱扭面配帕尔马干酪薄片",
+      "豌豆、胡萝卜、西兰花、土豆和西葫芦制成的蔬菜泥，配帕尔马干酪薄片。"
     ],
-    "Fusilli con crema di broccoli, zucchine e orata": [
-      "西兰花泥西葫芦海鲷螺旋面",
-      "西兰花泥西葫芦海鲷螺旋面。"
+    "Paccheri al sugo di orata con olive, leggermente piccanti": [
+      "微辣海鲷橄榄粗管意面",
+      "粗管意面配海鲷鱼和橄榄酱汁，略带辣味。"
     ],
-    "Spaghetti di soia con verdure, pollo e gamberetti*": [
-      "蔬菜鸡肉虾仁*粉丝",
-      "蔬菜鸡肉虾仁*粉丝。"
+    "Penne con zucchine, panna e salsiccia": [
+      "西葫芦奶油香肠斜管面",
+      "斜管意面配西葫芦、奶油和香肠。"
     ],
-    "Tagliatelle con gamberoni*, aglio, olio e peperoncino": [
-      "大虾*蒜油辣椒宽面",
-      "大虾*蒜油辣椒宽面。"
+    "Udon con verdure miste, pollo e gamberetti*": [
+      "杂蔬鸡肉虾仁*乌冬面",
+      "乌冬面配杂蔬、鸡肉和虾仁*。"
     ],
-    "Milanese di pollo con verza viola cruda e aceto balsamico": [
-      "炸鸡排配紫甘蓝和香醋",
-      "炸鸡排配紫甘蓝和香醋。"
+    "Insalata di finocchi, arance, avocado e salmone fresco all’aceto balsamico": [
+      "茴香橙子牛油果鲜三文鱼沙拉配意大利黑醋",
+      "茴香、橙子、牛油果和鲜三文鱼块，佐意大利黑醋。"
     ],
-    "Filetti di orata all’arancia e pepe rosa, con finocchio crudo e aceto balsamico": [
-      "香橙粉红胡椒海鲷鱼片配生茴香和香醋",
-      "香橙粉红胡椒海鲷鱼片配生茴香和香醋。"
+    "Salmone alla griglia con verdure miste": [
+      "烤三文鱼配杂蔬",
+      "烤三文鱼搭配杂蔬。"
     ],
-    "Filetti di maiale ai funghi e Taleggio, con patate al prezzemolo": [
-      "蘑菇塔莱焦奶酪猪里脊配欧芹土豆",
-      "蘑菇塔莱焦奶酪猪里脊配欧芹土豆。"
+    "Petti di pollo con zucca e gorgonzola, con patate al prezzemolo": [
+      "南瓜戈贡佐拉蓝纹奶酪鸡胸肉配欧芹土豆",
+      "鸡胸肉搭配南瓜和戈贡佐拉蓝纹奶酪，配欧芹土豆。"
     ]
   }
 };
