@@ -30,8 +30,8 @@
     try{
       const response=await fetch(api+'?date='+d+'&minute='+m,{cache:'no-store',signal:c.signal,credentials:'omit'});
       if(!response.ok)return null;
-      const {available:a,largest:l}=await response.json();
-      return Number.isInteger(a)&&Number.isInteger(l)&&a>=0&&a<=26&&l>=0&&l<=11&&l<=a?{a,l}:null;
+      const {available:a,largest:l,manual_reserved:manual}=await response.json();
+      return Number.isInteger(a)&&Number.isInteger(l)&&a>=0&&a<=26&&l>=0&&l<=11&&l<=a?{a,l,manual:Number.isInteger(manual)&&manual>0?manual:0}:null;
     }catch{return null}finally{clearTimeout(limit);signal?.removeEventListener('abort',abort)}
   }
   function show(){
@@ -42,7 +42,7 @@
     by('esito').textContent=problem||(checking||s===undefined?'Controllo disponibilità…':
       !s?'Disponibilità da verificare. Puoi chiedere al ristorante su WhatsApp.':
       !s.a?'Nessun posto a quest’ora. Prova un altro orario o giorno.':
-      'Posti liberi: '+s.a+' · Gruppo singolo fino a '+s.l+(s.l===1?' persona.':' persone.')+
+      (s.manual?'Posti liberi indicativi: '+s.a+' · Disposizione del gruppo da verificare con il ristorante.':'Posti liberi: '+s.a+' · Gruppo singolo fino a '+s.l+(s.l===1?' persona.':' persone.'))+
         (full?' Il gruppo non trova posto insieme. Cambia orario o giorno.':''));
     send.disabled=!!(problem||full||checking||s===undefined);
     send.textContent=checking?'Controllo…':s===null?'Chiedi disponibilità su WhatsApp':'Apri WhatsApp e invia la richiesta';
@@ -54,7 +54,7 @@
     const label=closed(d)?'CHIUSO':why?(why.startsWith('Verifica')?'…':'–'):s===undefined?'…':!s?'?':String(s.a);
     b.lastChild.textContent=label;
     b.dataset.stato=closed(d)?'chiuso':!s?'attesa':s.a?'ok':'zero';
-    b.setAttribute('aria-label',title(d)+' · '+(why||(s?s.a+' posti alle '+time.value:s===undefined?'verifica in corso':'da verificare')));
+    b.setAttribute('aria-label',title(d)+' · '+(why||(s?s.a+(s.manual?' posti indicativi alle ':' posti alle ')+time.value:s===undefined?'verifica in corso':'da verificare')));
     b.setAttribute('aria-pressed',String(day===d));
     b.title=b.getAttribute('aria-label');
   }

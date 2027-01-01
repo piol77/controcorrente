@@ -302,6 +302,8 @@
       }
       if (result.available === 0) {
         status.textContent = 'Nessun posto disponibile nella fascia scelta. Puoi scegliere un altro orario o chiedere una verifica.';
+      } else if (Number.isInteger(result.manual_reserved)&&result.manual_reserved>0) {
+        status.textContent = 'Posti disponibili indicativi nella fascia: ' + result.available + '. Disposizione del gruppo da verificare con il ristorante. Attendi la conferma.';
       } else if (Number(people.value) > result.largest) {
         status.textContent = 'Posti disponibili nella fascia: ' + result.available +
           '. Nessun tavolo adatto a questo gruppo. Puoi scegliere un altro orario o chiedere una verifica.';
