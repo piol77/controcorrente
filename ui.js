@@ -73,13 +73,8 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
   chat.textContent='Chat commensali';
   if(/\/(?:chat-incontri|chat-regole)\.html$/.test(window.location.pathname))chat.setAttribute('aria-current','page');
   nav.querySelectorAll('a[href="pranzo-natale.html"]').forEach(function(a){a.remove()});
-  if (!nav.querySelector('a[href="capodanno.html"]')) {
-    const link = document.createElement('a');
-    link.href = 'capodanno.html';
-    link.innerHTML = '<span aria-hidden="true">🥂</span> Capodanno';
-    if (/\/capodanno\.html$/.test(window.location.pathname)) link.setAttribute('aria-current', 'page');
-    nav.insertBefore(link, nav.querySelector('a[href="offerta.html"]') || nav.querySelector('.languages'));
-  }
+  // Le sezioni del Capodanno 2026 sono terminate.
+  nav.querySelectorAll('a[href="capodanno.html"],a[href="milionario.html"],a[href="impiccato.html"],#giochi-capodanno').forEach(function(a){a.remove()});
   var langs=nav.querySelector('.languages');
   [
     chat,
@@ -87,36 +82,6 @@ document.querySelectorAll('.page-head,.club-banner,.allergen-banner').forEach(fu
     nav.querySelector('a[href="radio-premi.html"]')
   ].forEach(function(link){if(link)nav.insertBefore(link,langs)});
 
-  const games=document.createElement('section');
-  games.id='giochi-capodanno';
-  games.setAttribute('aria-labelledby','giochi-capodanno-title');
-  Object.assign(games.style,{
-    flexBasis:'100%',gridColumn:'1 / -1',borderTop:'1px solid var(--line)',
-    marginTop:'12px',paddingTop:'12px'
-  });
-  const title=document.createElement('h2');
-  title.id='giochi-capodanno-title';
-  title.textContent='Giochi di Capodanno';
-  Object.assign(title.style,{fontSize:'1rem',margin:'0 0 6px',color:'var(--gold)'});
-  games.appendChild(title);
-  [
-    ['milionario.html','Il Milionario per Capodanno'],
-    ['impiccato.html','L’impiccato di Capodanno']
-  ].forEach(function(entry){
-    const link=nav.querySelector('a[href="'+entry[0]+'"]') || document.createElement('a');
-    link.href=entry[0];
-    link.textContent=entry[1];
-    if(entry[0]==='milionario.html'){
-      link.target='_blank';
-      link.rel='noopener';
-    }
-    Object.assign(link.style,{display:'block',width:'fit-content',paddingBlock:'9px'});
-    games.appendChild(link);
-  });
-  nav.appendChild(games);
-  if(location.hash==='#giochi-capodanno'){
-    requestAnimationFrame(function(){games.scrollIntoView({block:'nearest'})});
-  }
 })();
 
 // Opt-in notifiche condiviso da tutte le sezioni, anche nel frame della radio.
