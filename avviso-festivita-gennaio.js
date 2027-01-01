@@ -19,15 +19,15 @@
   const capital = s => s.charAt(0).toUpperCase()+s.slice(1);
   const copy = lang === 'en' ? {
     title:'Holiday opening hours · 1–6 January',
-    intro:'From 1 to 6 January, we open for dinner exclusively for small organised groups with advance reservations made by 12:00 noon on the same day.',
+    intro:'From 1 to 6 January, we will open only in the evening, exclusively by advance reservation (by 12:00 noon on the same day).',
     today:'Today: ', open:'Open tonight', planned:'Planned opening', evening:'Evening', schedule:'Planned evening openings'
   } : lang === 'zh' ? {
     title:'节日营业时间 · 1月1日至6日',
-    intro:'1月1日至6日，晚餐仅接待提前预约的小型团体，请于当天中午12:00前预订。',
+    intro:'1月1日至6日，我们仅在晚间营业，且仅接受提前预约（须在当天中午12:00前预订）。',
     today:'今天：', open:'今晚营业', planned:'计划营业', evening:'晚间', schedule:'晚间营业安排'
   } : {
     title:'Orari delle festività · 1–6 gennaio',
-    intro:'Dal 1° al 6 gennaio, apertura serale esclusivamente su prenotazione anticipata per piccoli gruppi organizzati, da effettuare entro le ore 12:00 del giorno stesso.',
+    intro:'Dal 1° al 6 gennaio apriremo solo la sera, esclusivamente su prenotazione anticipata (entro le ore 12:00 del giorno stesso).',
     today:'Oggi: ', open:'Stasera aperti', planned:'Apertura prevista', evening:'Sera', schedule:'Aperture serali previste'
   };
   let confirmed = new Set(['2027-01-06']), pending = false, timer;
