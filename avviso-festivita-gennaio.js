@@ -30,6 +30,7 @@
     intro:'Dal 1° al 6 gennaio apriremo solo la sera, esclusivamente su prenotazione anticipata (entro le ore 12:00 del giorno stesso).',
     today:'Oggi: ', open:'Stasera aperti', planned:'Apertura prevista', evening:'Sera', schedule:'Aperture serali previste'
   };
+  const openingTimes = {'2027-01-02':'19:30', '2027-01-06':'20:00'};
   let confirmed = new Set(['2027-01-06']), pending = false, timer;
   function paint() {
     const day = localDay();
@@ -59,7 +60,7 @@
     const status = box.children[2], grid = box.children[3];
     status.hidden = !inPeriod(day);
     const isOpen = confirmed.has(day);
-    const todayLabel = inPeriod(day) ? copy.today+dateLabel(day)+(isOpen ? ' · '+copy.open+(day===last?' · 20:00':''):'') : '';
+    const todayLabel = inPeriod(day) ? copy.today+dateLabel(day)+(isOpen ? ' · '+copy.open+(openingTimes[day]?' · '+openingTimes[day]:''):'') : '';
     if (status.textContent !== todayLabel) status.textContent = todayLabel;
     status.style.color = isOpen ? '#a7e8ba' : '#f9edcf';
     // Elimina dalla griglia le date già trascorse senza cancellare la configurazione.
@@ -73,7 +74,7 @@
         Object.assign(cell.style,{padding:'6px 9px',border:'1px solid #537d76',borderRadius:'8px',background:'#17394a',color:'#c6efd4'});
         const date = document.createElement('strong'), detail = document.createElement('span');
         date.textContent = capital(dateLabel(d)); date.style.display = 'block';
-        detail.textContent = (d===day?copy.open:copy.planned)+' · '+copy.evening+(d===last?' · '+(lang==='it'?'ore ':'')+'20:00':'');
+        detail.textContent = (d===day?copy.open:copy.planned)+' · '+copy.evening+(openingTimes[d]?' · '+(lang==='it'?'ore ':'')+openingTimes[d]:'');
         cell.append(date,detail); grid.append(cell);
       }
     }
