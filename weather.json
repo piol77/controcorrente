@@ -4,27 +4,9 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2026-12-31T15:32:11+00:00",
-  "provider_updated_at": "2026-12-31T13:19:12+00:00",
+  "fetched_at": "2027-01-01T11:33:21+00:00",
+  "provider_updated_at": "2027-01-01T11:21:27+00:00",
   "days": [
-    {
-      "date": "2026-12-31",
-      "lunch": {
-        "condition": "Coperto",
-        "icon": "☁",
-        "min_c": 5,
-        "max_c": 6,
-        "precipitation_mm": 0.0,
-        "forecast_at": "2026-12-31T06:58:17+00:00"
-      },
-      "dinner": {
-        "condition": "Nebbia",
-        "icon": "🌫",
-        "min_c": 1,
-        "max_c": 2,
-        "precipitation_mm": 0.0
-      }
-    },
     {
       "date": "2027-01-01",
       "lunch": {
@@ -35,28 +17,45 @@
         "precipitation_mm": 0.0
       },
       "dinner": {
-        "condition": "Pioggia e neve",
-        "icon": "🌨",
-        "min_c": 0,
+        "condition": "Neve",
+        "icon": "❄",
+        "min_c": -1,
         "max_c": 1,
-        "precipitation_mm": 3.0
+        "precipitation_mm": 2.2
       }
     },
     {
       "date": "2027-01-02",
       "lunch": {
-        "condition": "Pioggia e neve",
-        "icon": "🌨",
-        "min_c": 1,
-        "max_c": 3,
-        "precipitation_mm": 0.1
+        "condition": "Nebbia",
+        "icon": "🌫",
+        "min_c": 2,
+        "max_c": 4,
+        "precipitation_mm": 0.0
       },
       "dinner": {
-        "condition": "Neve",
-        "icon": "❄",
-        "min_c": -1,
-        "max_c": 0,
-        "precipitation_mm": 0.1
+        "condition": "Nebbia",
+        "icon": "🌫",
+        "min_c": -2,
+        "max_c": 1,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "lunch": {
+        "condition": "Parzialmente nuvoloso",
+        "icon": "⛅",
+        "min_c": 4,
+        "max_c": 6,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Parzialmente nuvoloso",
+        "icon": "⛅",
+        "min_c": -3,
+        "max_c": -2,
+        "precipitation_mm": 0.0
       }
     }
   ]
