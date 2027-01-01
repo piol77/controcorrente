@@ -144,7 +144,7 @@
     if(now().minute>1080&&d===now().day)alert('Sono passate le 18. Attendi la conferma del ristorante prima di partire.');
     if(reason(d,m))return show();
     const note=fields.note.value.trim();
-    const body='Vorrei prenotare, nuova prenotazione: solo un tavolo, senza preordine, per '+p+' persone il '+d+' alle '+time.value+', a nome di '+name+'.'+(note?'\nNote: '+note:'');
+    const body='Vorrei prenotare, nuova prenotazione: solo un tavolo, senza preordine, per '+p+' persone il '+d+' alle '+time.value+', a nome di '+name+'.'+(note?'\nNote: '+note:'')+'\n\nAttendo un messaggio di conferma via WhatsApp dal ristorante (automatico o manuale). La prenotazione è valida solo dopo tale conferma.';
     const encoded=encodeURIComponent(body),web='https://wa.me/393272292006?text='+encoded;
     const url=/Android/i.test(navigator.userAgent)?'intent://send?phone=393272292006&text='+encoded+'#Intent;scheme=whatsapp;S.browser_fallback_url='+encodeURIComponent(web)+';end':web;
     if(window.__DEMO_OPEN_WHATSAPP)window.__DEMO_OPEN_WHATSAPP(url);else location.href=url;
