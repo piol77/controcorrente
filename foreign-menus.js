@@ -137,8 +137,10 @@
   function renderOffer(doc,target,lang){
     const c=COPY[lang];target.innerHTML='';heading(target,'03',c.offer);
     const dailyHeading=document.createElement('div');dailyHeading.className='course-heading';dailyHeading.innerHTML='<span>01</span><h2>'+c.dailyDishes+'</h2>';target.append(dailyHeading);
+    const dailyCards=[...doc.querySelectorAll('.daily-menu:not(.daily-fixed-menu) .daily-dish')];
+    if(!dailyCards.length && !doc.querySelector('.daily-fixed-menu')){note(target,lang==='zh'?'目前没有今日优惠，请查看晚餐菜单。':'There are no daily offers at the moment. Please see the dinner menu.');return;}
     const dailyGrid=grid(target);
-    [...doc.querySelectorAll('.daily-menu:not(.daily-fixed-menu) .daily-dish')].forEach(function(article){
+    dailyCards.forEach(function(article){
       const name=sourceName(article);const tr=offerTranslation(name,lang,false);
       dailyGrid.append(cloneCard(article,tr?.[0]||name,tr?.[1]||article.querySelector('.dish-description')?.textContent||''));
     });
