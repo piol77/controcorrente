@@ -4,42 +4,23 @@
   "location": "Torino · zona San Paolo",
   "latitude": 45.0641,
   "longitude": 7.6525,
-  "fetched_at": "2027-01-01T20:11:51+00:00",
-  "provider_updated_at": "2027-01-01T19:17:01+00:00",
+  "fetched_at": "2027-01-02T08:12:38+00:00",
+  "provider_updated_at": "2027-01-02T07:16:03+00:00",
   "days": [
-    {
-      "date": "2027-01-01",
-      "lunch": {
-        "condition": "Coperto",
-        "icon": "☁",
-        "min_c": 7,
-        "max_c": 7,
-        "precipitation_mm": 0.0,
-        "forecast_at": "2027-01-01T11:33:21+00:00"
-      },
-      "dinner": {
-        "condition": "Neve",
-        "icon": "❄",
-        "min_c": -1,
-        "max_c": 1,
-        "precipitation_mm": 2.2,
-        "forecast_at": "2027-01-01T11:33:21+00:00"
-      }
-    },
     {
       "date": "2027-01-02",
       "lunch": {
         "condition": "Nebbia",
         "icon": "🌫",
-        "min_c": 0,
+        "min_c": 1,
         "max_c": 3,
         "precipitation_mm": 0.0
       },
       "dinner": {
-        "condition": "Parzialmente nuvoloso",
-        "icon": "⛅",
+        "condition": "Nebbia",
+        "icon": "🌫",
         "min_c": -1,
-        "max_c": 0,
+        "max_c": 1,
         "precipitation_mm": 0.0
       }
     },
@@ -49,7 +30,24 @@
         "condition": "Sereno",
         "icon": "☀",
         "min_c": 4,
-        "max_c": 6,
+        "max_c": 5,
+        "precipitation_mm": 0.0
+      },
+      "dinner": {
+        "condition": "Parzialmente nuvoloso",
+        "icon": "⛅",
+        "min_c": -4,
+        "max_c": -3,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "lunch": {
+        "condition": "Sereno",
+        "icon": "☀",
+        "min_c": 3,
+        "max_c": 5,
         "precipitation_mm": 0.0
       },
       "dinner": {
